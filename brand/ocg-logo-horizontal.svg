@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 1060 320" role="img" aria-label="OCG Open Cycling Group">
+  <g transform="translate(-30,-56) scale(0.92)">
+    <path d="M150 380 C 90 290, 100 150, 210 115 C 320 80, 415 150, 400 260 C 388 350, 280 380, 230 350 C 200 330, 200 305, 208 300" fill="none" stroke="#14213D" stroke-width="38" stroke-linecap="round"/>
+    <circle cx="150" cy="380" r="32" fill="#14213D"/>
+    <circle cx="150" cy="380" r="12" fill="#FFB703"/>
+  </g>
+  <text x="450" y="218" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="170" fill="#14213D" letter-spacing="4">OCG</text>
+  <text x="456" y="300" font-family="Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="62" fill="#5d6782" letter-spacing="2">Open Cycling Group</text>
+</svg>

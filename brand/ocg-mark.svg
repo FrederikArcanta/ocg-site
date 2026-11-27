@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OCG">
+  <path d="M150 380 C 90 290, 100 150, 210 115 C 320 80, 415 150, 400 260 C 388 350, 280 380, 230 350 C 200 330, 200 305, 208 300" fill="none" stroke="#14213D" stroke-width="38" stroke-linecap="round"/>
+  <circle cx="150" cy="380" r="32" fill="#14213D"/>
+  <circle cx="150" cy="380" r="12" fill="#FFB703"/>
+</svg>
