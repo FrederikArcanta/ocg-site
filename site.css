@@ -71,20 +71,29 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; letter-spacing: 
 
 /* HERO */
 .hero { background: linear-gradient(170deg, #fff 0%, var(--cream) 55%, #FFE9A8 100%); padding: 72px 0 0; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: end; }
-.hero-text { padding-bottom: 88px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "text brand" "text phones"; grid-template-rows: auto 1fr; column-gap: 40px; }
+.hero-text { grid-area: text; align-self: center; padding-bottom: 40px; }
+/* App-icoon + naam: meteen duidelijk waar je bent */
+.hero-brand { grid-area: brand; justify-self: center; display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+.hero-brand img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 28px rgba(20,33,61,.22); }
+.hero-brand .hb-name { display: block; font-size: 2.6rem; font-weight: 900; letter-spacing: 2px; color: var(--navy); line-height: 1; }
+.hero-brand .hb-sub { display: block; font-size: 1.15rem; font-weight: 600; color: var(--muted); letter-spacing: .5px; margin-top: 6px; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -1.5px; margin: 18px 0 18px; }
 .hero h1 span { background: linear-gradient(90deg, var(--yellow), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p.lead { font-size: 1.2rem; max-width: 520px; margin-bottom: 28px; color: var(--navy-soft); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.hero-phones { position: relative; height: 520px; }
+.hero-phones { grid-area: phones; position: relative; height: 470px; }
 .phone { position: absolute; width: 250px; border-radius: 34px; overflow: hidden; box-shadow: var(--shadow-lg); border: 8px solid var(--navy); background: var(--navy); }
 .phone img { border-radius: 26px; }
 .hero-phones .p1 { left: 6%; bottom: -150px; transform: rotate(-6deg); }
 .hero-phones .p2 { right: 6%; bottom: -70px; transform: rotate(5deg); z-index: 2; }
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: 1fr; }
+  .hero .wrap { grid-template-columns: 1fr; grid-template-areas: "brand" "text" "phones"; grid-template-rows: auto; }
   .hero-text { padding-bottom: 8px; text-align: center; }
+  .hero-brand { margin-bottom: 22px; }
+  .hero-brand img { width: 72px; height: 72px; border-radius: 17px; }
+  .hero-brand .hb-name { font-size: 2rem; }
+  .hero-brand .hb-sub { font-size: .98rem; }
   .hero p.lead { margin-left: auto; margin-right: auto; }
   .hero-ctas { justify-content: center; }
   .hero-phones { height: 380px; }

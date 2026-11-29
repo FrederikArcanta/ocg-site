@@ -378,6 +378,10 @@ def home(lang):
       </div>
       {stores(t)}
     </div>
+    <div class="hero-brand">
+      <img src="ocg-icon.png" alt="" width="96" height="96">
+      <div><span class="hb-name">OCG</span><span class="hb-sub">Open Cycling Group</span></div>
+    </div>
     <div class="hero-phones" aria-hidden="true">
       {phone("app-home.jpg", "", "p1")}
       {phone("app-ride.jpg", "", "p2")}
