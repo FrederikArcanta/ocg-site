@@ -39,7 +39,7 @@ T = {
     html_lang="nl", title="OCG — Open Cycling Group · samen fietsen, zonder gedoe",
     desc="OCG is een app om samen te fietsen: ritten vinden en plannen, clubs en teams, de kalender met toertochten en het weer langs je route.",
     nav_how="Hoe het werkt", nav_together="Samen", nav_org="Organisatoren", nav_plans="Abonnementen", nav_goodies="Goodies", nav_support="Support",
-    soon="Binnenkort in de App Store",
+    soon="Binnenkort op iOS en Android", store_pre="Binnenkort in de", store_pre_android="Binnenkort op",
     hero_h1='Samen fietsen, <span>zonder gedoe</span>',
     hero_lead="Vind een rit in je buurt, plan je eigen rit en spreek af met wie meerijdt. OCG brengt fietsers, clubs en groepen samen.",
     hero_cta1="Hoe het werkt", hero_cta2="Voor organisatoren",
@@ -108,7 +108,7 @@ T = {
     html_lang="en", title="OCG — Open Cycling Group · ride together, without the hassle",
     desc="OCG is an app for riding together: find and plan rides, clubs and teams, a calendar with organised rides and the weather along your route.",
     nav_how="How it works", nav_together="Together", nav_org="Organisers", nav_plans="Subscriptions", nav_goodies="Goodies", nav_support="Support",
-    soon="Coming soon to the App Store",
+    soon="Coming soon to iOS and Android", store_pre="Coming soon to the", store_pre_android="Coming soon on",
     hero_h1='Ride together, <span>without the hassle</span>',
     hero_lead="Find a ride nearby, plan your own and agree on the details with everyone who joins. OCG brings riders, clubs and groups together.",
     hero_cta1="How it works", hero_cta2="For organisers",
@@ -175,7 +175,7 @@ T = {
     html_lang="fr", title="OCG — Open Cycling Group · rouler ensemble, sans prise de tête",
     desc="OCG est une app pour rouler ensemble : trouver et planifier des sorties, clubs et équipes, un calendrier des randonnées et la météo le long de votre parcours.",
     nav_how="Comment ça marche", nav_together="Ensemble", nav_org="Organisateurs", nav_plans="Abonnements", nav_goodies="Goodies", nav_support="Support",
-    soon="Bientôt sur l'App Store",
+    soon="Bientôt sur iOS et Android", store_pre="Bientôt sur l'", store_pre_android="Bientôt sur",
     hero_h1='Rouler ensemble, <span>sans prise de tête</span>',
     hero_lead="Trouvez une sortie près de chez vous, planifiez la vôtre et organisez-vous avec ceux qui roulent avec vous. OCG rassemble cyclistes, clubs et groupes.",
     hero_cta1="Comment ça marche", hero_cta2="Pour les organisateurs",
@@ -291,6 +291,7 @@ def footer(t, lang):
     <div>
       <img src="brand/ocg-logo-horizontal.svg" alt="OCG" width="112" height="34">
       <p>{t['f_tag']}</p>
+      {stores(t, dark=True)}
       <p><a href="mailto:{MAIL}">{MAIL}</a></p>
     </div>
     <div>
@@ -328,6 +329,26 @@ def footer(t, lang):
 '''
 
 
+# Winkelknoppen. Zolang er geen link is, zijn het placeholders ("binnenkort").
+# Na de release: zet de URL hieronder; dan worden het gewone links zonder "binnenkort".
+STORE_URL = {"ios": "", "android": ""}
+APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>'
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6L21 12.6c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor"/></svg>'
+
+
+def stores(t, dark=False):
+    out = []
+    for key, svg, pre_key, name in (("ios", APPLE_SVG, "store_pre", "App Store"),
+                                    ("android", PLAY_SVG, "store_pre_android", "Google Play")):
+        url = STORE_URL[key]
+        inner = f'{svg}<span><small>{t[pre_key] if not url else "Download"}</small>{name}</span>'
+        if url:
+            out.append(f'<a class="store" href="{url}" target="_blank" rel="noopener">{inner}</a>')
+        else:
+            out.append(f'<span class="store is-soon" aria-disabled="true">{inner}</span>')
+    return f'<div class="stores{" on-dark" if dark else ""}">' + "".join(out) + "</div>"
+
+
 def phone(src, alt, cls=""):
     return f'<div class="phone {cls}"><img src="assets/img/{src}" alt="{alt}" loading="lazy" width="560" height="1217"></div>'
 
@@ -355,6 +376,7 @@ def home(lang):
         <a class="btn btn-primary" href="#hoe">{t['hero_cta1']}</a>
         <a class="btn btn-ghost" href="#organisatoren">{t['hero_cta2']}</a>
       </div>
+      {stores(t)}
     </div>
     <div class="hero-phones" aria-hidden="true">
       {phone("app-home.jpg", "", "p1")}
