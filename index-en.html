@@ -1,78 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OCG — Open Cycling Group</title>
-<meta name="description" content="OCG is an app for riding together: find and plan rides, clubs and teams, a calendar with sportives and the weather along your route.">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="ocg-icon.png"><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCG — Open Cycling Group · ride together, without the hassle</title>
+<meta name="description" content="OCG is an app for riding together: find and plan rides, clubs and teams, a calendar with organised rides and the weather along your route.">
+<link rel="alternate" hreflang="nl" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="alternate" hreflang="fr" href="index-fr.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ocg-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="hero">
-  <img class="logo" src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="420" height="127">
-  <p class="tagline">Ride together, without the hassle. Find a ride nearby, plan your own and make arrangements with the riders who join.</p>
-  <p class="soon">Coming soon to the App Store</p>
-</div>
-<nav><a href="#about">About</a><a href="#plans">Plans</a><a href="#guide">Guide</a><a href="#support">Support</a><a href="index.html">Nederlands</a></nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index-en.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
+    <nav class="nav-links"><a href="index-en.html#hoe" class="hide-sm">How it works</a><a href="index-en.html#organisatoren" class="hide-sm">Organisers</a><a href="index-en.html#subscriptions" class="hide-sm">Subscriptions</a><a href="goodies-en.html" class="">Goodies</a><a href="support-en.html" class="">Support</a></nav>
+    <div class="lang"><a href="index.html" class="" hreflang="nl">NL</a><a href="index-en.html" class="active" hreflang="en">EN</a><a href="index-fr.html" class="" hreflang="fr">FR</a></div>
+  </div>
+</header>
+
 <main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="pill">Coming soon to the App Store</span>
+      <h1>Ride together, <span>without the hassle</span></h1>
+      <p class="lead">Find a ride nearby, plan your own and agree on the details with everyone who joins. OCG brings riders, clubs and groups together.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#hoe">How it works</a>
+        <a class="btn btn-ghost" href="#organisatoren">For organisers</a>
+      </div>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone p1"><img src="assets/img/app-home.jpg" alt="" loading="lazy" width="560" height="1217"></div>
+      <div class="phone p2"><img src="assets/img/app-ride.jpg" alt="" loading="lazy" width="560" height="1217"></div>
+    </div>
+  </div>
+</section>
 
-<h2 id="about">What is OCG</h2>
-<ul class="features">
-  <li><strong>Rides nearby</strong><span class="sep"> — </span>the home screen shows your next rides, your clubs' rides and rides within your radius.</li>
-  <li><strong>One calendar</strong><span class="sep"> — </span>rides by riders and clubs, sportives from the federation calendar and events, by month or as a list.</li>
-  <li><strong>Plan your own ride</strong><span class="sep"> — </span>with a start, distance and pace, and optionally a GPX route.</li>
-  <li><strong>Weather at the start and along the route</strong><span class="sep"> — </span>temperature, wind and rain; with Rider+ at the time you pass.</li>
-  <li><strong>Clubs and teams</strong><span class="sep"> — </span>join a club, ride in a team and talk in the group chat.</li>
-  <li><strong>Ride chat</strong><span class="sep"> — </span>practical arrangements with everyone signed up for the ride.</li>
-</ul>
+<section id="hoe">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>From finding a ride to rolling out together</h2>
+    </div>
+    <div class="steps"><div class="step reveal"><h3>Find a ride</h3><p>The home screen shows rides nearby and from your clubs. The calendar also lists organised rides from the federation calendar.</p></div><div class="step reveal"><h3>Join</h3><p>Open a ride: organiser, distance, pace, start and the weather. Tap <em>I'm in</em> and you're on the list.</p></div><div class="step reveal"><h3>Make plans</h3><p>Use the ride chat to sort out the details with everyone who's joining. After the ride, give it a score.</p></div></div>
+  </div>
+</section>
 
-<h2 id="plans">Plans</h2>
-<p>New accounts get a welcome month of Rider+. After that, you choose. Prices are shown in the app.</p>
-<div class="plans">
-  <div class="plan"><h3>Free Rider</h3><ul>
-    <li>Join unlimited rides</li><li>Join clubs and group chat</li>
-    <li>View routes and weather at the start</li><li>1 own ride per week, up to 10 riders</li></ul></div>
-  <div class="plan"><h3>Rider</h3><ul>
-    <li>5 own rides per week</li><li>Up to 20 riders per ride</li>
-    <li>Download routes (GPX)</li><li>Weather at the start</li></ul></div>
-  <div class="plan featured"><h3>Rider+</h3><ul>
-    <li>Unlimited rides and riders</li><li>Add a GPX route to your rides</li>
-    <li>Weather along the route with charts</li><li>Create and manage your own club</li></ul></div>
-</div>
-<table class="compare">
-<thead><tr><th>Feature</th><th>Free Rider</th><th>Rider</th><th>Rider+</th></tr></thead>
-<tbody>
-<tr><td>Join rides</td><td>unlimited</td><td>unlimited</td><td>unlimited</td></tr>
-<tr><td>Clubs and group chat</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Own rides per week</td><td>1</td><td>5</td><td>unlimited</td></tr>
-<tr><td>Riders per ride</td><td>up to 10</td><td>up to 20</td><td>unlimited</td></tr>
-<tr><td>View the route on the map</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Download routes (GPX)</td><td>–</td><td>✓</td><td>✓</td></tr>
-<tr><td>Add a GPX route to your ride</td><td>–</td><td>–</td><td>✓</td></tr>
-<tr><td>Weather at the start</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Weather along the route with charts</td><td>–</td><td>–</td><td>✓</td></tr>
-<tr><td>Ride chat</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Create and manage your own club</td><td>–</td><td>–</td><td>✓</td></tr>
-</tbody>
-</table>
-<p class="small">Subscriptions are billed by Apple. To stop or change one: Settings › your name › Subscriptions on your iPhone.</p>
+<section id="samen" class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Together</p>
+        <h2>Cycling is better in a group</h2>
+        <p class="lead">OCG is about the people you ride with: your club, your team and the group heading out on Sunday.</p>
+        <ul class="feature-list"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><strong>Clubs and teams</strong><span>Join a club, ride in a team and talk in the group chat.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><strong>Ride chat</strong><span>Practical arrangements with everyone who signed up for the ride.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><strong>One calendar</strong><span>Rides from riders and clubs, organised rides and events, by month or as a list.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><div><strong>Weather along the route</strong><span>Temperature, wind and rain at the start; with Rider+ along the way too.</span></div></li></ul>
+      </div>
+      <div class="split-media media-duo reveal">
+        <div class="phone "><img src="assets/img/app-club.jpg" alt="Clubs and teams" loading="lazy" width="560" height="1217"></div>
+        <div class="phone "><img src="assets/img/app-chat.jpg" alt="Ride chat" loading="lazy" width="560" height="1217"></div>
+      </div>
+    </div>
+    <!-- PLACEHOLDER: vervang door een foto van een groepsrit (assets/img/groepsrit.jpg) -->
+    <div class="photo-placeholder reveal">📷 A group ride photo goes here</div>
+  </div>
+</section>
 
-<h2 id="guide">Guide</h2>
-<ol class="steps">
-  <li><strong>Account and profile.</strong> Create an account with your email and a password of at least 8 characters with letters and digits. Add your alias and address and choose two radii: the <em>local radius</em> for rides nearby on the home screen, the <em>extended radius</em> to see in the calendar which starts are close (green).</li>
-  <li><strong>Find a ride.</strong> <em>Home</em> lists your next rides, your clubs' rides and rides nearby. The <em>Calendar</em> shows everything by month, with filters for individual rides, club rides, federation rides and events.</li>
-  <li><strong>Join.</strong> Open a ride to see the organiser, distance, pace and duration, the start and the weather. Tap <em>I'm in</em>. You can leave until the start.</li>
-  <li><strong>Plan a ride.</strong> Tap the yellow <strong>+</strong> at the bottom. Enter a title, start, distance and pace. With Rider+ you upload a GPX route to calculate distance and duration.</li>
-  <li><strong>Make arrangements.</strong> Once signed up, open the <em>ride chat</em> with the yellow button next to the organiser. It closes 4 hours after the expected finish.</li>
-  <li><strong>After the ride.</strong> You can score the ride until 24 hours after the finish. Your note is visible to the organiser only; others see the average.</li>
-  <li><strong>Clubs and teams.</strong> Under <em>Clubs</em>, find a club and request access. With Rider+ you create your own club and invite members.</li>
-</ol>
-<p class="small">Forgot your password? Tap <em>Forgot password?</em> on the sign-in screen to get an 8-digit code by email.</p>
+<section id="organisatoren">
+  <div class="wrap">
+    <div class="org reveal">
+      <div>
+        <span class="pill">Coming soon</span>
+        <p class="eyebrow" style="margin-top:18px">For organisers</p>
+        <h2>Do you organise group rides for others?</h2>
+        <p>For professionals who build cycling networks and organise group rides: for companies, teams, events or a regular group of clients.</p>
+        <ul><li>Private rides and clubs, open with a single code or share link</li><li>Your participants ride along for free, with the Rider+ features within your rides</li><li>You manage the participant list and the code</li><li>Invoiced, outside the App Store</li></ul>
+      </div>
+      <div class="org-card">
+        <h3>Interested?</h3>
+        <p>The ambassador level is on its way. Get in touch and we'll look at what you need together.</p>
+        <a class="btn btn-yellow" href="mailto:info@opencyclinggroup.com?subject=OCG%20Ambassador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2 id="support">Support</h2>
-<p>A question, a problem or an idea? Email <a href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a>.</p>
-<p>You can delete your account in the app from your profile.</p>
-<p>Read the <a href="privacy-en.html">privacy policy</a>.</p>
+<section id="subscriptions" class="alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2>Subscriptions</h2>
+      <p class="lead">New accounts get a welcome month of Rider+. After that, it's your choice.</p>
+    </div>
+    <div class="plans"><div class="plan reveal"><h3>Free Rider</h3><ul><li>Join unlimited rides</li><li>Join clubs and group chat</li><li>View the route and weather at the start</li><li>1 own ride per week, up to 10 riders</li></ul></div><div class="plan reveal"><h3>Rider</h3><ul><li>5 own rides per week</li><li>Up to 20 riders per ride</li><li>Download routes (GPX)</li><li>Weather at the start</li></ul></div><div class="plan featured reveal"><h3>Rider+</h3><ul><li>Unlimited own rides and riders</li><li>Add a GPX route to your rides</li><li>Weather along the route with charts</li><li>Create and manage your own club</li></ul></div></div>
+    <p class="plans-note">Prices are shown in the app. Subscriptions are billed by Apple. <a href="support-en.html#subscriptions">Compare all features</a></p>
+  </div>
+</section>
+
+<section id="goodies">
+  <div class="wrap">
+    <div class="goodies-teaser">
+      <div class="photo reveal"><img src="assets/img/sjoepapkes-jerseys.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825"></div>
+      <div class="reveal">
+        <p class="eyebrow">OCG Goodies</p>
+        <h2>Sjoepapkes: valve caps with character</h2>
+        <p class="lead" style="margin-bottom:24px">3D-printed valve caps: jerseys in Belgian colours, smileys and more. Soon available in the OCG goodies shop, later joined by OCG merchandise.</p>
+        <a class="btn btn-primary" href="goodies-en.html">See the goodies<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer>OCG is an app by Triple Solutions BV · company number 0788.708.285</footer>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="brand/ocg-logo-horizontal.svg" alt="OCG" width="112" height="34">
+      <p>Ride together, without the hassle.</p>
+      <p><a href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a></p>
+    </div>
+    <div>
+      <h4>The app</h4>
+      <ul>
+        <li><a href="index-en.html#hoe">How it works</a></li>
+        <li><a href="index-en.html#organisatoren">Organisers</a></li>
+        <li><a href="index-en.html#subscriptions">Subscriptions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul>
+        <li><a href="goodies-en.html">Goodies</a></li>
+        <li><a href="support-en.html">Support</a></li>
+        <li><a href="privacy-en.html">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="legal">OCG is an app by Triple Solutions BV · company number 0788.708.285</p>
+  </div>
+</footer>
+<script>
+  // Fade-in bij scrollen; zonder JS of IntersectionObserver blijft alles gewoon zichtbaar.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>

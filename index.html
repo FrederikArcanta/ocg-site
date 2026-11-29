@@ -1,78 +1,154 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OCG — Open Cycling Group</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCG — Open Cycling Group · samen fietsen, zonder gedoe</title>
 <meta name="description" content="OCG is een app om samen te fietsen: ritten vinden en plannen, clubs en teams, de kalender met toertochten en het weer langs je route.">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="ocg-icon.png"><link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="nl" href="index.html">
+<link rel="alternate" hreflang="en" href="index-en.html">
+<link rel="alternate" hreflang="fr" href="index-fr.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ocg-icon.png">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="hero">
-  <img class="logo" src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="420" height="127">
-  <p class="tagline">Samen fietsen, zonder gedoe. Vind een rit in je buurt, plan je eigen rit en spreek af met wie meerijdt.</p>
-  <p class="soon">Binnenkort in de App Store</p>
-</div>
-<nav><a href="#wat">Wat is OCG</a><a href="#abonnementen">Abonnementen</a><a href="#handleiding">Handleiding</a><a href="#support">Support</a><a href="index-en.html">English</a></nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
+    <nav class="nav-links"><a href="index.html#hoe" class="hide-sm">Hoe het werkt</a><a href="index.html#organisatoren" class="hide-sm">Organisatoren</a><a href="index.html#abonnementen" class="hide-sm">Abonnementen</a><a href="goodies.html" class="">Goodies</a><a href="support.html" class="">Support</a></nav>
+    <div class="lang"><a href="index.html" class="active" hreflang="nl">NL</a><a href="index-en.html" class="" hreflang="en">EN</a><a href="index-fr.html" class="" hreflang="fr">FR</a></div>
+  </div>
+</header>
+
 <main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="pill">Binnenkort in de App Store</span>
+      <h1>Samen fietsen, <span>zonder gedoe</span></h1>
+      <p class="lead">Vind een rit in je buurt, plan je eigen rit en spreek af met wie meerijdt. OCG brengt fietsers, clubs en groepen samen.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#hoe">Hoe het werkt</a>
+        <a class="btn btn-ghost" href="#organisatoren">Voor organisatoren</a>
+      </div>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone p1"><img src="assets/img/app-home.jpg" alt="" loading="lazy" width="560" height="1217"></div>
+      <div class="phone p2"><img src="assets/img/app-ride.jpg" alt="" loading="lazy" width="560" height="1217"></div>
+    </div>
+  </div>
+</section>
 
-<h2 id="wat">Wat is OCG</h2>
-<ul class="features">
-  <li><strong>Ritten in je buurt</strong><span class="sep"> — </span>op het startscherm zie je je volgende ritten, ritten van je clubs en ritten binnen je straal.</li>
-  <li><strong>Eén kalender</strong><span class="sep"> — </span>ritten van rijders en clubs, toertochten uit de bondskalender en events, per maand of als lijst.</li>
-  <li><strong>Zelf een rit plannen</strong><span class="sep"> — </span>met vertrekpunt, afstand en tempo, en eventueel een GPX-route.</li>
-  <li><strong>Weer bij vertrek en langs de route</strong><span class="sep"> — </span>temperatuur, wind en neerslag; met Rider+ op het moment dat je er voorbijrijdt.</li>
-  <li><strong>Clubs en teams</strong><span class="sep"> — </span>sluit aan bij een club, rij mee in een team en praat in de groepschat.</li>
-  <li><strong>Ritchat</strong><span class="sep"> — </span>praktische afspraken met iedereen die zich voor de rit aanmeldde.</li>
-</ul>
+<section id="hoe">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Hoe het werkt</p>
+      <h2>Van rit vinden tot samen vertrekken</h2>
+    </div>
+    <div class="steps"><div class="step reveal"><h3>Vind een rit</h3><p>Op het startscherm zie je ritten in je buurt en van je clubs. In de kalender staan ook de toertochten uit de bondskalender.</p></div><div class="step reveal"><h3>Rij mee</h3><p>Open een rit: organisator, afstand, tempo, vertrekpunt en het weer. Tik op <em>Ik kom</em> en je staat op de lijst.</p></div><div class="step reveal"><h3>Spreek af</h3><p>In de ritchat maak je praktische afspraken met iedereen die meerijdt. Na de rit geef je hem een score.</p></div></div>
+  </div>
+</section>
 
-<h2 id="abonnementen">Abonnementen</h2>
-<p>Nieuwe accounts krijgen een welkomstmaand Rider+. Daarna kies je zelf. Prijzen zie je in de app.</p>
-<div class="plans">
-  <div class="plan"><h3>Free Rider</h3><ul>
-    <li>Onbeperkt deelnemen aan ritten</li><li>Aansluiten bij clubs en groepschat</li>
-    <li>Route bekijken en weer bij vertrek</li><li>1 eigen rit per week, tot 10 deelnemers</li></ul></div>
-  <div class="plan"><h3>Rider</h3><ul>
-    <li>5 eigen ritten per week</li><li>Tot 20 deelnemers per rit</li>
-    <li>Routes downloaden (GPX)</li><li>Weer bij vertrek</li></ul></div>
-  <div class="plan featured"><h3>Rider+</h3><ul>
-    <li>Onbeperkt eigen ritten en deelnemers</li><li>GPX-route toevoegen aan je ritten</li>
-    <li>Weer langs de route met grafieken</li><li>Eigen club aanmaken en beheren</li></ul></div>
-</div>
-<table class="compare">
-<thead><tr><th>Functie</th><th>Free Rider</th><th>Rider</th><th>Rider+</th></tr></thead>
-<tbody>
-<tr><td>Deelnemen aan ritten</td><td>onbeperkt</td><td>onbeperkt</td><td>onbeperkt</td></tr>
-<tr><td>Clubs en groepschat</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Eigen ritten per week</td><td>1</td><td>5</td><td>onbeperkt</td></tr>
-<tr><td>Deelnemers per rit</td><td>tot 10</td><td>tot 20</td><td>onbeperkt</td></tr>
-<tr><td>Route bekijken op de kaart</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Route downloaden (GPX)</td><td>–</td><td>✓</td><td>✓</td></tr>
-<tr><td>GPX-route toevoegen aan je rit</td><td>–</td><td>–</td><td>✓</td></tr>
-<tr><td>Weer bij vertrek</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Weer langs de route met grafieken</td><td>–</td><td>–</td><td>✓</td></tr>
-<tr><td>Ritchat</td><td>✓</td><td>✓</td><td>✓</td></tr>
-<tr><td>Eigen club aanmaken en beheren</td><td>–</td><td>–</td><td>✓</td></tr>
-</tbody>
-</table>
-<p class="small">Je abonnement loopt via Apple. Stoppen of wijzigen kan op je iPhone: Instellingen › je naam › Abonnementen.</p>
+<section id="samen" class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Samen</p>
+        <h2>Fietsen is beter in groep</h2>
+        <p class="lead">OCG draait om de mensen met wie je rijdt: je club, je team en de groep die zondag vertrekt.</p>
+        <ul class="feature-list"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><strong>Clubs en teams</strong><span>Sluit aan bij een club, rij mee in een team en praat in de groepschat.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><strong>Ritchat</strong><span>Praktische afspraken met iedereen die zich voor de rit aanmeldde.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><strong>Eén kalender</strong><span>Ritten van rijders en clubs, toertochten en events, per maand of als lijst.</span></div></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span><div><strong>Weer langs de route</strong><span>Temperatuur, wind en neerslag bij vertrek; met Rider+ ook onderweg.</span></div></li></ul>
+      </div>
+      <div class="split-media media-duo reveal">
+        <div class="phone "><img src="assets/img/app-club.jpg" alt="Clubs en teams" loading="lazy" width="560" height="1217"></div>
+        <div class="phone "><img src="assets/img/app-chat.jpg" alt="Ritchat" loading="lazy" width="560" height="1217"></div>
+      </div>
+    </div>
+    <!-- PLACEHOLDER: vervang door een foto van een groepsrit (assets/img/groepsrit.jpg) -->
+    <div class="photo-placeholder reveal">📷 Hier komt een foto van een groepsrit</div>
+  </div>
+</section>
 
-<h2 id="handleiding">Handleiding</h2>
-<ol class="steps">
-  <li><strong>Account en profiel.</strong> Maak een account met je e-mailadres en een wachtwoord van minstens 8 tekens, met letters en cijfers. Vul je alias en adres in en kies twee stralen: de <em>lokale straal</em> voor ritten in de buurt op het startscherm, de <em>uitgebreide straal</em> om in de kalender te zien welke starts dichtbij liggen (groen).</li>
-  <li><strong>Een rit vinden.</strong> Op <em>Home</em> staan je volgende ritten, de ritten van je clubs en ritten in de buurt. In de <em>Kalender</em> zie je alles per maand, met filters voor individuele ritten, clubritten, bondritten en events.</li>
-  <li><strong>Meerijden.</strong> Open een rit: je ziet wie organiseert, afstand, tempo en duur, het vertrekpunt en het weer. Tik op <em>Ik kom</em>. Afmelden kan tot het vertrek.</li>
-  <li><strong>Zelf een rit plannen.</strong> Tik op de gele <strong>+</strong> onderaan. Vul titel, vertrek, afstand en tempo in. Met Rider+ laad je een GPX-route op: dan worden afstand en duur berekend.</li>
-  <li><strong>Afspreken.</strong> Na je aanmelding open je de <em>ritchat</em> via de gele knop naast de organisator. Hij sluit 4 uur na de geschatte aankomst.</li>
-  <li><strong>Na de rit.</strong> Je kan de rit tot 24 uur na de aankomst een score geven. Je notitie is enkel zichtbaar voor de organisator; de anderen zien het gemiddelde.</li>
-  <li><strong>Clubs en teams.</strong> Onder <em>Clubs</em> zoek je een club en vraag je toegang. Met Rider+ richt je zelf een club op en nodig je leden uit.</li>
-</ol>
-<p class="small">Wachtwoord vergeten? Tik op het inlogscherm op <em>Wachtwoord vergeten?</em>: je krijgt een code van 8 cijfers per mail.</p>
+<section id="organisatoren">
+  <div class="wrap">
+    <div class="org reveal">
+      <div>
+        <span class="pill">Binnenkort</span>
+        <p class="eyebrow" style="margin-top:18px">Voor organisatoren</p>
+        <h2>Organiseer je groepsritten voor anderen?</h2>
+        <p>Voor professionals die fietsnetwerken uitbouwen en groepsritten organiseren: voor bedrijven, teams, events of een vaste groep klanten.</p>
+        <ul><li>Besloten ritten en clubs, toegankelijk met één code of deellink</li><li>Je deelnemers rijden gratis mee, met de Rider+-functies binnen jouw ritten</li><li>Jij beheert de deelnemerslijst en de code</li><li>Op factuur, buiten de App Store</li></ul>
+      </div>
+      <div class="org-card">
+        <h3>Interesse?</h3>
+        <p>Het ambassadeursniveau komt eraan. Neem contact met ons op, dan bekijken we samen wat je nodig hebt.</p>
+        <a class="btn btn-yellow" href="mailto:info@opencyclinggroup.com?subject=Ambassadeur%20OCG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Neem contact op</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2 id="support">Support</h2>
-<p>Een vraag, een probleem of een idee? Mail naar <a href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a>.</p>
-<p>Je account verwijderen kan in de app via je profiel.</p>
-<p>Lees ook het <a href="privacy.html">privacybeleid</a>.</p>
+<section id="abonnementen" class="alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2>Abonnementen</h2>
+      <p class="lead">Nieuwe accounts krijgen een welkomstmaand Rider+. Daarna kies je zelf.</p>
+    </div>
+    <div class="plans"><div class="plan reveal"><h3>Free Rider</h3><ul><li>Onbeperkt deelnemen aan ritten</li><li>Aansluiten bij clubs en groepschat</li><li>Route bekijken en weer bij vertrek</li><li>1 eigen rit per week, tot 10 deelnemers</li></ul></div><div class="plan reveal"><h3>Rider</h3><ul><li>5 eigen ritten per week</li><li>Tot 20 deelnemers per rit</li><li>Routes downloaden (GPX)</li><li>Weer bij vertrek</li></ul></div><div class="plan featured reveal"><h3>Rider+</h3><ul><li>Onbeperkt eigen ritten en deelnemers</li><li>GPX-route toevoegen aan je ritten</li><li>Weer langs de route met grafieken</li><li>Eigen club aanmaken en beheren</li></ul></div></div>
+    <p class="plans-note">Prijzen zie je in de app. Je abonnement loopt via Apple. <a href="support.html#abonnementen">Vergelijk alle functies</a></p>
+  </div>
+</section>
+
+<section id="goodies">
+  <div class="wrap">
+    <div class="goodies-teaser">
+      <div class="photo reveal"><img src="assets/img/sjoepapkes-jerseys.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825"></div>
+      <div class="reveal">
+        <p class="eyebrow">OCG Goodies</p>
+        <h2>Sjoepapkes: ventieldopjes met karakter</h2>
+        <p class="lead" style="margin-bottom:24px">Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG-goodiesshop, later aangevuld met OCG-merchandise.</p>
+        <a class="btn btn-primary" href="goodies.html">Naar de goodies<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer>OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285</footer>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="brand/ocg-logo-horizontal.svg" alt="OCG" width="112" height="34">
+      <p>Samen fietsen, zonder gedoe.</p>
+      <p><a href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a></p>
+    </div>
+    <div>
+      <h4>De app</h4>
+      <ul>
+        <li><a href="index.html#hoe">Hoe het werkt</a></li>
+        <li><a href="index.html#organisatoren">Organisatoren</a></li>
+        <li><a href="index.html#abonnementen">Abonnementen</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Meer</h4>
+      <ul>
+        <li><a href="goodies.html">Goodies</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="legal">OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285</p>
+  </div>
+</footer>
+<script>
+  // Fade-in bij scrollen; zonder JS of IntersectionObserver blijft alles gewoon zichtbaar.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 </body>
 </html>

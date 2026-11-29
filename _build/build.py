@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""Bouwt de OCG-site (home, goodies, support) in NL, EN en FR.
+
+Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
+
+- Output: gewone statische HTML in de root van ocg-site. Geen afhankelijkheden, relatieve links:
+  de site werkt op GitHub Pages, op elke andere host, of als bestanden die je ergens oplaadt.
+- De map _build wordt door GitHub Pages (Jekyll) niet gepubliceerd.
+- privacy.html en privacy-en.html worden NIET door dit script beheerd: hun URL's staan in de
+  App Store-listing en blijven ongewijzigd.
+- Teksten pas je hieronder aan in T (per taal), daarna opnieuw draaien.
+"""
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIL = "info@opencyclinggroup.com"
+LANGS = ["nl", "en", "fr"]
+SUFFIX = {"nl": "", "en": "-en", "fr": "-fr"}
+# Er is (nog) geen Franse privacyverklaring; FR verwijst naar de Engelse.
+PRIVACY = {"nl": "privacy.html", "en": "privacy-en.html", "fr": "privacy-en.html"}
+
+
+def page_file(page, lang):
+    return f"{page}{SUFFIX[lang]}.html"
+
+
+ICON = {
+    "users": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    "cal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    "cloud": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>',
+    "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>',
+}
+
+# ------------------------------------------------------------------ TEKSTEN
+T = {
+"nl": dict(
+    html_lang="nl", title="OCG — Open Cycling Group · samen fietsen, zonder gedoe",
+    desc="OCG is een app om samen te fietsen: ritten vinden en plannen, clubs en teams, de kalender met toertochten en het weer langs je route.",
+    nav_how="Hoe het werkt", nav_together="Samen", nav_org="Organisatoren", nav_plans="Abonnementen", nav_goodies="Goodies", nav_support="Support",
+    soon="Binnenkort in de App Store",
+    hero_h1='Samen fietsen, <span>zonder gedoe</span>',
+    hero_lead="Vind een rit in je buurt, plan je eigen rit en spreek af met wie meerijdt. OCG brengt fietsers, clubs en groepen samen.",
+    hero_cta1="Hoe het werkt", hero_cta2="Voor organisatoren",
+    how_eyebrow="Hoe het werkt", how_h2="Van rit vinden tot samen vertrekken",
+    steps=[("Vind een rit", "Op het startscherm zie je ritten in je buurt en van je clubs. In de kalender staan ook de toertochten uit de bondskalender."),
+           ("Rij mee", "Open een rit: organisator, afstand, tempo, vertrekpunt en het weer. Tik op <em>Ik kom</em> en je staat op de lijst."),
+           ("Spreek af", "In de ritchat maak je praktische afspraken met iedereen die meerijdt. Na de rit geef je hem een score.")],
+    tog_eyebrow="Samen", tog_h2="Fietsen is beter in groep",
+    tog_lead="OCG draait om de mensen met wie je rijdt: je club, je team en de groep die zondag vertrekt.",
+    feats=[("users", "Clubs en teams", "Sluit aan bij een club, rij mee in een team en praat in de groepschat."),
+           ("chat", "Ritchat", "Praktische afspraken met iedereen die zich voor de rit aanmeldde."),
+           ("cal", "Eén kalender", "Ritten van rijders en clubs, toertochten en events, per maand of als lijst."),
+           ("cloud", "Weer langs de route", "Temperatuur, wind en neerslag bij vertrek; met Rider+ ook onderweg.")],
+    photo_ph="📷 Hier komt een foto van een groepsrit",
+    org_pill="Binnenkort", org_eyebrow="Voor organisatoren", org_h2="Organiseer je groepsritten voor anderen?",
+    org_p="Voor professionals die fietsnetwerken uitbouwen en groepsritten organiseren: voor bedrijven, teams, events of een vaste groep klanten.",
+    org_list=["Besloten ritten en clubs, toegankelijk met één code of deellink",
+              "Je deelnemers rijden gratis mee, met de Rider+-functies binnen jouw ritten",
+              "Jij beheert de deelnemerslijst en de code",
+              "Op factuur, buiten de App Store"],
+    org_card_h="Interesse?", org_card_p="Het ambassadeursniveau komt eraan. Neem contact met ons op, dan bekijken we samen wat je nodig hebt.",
+    org_btn="Neem contact op", org_subject="Ambassadeur OCG",
+    plans_h2="Abonnementen", plans_lead="Nieuwe accounts krijgen een welkomstmaand Rider+. Daarna kies je zelf.",
+    plans=[("Free Rider", ["Onbeperkt deelnemen aan ritten", "Aansluiten bij clubs en groepschat", "Route bekijken en weer bij vertrek", "1 eigen rit per week, tot 10 deelnemers"]),
+           ("Rider", ["5 eigen ritten per week", "Tot 20 deelnemers per rit", "Routes downloaden (GPX)", "Weer bij vertrek"]),
+           ("Rider+", ["Onbeperkt eigen ritten en deelnemers", "GPX-route toevoegen aan je ritten", "Weer langs de route met grafieken", "Eigen club aanmaken en beheren"])],
+    plans_note='Prijzen zie je in de app. Je abonnement loopt via Apple. <a href="{support}#abonnementen">Vergelijk alle functies</a>',
+    gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: ventieldopjes met karakter",
+    gt_p="Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG-goodiesshop, later aangevuld met OCG-merchandise.",
+    gt_btn="Naar de goodies",
+    f_tag="Samen fietsen, zonder gedoe.", f_app="De app", f_more="Meer", f_privacy="Privacy",
+    f_legal="OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285",
+    # goodies
+    g_title="OCG Goodies — Sjoepapkes en meer", g_desc="Sjoepapkes ventieldopjes en OCG-merchandise.",
+    g_pill="Webshop opent binnenkort", g_h1="OCG Goodies",
+    g_lead="Kleine dingen voor wie graag fietst. We starten met Sjoepapkes, later volgt OCG-merchandise.",
+    sj_p1="Ventieldopjes uit de 3D-printer, ontworpen om je fiets een eigen gezicht te geven: koerstruitjes in Belgische kleuren, smileys en meer.",
+    sj_p2="Sjoepapkes krijgt een nieuw leven als deel van OCG. Dezelfde dopjes, nu bij de fietsers die samen rijden.",
+    shop_h="De webshop opent binnenkort", shop_p="Wil je als eerste weten wanneer je kan bestellen? Mail ons.", shop_btn="Hou me op de hoogte", shop_subject="Sjoepapkes",
+    merch_eyebrow="Later", merch_h2="OCG-merchandise", merch_lead="We werken aan een kleine lijn met het OCG-logo.", merch_ph="Ontwerp volgt",
+    # support
+    s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
+    s_h1="Support", s_lead="Handleiding, abonnementen en contact.",
+    s_guide="Handleiding",
+    guide=[("Account en profiel.", "Maak een account met je e-mailadres en een wachtwoord van minstens 8 tekens, met letters en cijfers. Vul je alias en adres in en kies twee stralen: de <em>lokale straal</em> voor ritten in de buurt op het startscherm, de <em>uitgebreide straal</em> om in de kalender te zien welke starts dichtbij liggen (groen)."),
+           ("Een rit vinden.", "Op <em>Home</em> staan je volgende ritten, de ritten van je clubs en ritten in de buurt. In de <em>Kalender</em> zie je alles per maand, met filters voor individuele ritten, clubritten, bondritten en events."),
+           ("Meerijden.", "Open een rit: je ziet wie organiseert, afstand, tempo en duur, het vertrekpunt en het weer. Tik op <em>Ik kom</em>. Afmelden kan tot het vertrek."),
+           ("Zelf een rit plannen.", "Tik op de gele <strong>+</strong> onderaan. Vul titel, vertrek, afstand en tempo in. Met Rider+ laad je een GPX-route op: dan worden afstand en duur berekend."),
+           ("Afspreken.", "Na je aanmelding open je de <em>ritchat</em> via de gele knop naast de organisator. Hij sluit 4 uur na de geschatte aankomst."),
+           ("Na de rit.", "Je kan de rit tot 24 uur na de aankomst een score geven. Je notitie is enkel zichtbaar voor de organisator; de anderen zien het gemiddelde."),
+           ("Clubs en teams.", "Onder <em>Clubs</em> zoek je een club en vraag je toegang. Met Rider+ richt je zelf een club op en nodig je leden uit.")],
+    pw="Wachtwoord vergeten? Tik op het inlogscherm op <em>Wachtwoord vergeten?</em>: je krijgt een code van 8 cijfers per mail.",
+    s_plans="Abonnementen",
+    cmp_head=["Functie", "Free Rider", "Rider", "Rider+"],
+    cmp=[("Deelnemen aan ritten", "onbeperkt", "onbeperkt", "onbeperkt"), ("Clubs en groepschat", "✓", "✓", "✓"),
+         ("Eigen ritten per week", "1", "5", "onbeperkt"), ("Deelnemers per rit", "tot 10", "tot 20", "onbeperkt"),
+         ("Route bekijken op de kaart", "✓", "✓", "✓"), ("Route downloaden (GPX)", "–", "✓", "✓"),
+         ("GPX-route toevoegen aan je rit", "–", "–", "✓"), ("Weer bij vertrek", "✓", "✓", "✓"),
+         ("Weer langs de route met grafieken", "–", "–", "✓"), ("Ritchat", "✓", "✓", "✓"),
+         ("Eigen club aanmaken en beheren", "–", "–", "✓")],
+    apple="Je abonnement loopt via Apple. Stoppen of wijzigen kan op je iPhone: Instellingen › je naam › Abonnementen.",
+    c_h="Een vraag, een probleem of een idee?", c_p="Mail ons, we antwoorden zo snel mogelijk.",
+    del_acc="Je account verwijderen kan in de app via je profiel.", read_priv='Lees ook het <a href="{privacy}">privacybeleid</a>.',
+),
+"en": dict(
+    html_lang="en", title="OCG — Open Cycling Group · ride together, without the hassle",
+    desc="OCG is an app for riding together: find and plan rides, clubs and teams, a calendar with organised rides and the weather along your route.",
+    nav_how="How it works", nav_together="Together", nav_org="Organisers", nav_plans="Subscriptions", nav_goodies="Goodies", nav_support="Support",
+    soon="Coming soon to the App Store",
+    hero_h1='Ride together, <span>without the hassle</span>',
+    hero_lead="Find a ride nearby, plan your own and agree on the details with everyone who joins. OCG brings riders, clubs and groups together.",
+    hero_cta1="How it works", hero_cta2="For organisers",
+    how_eyebrow="How it works", how_h2="From finding a ride to rolling out together",
+    steps=[("Find a ride", "The home screen shows rides nearby and from your clubs. The calendar also lists organised rides from the federation calendar."),
+           ("Join", "Open a ride: organiser, distance, pace, start and the weather. Tap <em>I'm in</em> and you're on the list."),
+           ("Make plans", "Use the ride chat to sort out the details with everyone who's joining. After the ride, give it a score.")],
+    tog_eyebrow="Together", tog_h2="Cycling is better in a group",
+    tog_lead="OCG is about the people you ride with: your club, your team and the group heading out on Sunday.",
+    feats=[("users", "Clubs and teams", "Join a club, ride in a team and talk in the group chat."),
+           ("chat", "Ride chat", "Practical arrangements with everyone who signed up for the ride."),
+           ("cal", "One calendar", "Rides from riders and clubs, organised rides and events, by month or as a list."),
+           ("cloud", "Weather along the route", "Temperature, wind and rain at the start; with Rider+ along the way too.")],
+    photo_ph="📷 A group ride photo goes here",
+    org_pill="Coming soon", org_eyebrow="For organisers", org_h2="Do you organise group rides for others?",
+    org_p="For professionals who build cycling networks and organise group rides: for companies, teams, events or a regular group of clients.",
+    org_list=["Private rides and clubs, open with a single code or share link",
+              "Your participants ride along for free, with the Rider+ features within your rides",
+              "You manage the participant list and the code",
+              "Invoiced, outside the App Store"],
+    org_card_h="Interested?", org_card_p="The ambassador level is on its way. Get in touch and we'll look at what you need together.",
+    org_btn="Get in touch", org_subject="OCG Ambassador",
+    plans_h2="Subscriptions", plans_lead="New accounts get a welcome month of Rider+. After that, it's your choice.",
+    plans=[("Free Rider", ["Join unlimited rides", "Join clubs and group chat", "View the route and weather at the start", "1 own ride per week, up to 10 riders"]),
+           ("Rider", ["5 own rides per week", "Up to 20 riders per ride", "Download routes (GPX)", "Weather at the start"]),
+           ("Rider+", ["Unlimited own rides and riders", "Add a GPX route to your rides", "Weather along the route with charts", "Create and manage your own club"])],
+    plans_note='Prices are shown in the app. Subscriptions are billed by Apple. <a href="{support}#subscriptions">Compare all features</a>',
+    gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: valve caps with character",
+    gt_p="3D-printed valve caps: jerseys in Belgian colours, smileys and more. Soon available in the OCG goodies shop, later joined by OCG merchandise.",
+    gt_btn="See the goodies",
+    f_tag="Ride together, without the hassle.", f_app="The app", f_more="More", f_privacy="Privacy",
+    f_legal="OCG is an app by Triple Solutions BV · company number 0788.708.285",
+    g_title="OCG Goodies — Sjoepapkes and more", g_desc="Sjoepapkes valve caps and OCG merchandise.",
+    g_pill="Shop opening soon", g_h1="OCG Goodies",
+    g_lead="Small things for people who love to ride. We start with Sjoepapkes; OCG merchandise follows later.",
+    sj_p1="3D-printed valve caps, designed to give your bike a face of its own: jerseys in Belgian colours, smileys and more.",
+    sj_p2="Sjoepapkes gets a new life as part of OCG. The same caps, now with the riders who ride together.",
+    shop_h="The shop opens soon", shop_p="Want to know first when you can order? Drop us a line.", shop_btn="Keep me posted", shop_subject="Sjoepapkes",
+    merch_eyebrow="Later", merch_h2="OCG merchandise", merch_lead="We're working on a small line with the OCG logo.", merch_ph="Design coming",
+    s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
+    s_h1="Support", s_lead="Guide, subscriptions and contact.",
+    s_guide="Guide",
+    guide=[("Account and profile.", "Create an account with your email and a password of at least 8 characters with letters and digits. Add your alias and address and choose two radii: the <em>local radius</em> for rides nearby on the home screen, the <em>extended radius</em> to see in the calendar which starts are close (green)."),
+           ("Find a ride.", "<em>Home</em> lists your next rides, your clubs' rides and rides nearby. The <em>Calendar</em> shows everything by month, with filters for individual rides, club rides, federation rides and events."),
+           ("Join.", "Open a ride to see the organiser, distance, pace and duration, the start and the weather. Tap <em>I'm in</em>. You can leave until the start."),
+           ("Plan a ride.", "Tap the yellow <strong>+</strong> at the bottom. Enter a title, start, distance and pace. With Rider+ you upload a GPX route to calculate distance and duration."),
+           ("Make arrangements.", "Once signed up, open the <em>ride chat</em> with the yellow button next to the organiser. It closes 4 hours after the expected finish."),
+           ("After the ride.", "You can score the ride until 24 hours after the finish. Your note is visible to the organiser only; others see the average."),
+           ("Clubs and teams.", "Under <em>Clubs</em>, find a club and request access. With Rider+ you create your own club and invite members.")],
+    pw="Forgot your password? Tap <em>Forgot password?</em> on the sign-in screen to get an 8-digit code by email.",
+    s_plans="Subscriptions",
+    cmp_head=["Feature", "Free Rider", "Rider", "Rider+"],
+    cmp=[("Join rides", "unlimited", "unlimited", "unlimited"), ("Clubs and group chat", "✓", "✓", "✓"),
+         ("Own rides per week", "1", "5", "unlimited"), ("Riders per ride", "up to 10", "up to 20", "unlimited"),
+         ("View the route on the map", "✓", "✓", "✓"), ("Download routes (GPX)", "–", "✓", "✓"),
+         ("Add a GPX route to your ride", "–", "–", "✓"), ("Weather at the start", "✓", "✓", "✓"),
+         ("Weather along the route with charts", "–", "–", "✓"), ("Ride chat", "✓", "✓", "✓"),
+         ("Create and manage your own club", "–", "–", "✓")],
+    apple="Subscriptions are billed by Apple. To stop or change one: Settings › your name › Subscriptions on your iPhone.",
+    c_h="A question, a problem or an idea?", c_p="Email us and we'll get back to you as soon as we can.",
+    del_acc="You can delete your account in the app from your profile.", read_priv='Read the <a href="{privacy}">privacy policy</a>.',
+),
+"fr": dict(
+    html_lang="fr", title="OCG — Open Cycling Group · rouler ensemble, sans prise de tête",
+    desc="OCG est une app pour rouler ensemble : trouver et planifier des sorties, clubs et équipes, un calendrier des randonnées et la météo le long de votre parcours.",
+    nav_how="Comment ça marche", nav_together="Ensemble", nav_org="Organisateurs", nav_plans="Abonnements", nav_goodies="Goodies", nav_support="Support",
+    soon="Bientôt sur l'App Store",
+    hero_h1='Rouler ensemble, <span>sans prise de tête</span>',
+    hero_lead="Trouvez une sortie près de chez vous, planifiez la vôtre et organisez-vous avec ceux qui roulent avec vous. OCG rassemble cyclistes, clubs et groupes.",
+    hero_cta1="Comment ça marche", hero_cta2="Pour les organisateurs",
+    how_eyebrow="Comment ça marche", how_h2="De la sortie trouvée au départ en groupe",
+    steps=[("Trouvez une sortie", "L'écran d'accueil montre les sorties près de chez vous et celles de vos clubs. Le calendrier reprend aussi les randonnées du calendrier fédéral."),
+           ("Participez", "Ouvrez une sortie : organisateur, distance, allure, départ et météo. Touchez <em>I'm in</em> et vous êtes sur la liste."),
+           ("Organisez-vous", "Dans le chat de la sortie, réglez les détails avec tous les participants. Après la sortie, donnez-lui une note.")],
+    tog_eyebrow="Ensemble", tog_h2="Le vélo, c'est mieux en groupe",
+    tog_lead="OCG, ce sont les gens avec qui vous roulez : votre club, votre équipe et le groupe qui part dimanche.",
+    feats=[("users", "Clubs et équipes", "Rejoignez un club, roulez en équipe et discutez dans le chat de groupe."),
+           ("chat", "Chat de sortie", "Des arrangements pratiques avec tous ceux qui se sont inscrits."),
+           ("cal", "Un seul calendrier", "Sorties de cyclistes et de clubs, randonnées et événements, par mois ou en liste."),
+           ("cloud", "Météo le long du parcours", "Température, vent et pluie au départ ; avec Rider+ aussi en route.")],
+    photo_ph="📷 Une photo de sortie en groupe viendra ici",
+    org_pill="Bientôt", org_eyebrow="Pour les organisateurs", org_h2="Vous organisez des sorties en groupe pour d'autres ?",
+    org_p="Pour les professionnels qui développent des réseaux cyclistes et organisent des sorties en groupe : pour des entreprises, des équipes, des événements ou un groupe fixe de clients.",
+    org_list=["Sorties et clubs privés, accessibles avec un seul code ou lien de partage",
+              "Vos participants roulent gratuitement, avec les fonctions Rider+ dans vos sorties",
+              "Vous gérez la liste des participants et le code",
+              "Sur facture, en dehors de l'App Store"],
+    org_card_h="Intéressé ?", org_card_p="Le niveau ambassadeur arrive bientôt. Contactez-nous et nous verrons ensemble ce dont vous avez besoin.",
+    org_btn="Nous contacter", org_subject="Ambassadeur OCG",
+    plans_h2="Abonnements", plans_lead="Les nouveaux comptes reçoivent un mois de bienvenue Rider+. Ensuite, c'est vous qui choisissez.",
+    plans=[("Free Rider", ["Participation illimitée aux sorties", "Rejoindre des clubs et le chat de groupe", "Voir le parcours et la météo au départ", "1 sortie perso par semaine, jusqu'à 10 participants"]),
+           ("Rider", ["5 sorties perso par semaine", "Jusqu'à 20 participants par sortie", "Télécharger les parcours (GPX)", "Météo au départ"]),
+           ("Rider+", ["Sorties et participants illimités", "Ajouter un parcours GPX à vos sorties", "Météo le long du parcours avec graphiques", "Créer et gérer votre propre club"])],
+    plans_note='Les prix sont indiqués dans l\'app. L\'abonnement passe par Apple. <a href="{support}#abonnements">Comparer toutes les fonctions</a>',
+    gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes : des bouchons de valve qui ont du caractère",
+    gt_p="Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG, complétée plus tard par du merchandising OCG.",
+    gt_btn="Voir les goodies",
+    f_tag="Rouler ensemble, sans prise de tête.", f_app="L'app", f_more="Plus", f_privacy="Confidentialité",
+    f_legal="OCG est une app de Triple Solutions BV · numéro d'entreprise 0788.708.285",
+    g_title="OCG Goodies — Sjoepapkes et plus", g_desc="Bouchons de valve Sjoepapkes et merchandising OCG.",
+    g_pill="Boutique bientôt ouverte", g_h1="OCG Goodies",
+    g_lead="De petites choses pour ceux qui aiment rouler. Nous commençons avec Sjoepapkes ; le merchandising OCG suivra.",
+    sj_p1="Des bouchons de valve imprimés en 3D, pensés pour donner un visage à votre vélo : maillots aux couleurs belges, smileys et plus encore.",
+    sj_p2="Sjoepapkes reprend vie au sein d'OCG. Les mêmes bouchons, désormais chez les cyclistes qui roulent ensemble.",
+    shop_h="La boutique ouvre bientôt", shop_p="Envie de savoir en premier quand vous pourrez commander ? Écrivez-nous.", shop_btn="Tenez-moi au courant", shop_subject="Sjoepapkes",
+    merch_eyebrow="Plus tard", merch_h2="Merchandising OCG", merch_lead="Nous préparons une petite ligne avec le logo OCG.", merch_ph="Design à venir",
+    s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
+    s_h1="Support", s_lead="Guide, abonnements et contact.",
+    s_guide="Guide",
+    guide=[("Compte et profil.", "Créez un compte avec votre e-mail et un mot de passe d'au moins 8 caractères, avec lettres et chiffres. Indiquez votre alias et votre adresse et choisissez deux rayons : le <em>rayon local</em> pour les sorties proches sur l'écran d'accueil, le <em>rayon étendu</em> pour voir dans le calendrier quels départs sont proches (en vert)."),
+           ("Trouver une sortie.", "<em>Home</em> affiche vos prochaines sorties, celles de vos clubs et les sorties proches. Le <em>Calendar</em> montre tout par mois, avec des filtres pour les sorties individuelles, de club, fédérales et les événements."),
+           ("Participer.", "Ouvrez une sortie pour voir l'organisateur, la distance, l'allure et la durée, le départ et la météo. Touchez <em>I'm in</em>. Vous pouvez vous désinscrire jusqu'au départ."),
+           ("Planifier une sortie.", "Touchez le <strong>+</strong> jaune en bas. Indiquez un titre, le départ, la distance et l'allure. Avec Rider+, chargez un parcours GPX pour calculer distance et durée."),
+           ("S'organiser.", "Une fois inscrit, ouvrez le <em>chat de la sortie</em> avec le bouton jaune à côté de l'organisateur. Il se ferme 4 heures après l'arrivée prévue."),
+           ("Après la sortie.", "Vous pouvez noter la sortie jusqu'à 24 heures après l'arrivée. Votre commentaire n'est visible que par l'organisateur ; les autres voient la moyenne."),
+           ("Clubs et équipes.", "Sous <em>Clubs</em>, cherchez un club et demandez l'accès. Avec Rider+, créez votre propre club et invitez des membres.")],
+    pw="Mot de passe oublié ? Touchez <em>Forgot password?</em> sur l'écran de connexion : vous recevez un code à 8 chiffres par e-mail.",
+    s_plans="Abonnements",
+    cmp_head=["Fonction", "Free Rider", "Rider", "Rider+"],
+    cmp=[("Participer aux sorties", "illimité", "illimité", "illimité"), ("Clubs et chat de groupe", "✓", "✓", "✓"),
+         ("Sorties perso par semaine", "1", "5", "illimité"), ("Participants par sortie", "jusqu'à 10", "jusqu'à 20", "illimité"),
+         ("Voir le parcours sur la carte", "✓", "✓", "✓"), ("Télécharger le parcours (GPX)", "–", "✓", "✓"),
+         ("Ajouter un parcours GPX à la sortie", "–", "–", "✓"), ("Météo au départ", "✓", "✓", "✓"),
+         ("Météo le long du parcours avec graphiques", "–", "–", "✓"), ("Chat de sortie", "✓", "✓", "✓"),
+         ("Créer et gérer votre propre club", "–", "–", "✓")],
+    apple="L'abonnement passe par Apple. Pour l'arrêter ou le modifier : Réglages › votre nom › Abonnements sur votre iPhone.",
+    c_h="Une question, un problème ou une idée ?", c_p="Écrivez-nous, nous répondons dès que possible.",
+    del_acc="Vous pouvez supprimer votre compte dans l'app, via votre profil.", read_priv='Lisez aussi la <a href="{privacy}">politique de confidentialité</a> (en anglais).',
+    fr_note="L'app est disponible en néerlandais et en anglais ; les libellés en italique sont ceux de la version anglaise.",
+),
+}
+ANCHOR_PLANS = {"nl": "abonnementen", "en": "subscriptions", "fr": "abonnements"}
+
+
+# ------------------------------------------------------------------ BOUWSTENEN
+def head(t, title, desc, page, lang):
+    alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_file(page, l)}">' for l in LANGS)
+    return f'''<!DOCTYPE html>
+<html lang="{t['html_lang']}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{alts}
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ocg-icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+'''
+
+
+def nav(t, page, lang):
+    home = page_file("index", lang)
+    def a(href, label, cls=""):
+        return f'<a href="{href}" class="{cls}">{label}</a>'
+    links = [
+        a(f"{home}#hoe", t["nav_how"], "hide-sm"),
+        a(f"{home}#organisatoren", t["nav_org"], "hide-sm"),
+        a(f"{home}#{ANCHOR_PLANS[lang]}", t["nav_plans"], "hide-sm"),
+        a(page_file("goodies", lang), t["nav_goodies"], "active" if page == "goodies" else ""),
+        a(page_file("support", lang), t["nav_support"], "active" if page == "support" else ""),
+    ]
+    langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
+    return f'''<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="{home}"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
+    <nav class="nav-links">{"".join(links)}</nav>
+    <div class="lang">{langs}</div>
+  </div>
+</header>
+'''
+
+
+def footer(t, lang):
+    home = page_file("index", lang)
+    return f'''<footer>
+  <div class="wrap">
+    <div>
+      <img src="brand/ocg-logo-horizontal.svg" alt="OCG" width="112" height="34">
+      <p>{t['f_tag']}</p>
+      <p><a href="mailto:{MAIL}">{MAIL}</a></p>
+    </div>
+    <div>
+      <h4>{t['f_app']}</h4>
+      <ul>
+        <li><a href="{home}#hoe">{t['nav_how']}</a></li>
+        <li><a href="{home}#organisatoren">{t['nav_org']}</a></li>
+        <li><a href="{home}#{ANCHOR_PLANS[lang]}">{t['nav_plans']}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{t['f_more']}</h4>
+      <ul>
+        <li><a href="{page_file('goodies', lang)}">{t['nav_goodies']}</a></li>
+        <li><a href="{page_file('support', lang)}">{t['nav_support']}</a></li>
+        <li><a href="{PRIVACY[lang]}">{t['f_privacy']}</a></li>
+      </ul>
+    </div>
+    <p class="legal">{t['f_legal']}</p>
+  </div>
+</footer>
+<script>
+  // Fade-in bij scrollen; zonder JS of IntersectionObserver blijft alles gewoon zichtbaar.
+  (function () {{
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {{ els.forEach(function (e) {{ e.classList.add('in'); }}); return; }}
+    var io = new IntersectionObserver(function (entries) {{
+      entries.forEach(function (en) {{ if (en.isIntersecting) {{ en.target.classList.add('in'); io.unobserve(en.target); }} }});
+    }}, {{ threshold: 0.12 }});
+    els.forEach(function (e) {{ io.observe(e); }});
+  }})();
+</script>
+</body>
+</html>
+'''
+
+
+def phone(src, alt, cls=""):
+    return f'<div class="phone {cls}"><img src="assets/img/{src}" alt="{alt}" loading="lazy" width="560" height="1217"></div>'
+
+
+# ------------------------------------------------------------------ PAGINA'S
+def home(lang):
+    t = T[lang]
+    support = page_file("support", lang)
+    steps = "".join(f'<div class="step reveal"><h3>{h}</h3><p>{p}</p></div>' for h, p in t["steps"])
+    feats = "".join(f'<li><span class="ico">{ICON[i]}</span><div><strong>{h}</strong><span>{p}</span></div></li>' for i, h, p in t["feats"])
+    org = "".join(f"<li>{x}</li>" for x in t["org_list"])
+    plans = "".join(
+        f'<div class="plan{" featured" if n == "Rider+" else ""} reveal"><h3>{n}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>'
+        for n, items in t["plans"])
+    mail_org = f'mailto:{MAIL}?subject={t["org_subject"].replace(" ", "%20")}'
+    return head(t, t["title"], t["desc"], "index", lang) + nav(t, "index", lang) + f'''
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="pill">{t['soon']}</span>
+      <h1>{t['hero_h1']}</h1>
+      <p class="lead">{t['hero_lead']}</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#hoe">{t['hero_cta1']}</a>
+        <a class="btn btn-ghost" href="#organisatoren">{t['hero_cta2']}</a>
+      </div>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      {phone("app-home.jpg", "", "p1")}
+      {phone("app-ride.jpg", "", "p2")}
+    </div>
+  </div>
+</section>
+
+<section id="hoe">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">{t['how_eyebrow']}</p>
+      <h2>{t['how_h2']}</h2>
+    </div>
+    <div class="steps">{steps}</div>
+  </div>
+</section>
+
+<section id="samen" class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">{t['tog_eyebrow']}</p>
+        <h2>{t['tog_h2']}</h2>
+        <p class="lead">{t['tog_lead']}</p>
+        <ul class="feature-list">{feats}</ul>
+      </div>
+      <div class="split-media media-duo reveal">
+        {phone("app-club.jpg", t['feats'][0][1])}
+        {phone("app-chat.jpg", t['feats'][1][1])}
+      </div>
+    </div>
+    <!-- PLACEHOLDER: vervang door een foto van een groepsrit (assets/img/groepsrit.jpg) -->
+    <div class="photo-placeholder reveal">{t['photo_ph']}</div>
+  </div>
+</section>
+
+<section id="organisatoren">
+  <div class="wrap">
+    <div class="org reveal">
+      <div>
+        <span class="pill">{t['org_pill']}</span>
+        <p class="eyebrow" style="margin-top:18px">{t['org_eyebrow']}</p>
+        <h2>{t['org_h2']}</h2>
+        <p>{t['org_p']}</p>
+        <ul>{org}</ul>
+      </div>
+      <div class="org-card">
+        <h3>{t['org_card_h']}</h3>
+        <p>{t['org_card_p']}</p>
+        <a class="btn btn-yellow" href="{mail_org}">{ICON['mail']}{t['org_btn']}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="{ANCHOR_PLANS[lang]}" class="alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <h2>{t['plans_h2']}</h2>
+      <p class="lead">{t['plans_lead']}</p>
+    </div>
+    <div class="plans">{plans}</div>
+    <p class="plans-note">{t['plans_note'].format(support=support)}</p>
+  </div>
+</section>
+
+<section id="goodies">
+  <div class="wrap">
+    <div class="goodies-teaser">
+      <div class="photo reveal"><img src="assets/img/sjoepapkes-jerseys.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825"></div>
+      <div class="reveal">
+        <p class="eyebrow">{t['gt_eyebrow']}</p>
+        <h2>{t['gt_h2']}</h2>
+        <p class="lead" style="margin-bottom:24px">{t['gt_p']}</p>
+        <a class="btn btn-primary" href="{page_file('goodies', lang)}">{t['gt_btn']}{ICON['arrow']}</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
+def goodies(lang):
+    t = T[lang]
+    mail = f'mailto:{MAIL}?subject={t["shop_subject"]}'
+    return head(t, t["g_title"], t["g_desc"], "goodies", lang) + nav(t, "goodies", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="pill soft">{t['g_pill']}</span>
+    <h1>{t['g_h1']}</h1>
+    <p class="lead">{t['g_lead']}</p>
+  </div>
+</section>
+
+<section id="sjoepapkes" class="alt">
+  <div class="wrap">
+    <div class="brand-block">
+      <div class="reveal">
+        <img src="assets/img/sjoepapkes-logo.png" alt="Sjoepapkes — Your bike. Your vibe." width="331" height="144" style="width:260px;margin-bottom:22px">
+        <p class="lead" style="margin-bottom:14px">{t['sj_p1']}</p>
+        <p style="color:var(--muted)">{t['sj_p2']}</p>
+      </div>
+      <div class="reveal"><img src="assets/img/sjoepapkes-jersey.jpg" alt="Sjoepapkes" style="border-radius:22px;box-shadow:var(--shadow-lg)" width="1100" height="825"></div>
+    </div>
+    <div class="gallery">
+      <img class="reveal" src="assets/img/sjoepapkes-emoji.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
+      <img class="reveal" src="assets/img/sjoepapkes-op-fiets.jpg" alt="Sjoepapkes" loading="lazy" width="825" height="1100">
+      <img class="reveal" src="assets/img/sjoepapkes-verpakt.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
+    </div>
+    <div id="shop" class="shop-box reveal">
+      <!-- SHOPIFY BUY BUTTON: plak hier de embed-code van de producten (Shopify › Buy Button-kanaal) -->
+      <h3>{t['shop_h']}</h3>
+      <p>{t['shop_p']}</p>
+      <a class="btn btn-yellow" href="{mail}">{ICON['mail']}{t['shop_btn']}</a>
+    </div>
+  </div>
+</section>
+
+<section id="merch">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">{t['merch_eyebrow']}</p>
+      <h2>{t['merch_h2']}</h2>
+      <p class="lead">{t['merch_lead']}</p>
+    </div>
+    <!-- PLACEHOLDER: OCG-merchandise -->
+    <div class="photo-placeholder reveal" style="min-height:180px;margin-top:0">{t['merch_ph']}</div>
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
+def support(lang):
+    t = T[lang]
+    guide = "".join(f"<li><strong>{h}</strong> {p}</li>" for h, p in t["guide"])
+    thead = "".join(f"<th>{x}</th>" for x in t["cmp_head"])
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in t["cmp"])
+    fr_note = f'<p style="color:var(--muted);font-size:.9rem">{t["fr_note"]}</p>' if "fr_note" in t else ""
+    return head(t, t["s_title"], t["s_desc"], "support", lang) + nav(t, "support", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{t['s_h1']}</h1>
+    <p class="lead">{t['s_lead']}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap doc">
+    <h2 id="{'handleiding' if lang == 'nl' else 'guide'}">{t['s_guide']}</h2>
+    {fr_note}
+    <ol>{guide}</ol>
+    <p style="margin-top:16px;color:var(--muted)">{t['pw']}</p>
+
+    <h2 id="{ANCHOR_PLANS[lang]}">{t['s_plans']}</h2>
+    <div class="table-scroll"><table class="compare"><thead><tr>{thead}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p style="margin-top:14px;color:var(--muted)">{t['apple']}</p>
+
+    <div id="contact" class="contact-card">
+      <h2>{t['c_h']}</h2>
+      <p>{t['c_p']}</p>
+      <a class="btn btn-yellow" href="mailto:{MAIL}">{ICON['mail']}{MAIL}</a>
+    </div>
+    <p style="margin-top:24px">{t['del_acc']}</p>
+    <p>{t['read_priv'].format(privacy=PRIVACY[lang])}</p>
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
+if __name__ == "__main__":
+    for lang in LANGS:
+        for name, fn in (("index", home), ("goodies", goodies), ("support", support)):
+            path = os.path.join(ROOT, page_file(name, lang))
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(fn(lang))
+            print("geschreven:", os.path.relpath(path, ROOT))

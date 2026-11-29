@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCG Goodies — Sjoepapkes et plus</title>
+<meta name="description" content="Bouchons de valve Sjoepapkes et merchandising OCG.">
+<link rel="alternate" hreflang="nl" href="goodies.html">
+<link rel="alternate" hreflang="en" href="goodies-en.html">
+<link rel="alternate" hreflang="fr" href="goodies-fr.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="ocg-icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index-fr.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
+    <nav class="nav-links"><a href="index-fr.html#hoe" class="hide-sm">Comment ça marche</a><a href="index-fr.html#organisatoren" class="hide-sm">Organisateurs</a><a href="index-fr.html#abonnements" class="hide-sm">Abonnements</a><a href="goodies-fr.html" class="active">Goodies</a><a href="support-fr.html" class="">Support</a></nav>
+    <div class="lang"><a href="goodies.html" class="" hreflang="nl">NL</a><a href="goodies-en.html" class="" hreflang="en">EN</a><a href="goodies-fr.html" class="active" hreflang="fr">FR</a></div>
+  </div>
+</header>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="pill soft">Boutique bientôt ouverte</span>
+    <h1>OCG Goodies</h1>
+    <p class="lead">De petites choses pour ceux qui aiment rouler. Nous commençons avec Sjoepapkes ; le merchandising OCG suivra.</p>
+  </div>
+</section>
+
+<section id="sjoepapkes" class="alt">
+  <div class="wrap">
+    <div class="brand-block">
+      <div class="reveal">
+        <img src="assets/img/sjoepapkes-logo.png" alt="Sjoepapkes — Your bike. Your vibe." width="331" height="144" style="width:260px;margin-bottom:22px">
+        <p class="lead" style="margin-bottom:14px">Des bouchons de valve imprimés en 3D, pensés pour donner un visage à votre vélo : maillots aux couleurs belges, smileys et plus encore.</p>
+        <p style="color:var(--muted)">Sjoepapkes reprend vie au sein d'OCG. Les mêmes bouchons, désormais chez les cyclistes qui roulent ensemble.</p>
+      </div>
+      <div class="reveal"><img src="assets/img/sjoepapkes-jersey.jpg" alt="Sjoepapkes" style="border-radius:22px;box-shadow:var(--shadow-lg)" width="1100" height="825"></div>
+    </div>
+    <div class="gallery">
+      <img class="reveal" src="assets/img/sjoepapkes-emoji.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
+      <img class="reveal" src="assets/img/sjoepapkes-op-fiets.jpg" alt="Sjoepapkes" loading="lazy" width="825" height="1100">
+      <img class="reveal" src="assets/img/sjoepapkes-verpakt.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
+    </div>
+    <div id="shop" class="shop-box reveal">
+      <!-- SHOPIFY BUY BUTTON: plak hier de embed-code van de producten (Shopify › Buy Button-kanaal) -->
+      <h3>La boutique ouvre bientôt</h3>
+      <p>Envie de savoir en premier quand vous pourrez commander ? Écrivez-nous.</p>
+      <a class="btn btn-yellow" href="mailto:info@opencyclinggroup.com?subject=Sjoepapkes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>Tenez-moi au courant</a>
+    </div>
+  </div>
+</section>
+
+<section id="merch">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Plus tard</p>
+      <h2>Merchandising OCG</h2>
+      <p class="lead">Nous préparons une petite ligne avec le logo OCG.</p>
+    </div>
+    <!-- PLACEHOLDER: OCG-merchandise -->
+    <div class="photo-placeholder reveal" style="min-height:180px;margin-top:0">Design à venir</div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="brand/ocg-logo-horizontal.svg" alt="OCG" width="112" height="34">
+      <p>Rouler ensemble, sans prise de tête.</p>
+      <p><a href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a></p>
+    </div>
+    <div>
+      <h4>L'app</h4>
+      <ul>
+        <li><a href="index-fr.html#hoe">Comment ça marche</a></li>
+        <li><a href="index-fr.html#organisatoren">Organisateurs</a></li>
+        <li><a href="index-fr.html#abonnements">Abonnements</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Plus</h4>
+      <ul>
+        <li><a href="goodies-fr.html">Goodies</a></li>
+        <li><a href="support-fr.html">Support</a></li>
+        <li><a href="privacy-en.html">Confidentialité</a></li>
+      </ul>
+    </div>
+    <p class="legal">OCG est une app de Triple Solutions BV · numéro d'entreprise 0788.708.285</p>
+  </div>
+</footer>
+<script>
+  // Fade-in bij scrollen; zonder JS of IntersectionObserver blijft alles gewoon zichtbaar.
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
