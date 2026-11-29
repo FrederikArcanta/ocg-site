@@ -10,6 +10,7 @@ Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
   App Store-listing en blijven ongewijzigd.
 - Teksten pas je hieronder aan in T (per taal), daarna opnieuw draaien.
 """
+import hashlib
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,13 @@ LANGS = ["nl", "en", "fr"]
 SUFFIX = {"nl": "", "en": "-en", "fr": "-fr"}
 # Er is (nog) geen Franse privacyverklaring; FR verwijst naar de Engelse.
 PRIVACY = {"nl": "privacy.html", "en": "privacy-en.html", "fr": "privacy-en.html"}
+
+
+def css_version():
+    """Korte hash van site.css: verandert de stylesheet, dan verandert de URL (?v=...),
+    zodat browsers geen oude CSS uit hun cache combineren met nieuwe HTML."""
+    with open(os.path.join(ROOT, "site.css"), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
 def page_file(page, lang):
@@ -256,7 +264,7 @@ def head(t, title, desc, page, lang):
 {alts}
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ocg-icon.png">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={css_version()}">
 </head>
 <body>
 '''
