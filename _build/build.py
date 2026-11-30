@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bouwt de OCG-site (home, goodies, support) in NL, EN en FR.
+"""Bouwt de OCG-site (home, goodies, support, clubs) in NL, EN en FR.
 
 Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
 
@@ -90,6 +90,28 @@ T = {
     # support
     s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
     s_h1="Support", s_lead="Handleiding, abonnementen en contact.",
+    cl_title="OCG — Clubs en teams", cl_desc="Zo richt je een club op in OCG, nodig je leden uit en werk je met teams.",
+    cl_nav="Clubs en teams", cl_h1="Clubs en teams", cl_lead="Zo richt je een club op, nodig je leden uit en werk je met teams.",
+    cl_intro="Lid zijn van een club of team kan met elk abonnement. Een club oprichten vraagt Rider+.",
+    cl_more='Een club oprichten of teams beheren? Lees <a href="{clubs}">de uitleg over clubs en teams</a>.',
+    cl=[("Een club oprichten", ["Ga naar <em>Clubs</em> en tik op <em>Club aanmaken</em>. Geef een naam en een korte beschrijving.",
+                                 "<strong>Zichtbaarheid:</strong> zichtbaar in zoeken, of onzichtbaar. Een onzichtbare club vind je enkel met een code.",
+                                 "<strong>Toegang:</strong> open, dan kan iedereen aansluiten, of op uitnodiging. Een onzichtbare club is altijd op uitnodiging.",
+                                 "Je kan één club bezitten."]),
+        ("Leden uitnodigen", ["Tik op het ticket op de clubpagina om een uitnodigingscode te maken. Elke code werkt één keer en is 7 dagen geldig.",
+                              "Het nieuwe lid gaat naar <em>Clubs</em>, tikt op <em>Toetreden met code</em> en vult de code in.",
+                              "Is je club zichtbaar en op uitnodiging, dan kunnen fietsers ook toegang vragen. Je keurt ze goed of weigert ze onder <em>Toegangsaanvragen</em>.",
+                              "Bij een open club sluit iedereen aan met één tik."]),
+        ("Teams", ["Beheerders maken teams aan, met een naam en een gemiddelde snelheid.",
+                   "Leden stappen zelf in en uit op de clubpagina.",
+                   "Per team kan je een verantwoordelijke aanduiden. Die moet lid zijn van het team.",
+                   "Elk team heeft een eigen teamchat, naast de groepschat van de club."]),
+        ("Ritten in je club", ["Elk lid kan een clubrit plannen: kies bij het aanmaken de club. De rit telt mee voor je eigen ritten per week.",
+                               "Een rit voor één team plant de verantwoordelijke van dat team of een beheerder. Enkel teamleden kunnen zich ervoor inschrijven."]),
+        ("Beheer", ["Maak leden beheerder. Beheerders maken codes, behandelen aanvragen, beheren teams en kunnen leden verwijderen.",
+                    "De eigenaar kan de club overdragen aan een lid met Rider+ dat nog geen eigen club heeft. Pas daarna kan de eigenaar de club verlaten.",
+                    "Enkel de eigenaar kan de club verwijderen. De ritten en de chat verdwijnen dan voor alle leden. Dat kan niet ongedaan gemaakt worden.",
+                    "Een club blijft actief zolang de eigenaar Rider+ heeft. Is dat niet meer zo, dan kan een lid met Rider+ de club overnemen en weer actief maken."])],
     s_guide="Handleiding",
     guide=[("Account en profiel.", "Maak een account met je e-mailadres en een wachtwoord van minstens 8 tekens, met letters en cijfers. Vul je alias en adres in en kies twee stralen: de <em>lokale straal</em> voor ritten in de buurt op het startscherm, de <em>uitgebreide straal</em> om in de kalender te zien welke starts dichtbij liggen (groen)."),
            ("Een rit vinden.", "Op <em>Home</em> staan je volgende ritten, de ritten van je clubs en ritten in de buurt. In de <em>Kalender</em> zie je alles per maand, met filters voor individuele ritten, clubritten, bondritten en events."),
@@ -156,6 +178,28 @@ T = {
     merch_eyebrow="Later", merch_h2="OCG merchandise", merch_lead="We're working on a small line with the OCG logo.", merch_ph="Design coming",
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
     s_h1="Support", s_lead="Guide, subscriptions and contact.",
+    cl_title="OCG — Clubs and teams", cl_desc="How to set up a club in OCG, invite members and work with teams.",
+    cl_nav="Clubs and teams", cl_h1="Clubs and teams", cl_lead="How to set up a club, invite your members and work with teams.",
+    cl_intro="Anyone can be a member of a club or team, on any plan. Setting up a club requires Rider+.",
+    cl_more='Setting up a club or managing teams? Read <a href="{clubs}">the guide to clubs and teams</a>.',
+    cl=[("Set up a club", ["Go to <em>Clubs</em> and tap <em>Create club</em>. Give it a name and a short description.",
+                           "<strong>Visibility:</strong> visible in search, or hidden. A hidden club can only be found with a code.",
+                           "<strong>Access:</strong> open, so anyone can join, or by invitation. A hidden club is always by invitation.",
+                           "You can own one club."]),
+        ("Invite members", ["Tap the ticket on the club page to create an invite code. Each code works once and is valid for 7 days.",
+                            "The new member goes to <em>Clubs</em>, taps <em>Join with code</em> and enters the code.",
+                            "If your club is visible and by invitation, riders can also request access. You accept or decline them under <em>Access requests</em>.",
+                            "An open club can be joined with a single tap."]),
+        ("Teams", ["Admins create teams, with a name and an average speed.",
+                   "Members join and leave teams themselves on the club page.",
+                   "Each team can have a team lead, who has to be a member of that team.",
+                   "Every team has its own team chat, next to the club's group chat."]),
+        ("Rides in your club", ["Any member can plan a club ride: pick the club when you create the ride. It counts towards your own rides per week.",
+                                "A ride for one team is planned by that team's lead or by an admin. Only team members can sign up for it."]),
+        ("Managing the club", ["Make members admin. Admins create codes, handle requests, manage teams and can remove members.",
+                               "The owner can hand the club over to a member with Rider+ who doesn't own a club yet. Only then can the owner leave the club.",
+                               "Only the owner can delete the club. Its rides and chat then disappear for all members. This cannot be undone.",
+                               "A club stays active as long as its owner has Rider+. If that's no longer the case, a member with Rider+ can take the club over and make it active again."])],
     s_guide="Guide",
     guide=[("Account and profile.", "Create an account with your email and a password of at least 8 characters with letters and digits. Add your alias and address and choose two radii: the <em>local radius</em> for rides nearby on the home screen, the <em>extended radius</em> to see in the calendar which starts are close (green)."),
            ("Find a ride.", "<em>Home</em> lists your next rides, your clubs' rides and rides nearby. The <em>Calendar</em> shows everything by month, with filters for individual rides, club rides, federation rides and events."),
@@ -222,6 +266,28 @@ T = {
     merch_eyebrow="Plus tard", merch_h2="Merchandising OCG", merch_lead="Nous préparons une petite ligne avec le logo OCG.", merch_ph="Design à venir",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
     s_h1="Support", s_lead="Guide, abonnements et contact.",
+    cl_title="OCG — Clubs et équipes", cl_desc="Comment créer un club dans OCG, inviter des membres et travailler avec des équipes.",
+    cl_nav="Clubs et équipes", cl_h1="Clubs et équipes", cl_lead="Comment créer un club, inviter vos membres et travailler avec des équipes.",
+    cl_intro="Tout le monde peut être membre d'un club ou d'une équipe, quel que soit l'abonnement. Créer un club demande Rider+.",
+    cl_more='Vous créez un club ou gérez des équipes ? Lisez <a href="{clubs}">le guide des clubs et équipes</a>.',
+    cl=[("Créer un club", ["Allez dans <em>Clubs</em> et touchez <em>Create club</em>. Donnez-lui un nom et une courte description.",
+                           "<strong>Visibilité :</strong> visible dans la recherche, ou invisible. Un club invisible ne se trouve qu'avec un code.",
+                           "<strong>Accès :</strong> ouvert, tout le monde peut rejoindre, ou sur invitation. Un club invisible est toujours sur invitation.",
+                           "Vous pouvez posséder un seul club."]),
+        ("Inviter des membres", ["Touchez le ticket sur la page du club pour créer un code d'invitation. Chaque code fonctionne une fois et reste valable 7 jours.",
+                                 "Le nouveau membre va dans <em>Clubs</em>, touche <em>Join with code</em> et saisit le code.",
+                                 "Si votre club est visible et sur invitation, les cyclistes peuvent aussi demander l'accès. Vous les acceptez ou refusez dans <em>Access requests</em>.",
+                                 "Un club ouvert se rejoint d'une seule touche."]),
+        ("Équipes", ["Les administrateurs créent des équipes, avec un nom et une vitesse moyenne.",
+                     "Les membres rejoignent et quittent eux-mêmes les équipes sur la page du club.",
+                     "Chaque équipe peut avoir un responsable, qui doit être membre de l'équipe.",
+                     "Chaque équipe a son propre chat, en plus du chat de groupe du club."]),
+        ("Les sorties du club", ["Tout membre peut planifier une sortie de club : choisissez le club en créant la sortie. Elle compte dans vos sorties perso par semaine.",
+                                 "Une sortie pour une seule équipe est planifiée par le responsable de l'équipe ou par un administrateur. Seuls les membres de l'équipe peuvent s'y inscrire."]),
+        ("Gestion", ["Nommez des membres administrateurs. Ils créent des codes, traitent les demandes, gèrent les équipes et peuvent retirer des membres.",
+                     "Le propriétaire peut céder le club à un membre Rider+ qui ne possède pas encore de club. Ce n'est qu'ensuite qu'il peut quitter le club.",
+                     "Seul le propriétaire peut supprimer le club. Les sorties et le chat disparaissent alors pour tous les membres. C'est définitif.",
+                     "Un club reste actif tant que son propriétaire a Rider+. Sinon, un membre Rider+ peut reprendre le club et le réactiver."])],
     s_guide="Guide",
     guide=[("Compte et profil.", "Créez un compte avec votre e-mail et un mot de passe d'au moins 8 caractères, avec lettres et chiffres. Indiquez votre alias et votre adresse et choisissez deux rayons : le <em>rayon local</em> pour les sorties proches sur l'écran d'accueil, le <em>rayon étendu</em> pour voir dans le calendrier quels départs sont proches (en vert)."),
            ("Trouver une sortie.", "<em>Home</em> affiche vos prochaines sorties, celles de vos clubs et les sorties proches. Le <em>Calendar</em> montre tout par mois, avec des filtres pour les sorties individuelles, de club, fédérales et les événements."),
@@ -305,6 +371,7 @@ def footer(t, lang):
         <li><a href="{home}#hoe">{t['nav_how']}</a></li>
         <li><a href="{home}#organisatoren">{t['nav_org']}</a></li>
         <li><a href="{home}#{ANCHOR_PLANS[lang]}">{t['nav_plans']}</a></li>
+        <li><a href="{page_file('clubs', lang)}">{t['cl_nav']}</a></li>
       </ul>
     </div>
     <div>
@@ -542,6 +609,7 @@ def support(lang):
     <h2 id="{'handleiding' if lang == 'nl' else 'guide'}">{t['s_guide']}</h2>
     {fr_note}
     <ol>{guide}</ol>
+    <p style="margin-top:16px">{t['cl_more'].format(clubs=page_file('clubs', lang))}</p>
     <p style="margin-top:16px;color:var(--muted)">{t['pw']}</p>
 
     <h2 id="{ANCHOR_PLANS[lang]}">{t['s_plans']}</h2>
@@ -561,9 +629,38 @@ def support(lang):
 ''' + footer(t, lang)
 
 
+def clubs(lang):
+    t = T[lang]
+    blocks = "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>" for h, items in t["cl"])
+    fr_note = f'<p style="color:var(--muted);font-size:.9rem">{t["fr_note"]}</p>' if "fr_note" in t else ""
+    return head(t, t["cl_title"], t["cl_desc"], "clubs", lang) + nav(t, "clubs", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{t['cl_h1']}</h1>
+    <p class="lead">{t['cl_lead']}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap doc">
+    <p>{t['cl_intro']}</p>
+    {fr_note}
+    {blocks}
+    <div id="contact" class="contact-card">
+      <h2>{t['c_h']}</h2>
+      <p>{t['c_p']}</p>
+      <a class="btn btn-yellow" href="mailto:{MAIL}">{ICON['mail']}{MAIL}</a>
+    </div>
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
 if __name__ == "__main__":
     for lang in LANGS:
-        for name, fn in (("index", home), ("goodies", goodies), ("support", support)):
+        for name, fn in (("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs)):
             path = os.path.join(ROOT, page_file(name, lang))
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(lang))
