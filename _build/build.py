@@ -442,6 +442,7 @@ def footer(t, lang):
 # Sociale media in de footer (kolom "Meer"). Een kanaal toevoegen = een regel hier.
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/profile.php?id=61596866230776"),
+    ("Instagram", "https://www.instagram.com/opencyclinggroup"),
 ]
 
 STORE_URL = {"ios": "https://apps.apple.com/be/app/ocg-open-cycling-group/id6839540200", "android": ""}
