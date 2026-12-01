@@ -62,12 +62,12 @@ T = {
            ("cal", "Eén kalender", "Ritten van rijders en clubs, toertochten en events, per maand of als lijst."),
            ("cloud", "Weer langs de route", "Temperatuur, wind en neerslag bij vertrek; met Rider+ ook onderweg.")],
     photo_ph="📷 Hier komt een foto van een groepsrit",
-    org_pill="Binnenkort", org_eyebrow="Voor organisatoren", org_h2="Organiseer je groepsritten voor anderen?",
+    org_pill="Nieuw", org_eyebrow="Voor organisatoren", org_h2="Organiseer je groepsritten voor anderen?",
     org_p="Voor professionals die fietsnetwerken uitbouwen en groepsritten organiseren: voor bedrijven, teams, events of een vaste groep klanten.",
     org_list=["Besloten ritten en clubs, toegankelijk met één code of deellink",
               "Je deelnemers rijden gratis mee, met de Rider+-functies binnen jouw ritten",
               "Jij beheert de deelnemerslijst en de code"],
-    org_card_h="Interesse?", org_card_p="Het ambassadeursniveau komt eraan. Neem contact met ons op, dan bekijken we samen wat je nodig hebt.",
+    org_card_h="Interesse?", org_card_p="Het ambassadeursniveau is beschikbaar. Neem contact met ons op, dan bekijken we samen welk pakket bij je past.",
     org_btn="Neem contact op", org_subject="Ambassadeur OCG",
     plans_h2="Abonnementen", plans_lead="Lanceringsactie: registreer je vóór 1 maart en Rider+ is gratis tot eind maart. Daarna krijgen nieuwe accounts een welkomstmaand Rider+.",
     plans=[("Free Rider", ["Onbeperkt deelnemen aan ritten", "Aansluiten bij clubs en groepschat", "Route bekijken en downloaden (GPX), weer bij vertrek", "1 eigen rit per week, tot 5 deelnemers"]),
@@ -94,6 +94,18 @@ T = {
     cl_nav="Clubs en teams", cl_h1="Clubs en teams", cl_lead="Zo richt je een club op, nodig je leden uit en werk je met teams.",
     cl_intro="Lid zijn van een club of team kan met elk abonnement. Een club oprichten vraagt Rider+.",
     cl_more='Een club oprichten of teams beheren? Lees <a href="{clubs}">de uitleg over clubs en teams</a>.',
+    rel_nav="Wat is er nieuw", rel_title="OCG — Wat is er nieuw", rel_desc="Wat er nieuw is in elke versie van de OCG-app.",
+    rel_h1="Wat is er nieuw", rel_lead="Per versie wat er voor jou veranderd is in de app.",
+    # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
+    rel=[("1.1.0", "december 2026", "iOS", [
+            "<strong>Agenda:</strong> één doorlopende lijst om door te scrollen. Je filtert op afstand, en ritten op dezelfde dag staan van dichtbij naar verder weg.",
+            "<strong>Ambassadeursniveau:</strong> voor organisatoren. Besloten clubs en ritten, toegankelijk met één code; je deelnemers rijden mee met de Rider+-functies.",
+            "<strong>Meldingen:</strong> na het aanmelden zie je eerst wat elke melding doet, en kies je zelf wat je wil ontvangen.",
+            "<strong>Ritten aanmaken</strong> doe je voortaan met de + in de tabbalk; daar kies je ook de club en het team.",
+            "<strong>Free Rider</strong> kan nu ook de route van een rit downloaden (GPX)."]),
+         ("1.0", "30 november 2026", "iOS", [
+            "Eerste versie in de App Store, in Europa.",
+            "Ritten en de kalender, clubs en teams met groepschat, de ritchat en het weer bij vertrek."])],
     cl=[("Een club oprichten", ["Ga naar <em>Clubs</em> en tik op <em>Club aanmaken</em>. Geef een naam en een korte beschrijving.",
                                  "<strong>Zichtbaarheid:</strong> zichtbaar in zoeken, of onzichtbaar. Een onzichtbare club vind je enkel met een code.",
                                  "<strong>Toegang:</strong> open, dan kan iedereen aansluiten, of op uitnodiging. Een onzichtbare club is altijd op uitnodiging.",
@@ -152,12 +164,12 @@ T = {
            ("cal", "One calendar", "Rides from riders and clubs, organised rides and events, by month or as a list."),
            ("cloud", "Weather along the route", "Temperature, wind and rain at the start; with Rider+ along the way too.")],
     photo_ph="📷 A group ride photo goes here",
-    org_pill="Coming soon", org_eyebrow="For organisers", org_h2="Do you organise group rides for others?",
+    org_pill="New", org_eyebrow="For organisers", org_h2="Do you organise group rides for others?",
     org_p="For professionals who build cycling networks and organise group rides: for companies, teams, events or a regular group of clients.",
     org_list=["Private rides and clubs, open with a single code or share link",
               "Your participants ride along for free, with the Rider+ features within your rides",
               "You manage the participant list and the code"],
-    org_card_h="Interested?", org_card_p="The ambassador level is on its way. Get in touch and we'll look at what you need together.",
+    org_card_h="Interested?", org_card_p="The ambassador level is now available. Get in touch and we'll find the package that fits you.",
     org_btn="Get in touch", org_subject="OCG Ambassador",
     plans_h2="Subscriptions", plans_lead="Launch offer: sign up before 1 March and Rider+ is free until the end of March. After that, new accounts get a welcome month of Rider+.",
     plans=[("Free Rider", ["Join unlimited rides", "Join clubs and group chat", "View and download the route (GPX), weather at the start", "1 own ride per week, up to 5 riders"]),
@@ -182,6 +194,17 @@ T = {
     cl_nav="Clubs and teams", cl_h1="Clubs and teams", cl_lead="How to set up a club, invite your members and work with teams.",
     cl_intro="Anyone can be a member of a club or team, on any plan. Setting up a club requires Rider+.",
     cl_more='Setting up a club or managing teams? Read <a href="{clubs}">the guide to clubs and teams</a>.',
+    rel_nav="What's new", rel_title="OCG — What's new", rel_desc="What's new in each version of the OCG app.",
+    rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
+    rel=[("1.1.0", "December 2026", "iOS", [
+            "<strong>Calendar:</strong> one continuous list to scroll through. Filter by distance; rides on the same day are sorted from nearest to furthest.",
+            "<strong>Ambassador level:</strong> for organisers. Private clubs and rides, open with a single code; your participants ride along with the Rider+ features.",
+            "<strong>Notifications:</strong> after signing up you first see what each notification does, and you choose what you want to receive.",
+            "<strong>Creating rides</strong> now happens with the + in the tab bar, where you also pick the club and team.",
+            "<strong>Free Rider</strong> can now download a ride's route too (GPX)."]),
+         ("1.0", "30 November 2026", "iOS", [
+            "First version in the App Store, in Europe.",
+            "Rides and the calendar, clubs and teams with group chat, the ride chat and the weather at the start."])],
     cl=[("Set up a club", ["Go to <em>Clubs</em> and tap <em>Create club</em>. Give it a name and a short description.",
                            "<strong>Visibility:</strong> visible in search, or hidden. A hidden club can only be found with a code.",
                            "<strong>Access:</strong> open, so anyone can join, or by invitation. A hidden club is always by invitation.",
@@ -240,12 +263,12 @@ T = {
            ("cal", "Un seul calendrier", "Sorties de cyclistes et de clubs, randonnées et événements, par mois ou en liste."),
            ("cloud", "Météo le long du parcours", "Température, vent et pluie au départ ; avec Rider+ aussi en route.")],
     photo_ph="📷 Une photo de sortie en groupe viendra ici",
-    org_pill="Bientôt", org_eyebrow="Pour les organisateurs", org_h2="Vous organisez des sorties en groupe pour d'autres ?",
+    org_pill="Nouveau", org_eyebrow="Pour les organisateurs", org_h2="Vous organisez des sorties en groupe pour d'autres ?",
     org_p="Pour les professionnels qui développent des réseaux cyclistes et organisent des sorties en groupe : pour des entreprises, des équipes, des événements ou un groupe fixe de clients.",
     org_list=["Sorties et clubs privés, accessibles avec un seul code ou lien de partage",
               "Vos participants roulent gratuitement, avec les fonctions Rider+ dans vos sorties",
               "Vous gérez la liste des participants et le code"],
-    org_card_h="Intéressé ?", org_card_p="Le niveau ambassadeur arrive bientôt. Contactez-nous et nous verrons ensemble ce dont vous avez besoin.",
+    org_card_h="Intéressé ?", org_card_p="Le niveau ambassadeur est disponible. Contactez-nous et nous verrons ensemble quelle formule vous convient.",
     org_btn="Nous contacter", org_subject="Ambassadeur OCG",
     plans_h2="Abonnements", plans_lead="Offre de lancement : inscrivez-vous avant le 1er mars et Rider+ est gratuit jusqu'à fin mars. Ensuite, les nouveaux comptes reçoivent un mois de bienvenue Rider+.",
     plans=[("Free Rider", ["Participation illimitée aux sorties", "Rejoindre des clubs et le chat de groupe", "Voir et télécharger le parcours (GPX), météo au départ", "1 sortie perso par semaine, jusqu'à 5 participants"]),
@@ -270,6 +293,17 @@ T = {
     cl_nav="Clubs et équipes", cl_h1="Clubs et équipes", cl_lead="Comment créer un club, inviter vos membres et travailler avec des équipes.",
     cl_intro="Tout le monde peut être membre d'un club ou d'une équipe, quel que soit l'abonnement. Créer un club demande Rider+.",
     cl_more='Vous créez un club ou gérez des équipes ? Lisez <a href="{clubs}">le guide des clubs et équipes</a>.',
+    rel_nav="Nouveautés", rel_title="OCG — Nouveautés", rel_desc="Les nouveautés de chaque version de l'app OCG.",
+    rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
+    rel=[("1.1.0", "décembre 2026", "iOS", [
+            "<strong>Calendrier :</strong> une seule liste continue à faire défiler. Filtrez par distance ; les sorties d'un même jour sont triées de la plus proche à la plus éloignée.",
+            "<strong>Niveau ambassadeur :</strong> pour les organisateurs. Clubs et sorties privés, accessibles avec un seul code ; vos participants roulent avec les fonctions Rider+.",
+            "<strong>Notifications :</strong> après l'inscription, vous voyez d'abord à quoi sert chaque notification, et vous choisissez ce que vous voulez recevoir.",
+            "<strong>Créer une sortie</strong> se fait désormais avec le + dans la barre d'onglets, où vous choisissez aussi le club et l'équipe.",
+            "<strong>Free Rider</strong> peut désormais aussi télécharger le parcours d'une sortie (GPX)."]),
+         ("1.0", "30 novembre 2026", "iOS", [
+            "Première version dans l'App Store, en Europe.",
+            "Les sorties et le calendrier, les clubs et équipes avec chat de groupe, le chat de sortie et la météo au départ."])],
     cl=[("Créer un club", ["Allez dans <em>Clubs</em> et touchez <em>Create club</em>. Donnez-lui un nom et une courte description.",
                            "<strong>Visibilité :</strong> visible dans la recherche, ou invisible. Un club invisible ne se trouve qu'avec un code.",
                            "<strong>Accès :</strong> ouvert, tout le monde peut rejoindre, ou sur invitation. Un club invisible est toujours sur invitation.",
@@ -379,6 +413,7 @@ def footer(t, lang):
       <ul>
         <li><a href="{page_file('goodies', lang)}">{t['nav_goodies']}</a></li>
         <li><a href="{page_file('support', lang)}">{t['nav_support']}</a></li>
+        <li><a href="{page_file('nieuw', lang)}">{t['rel_nav']}</a></li>
         <li><a href="{PRIVACY[lang]}">{t['f_privacy']}</a></li>
       </ul>
     </div>
@@ -658,9 +693,34 @@ def clubs(lang):
 ''' + footer(t, lang)
 
 
+def nieuw(lang):
+    t = T[lang]
+    blocks = "".join(
+        f'<h2>{ver} <span class="pill">{platform}</span></h2>'
+        f'<p style="color:var(--muted);margin-top:-6px">{date}</p>'
+        "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+        for ver, date, platform, items in t["rel"])
+    return head(t, t["rel_title"], t["rel_desc"], "nieuw", lang) + nav(t, "nieuw", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{t['rel_h1']}</h1>
+    <p class="lead">{t['rel_lead']}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap doc">
+    {blocks}
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
 if __name__ == "__main__":
     for lang in LANGS:
-        for name, fn in (("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs)):
+        for name, fn in (("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw)):
             path = os.path.join(ROOT, page_file(name, lang))
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(lang))
