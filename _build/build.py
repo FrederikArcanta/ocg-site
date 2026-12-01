@@ -50,7 +50,7 @@ T = {
     soon="Nu in de App Store, binnenkort op Android", store_pre="Binnenkort in de", store_live="Download in de", store_pre_android="Binnenkort op",
     hero_h1='Samen fietsen, <span>zonder gedoe</span>',
     hero_lead="Vind een rit in je buurt, plan je eigen rit en spreek af met wie meerijdt. OCG brengt fietsers, clubs en groepen samen.",
-    hero_cta1="Hoe het werkt", hero_cta2="Voor organisatoren",
+    hero_cta1="Hoe het werkt", hero_cta2="Voor organisatoren", follow_us="Volg ons",
     how_eyebrow="Hoe het werkt", how_h2="Van rit vinden tot samen vertrekken",
     steps=[("Vind een rit", "Op het startscherm zie je ritten in je buurt en van je clubs. In de kalender staan ook de toertochten uit de bondskalender."),
            ("Rij mee", "Open een rit: organisator, afstand, tempo, vertrekpunt en het weer. Tik op <em>Ik kom</em> en je staat op de lijst."),
@@ -152,7 +152,7 @@ T = {
     soon="Now on the App Store, coming soon to Android", store_pre="Coming soon to the", store_live="Download on the", store_pre_android="Coming soon on",
     hero_h1='Ride together, <span>without the hassle</span>',
     hero_lead="Find a ride nearby, plan your own and agree on the details with everyone who joins. OCG brings riders, clubs and groups together.",
-    hero_cta1="How it works", hero_cta2="For organisers",
+    hero_cta1="How it works", hero_cta2="For organisers", follow_us="Follow us",
     how_eyebrow="How it works", how_h2="From finding a ride to rolling out together",
     steps=[("Find a ride", "The home screen shows rides nearby and from your clubs. The calendar also lists organised rides from the federation calendar."),
            ("Join", "Open a ride: organiser, distance, pace, start and the weather. Tap <em>I'm in</em> and you're on the list."),
@@ -251,7 +251,7 @@ T = {
     soon="Disponible sur l'App Store, bientôt sur Android", store_pre="Bientôt sur l'", store_live="Télécharger dans l'", store_pre_android="Bientôt sur",
     hero_h1='Rouler ensemble, <span>sans prise de tête</span>',
     hero_lead="Trouvez une sortie près de chez vous, planifiez la vôtre et organisez-vous avec ceux qui roulent avec vous. OCG rassemble cyclistes, clubs et groupes.",
-    hero_cta1="Comment ça marche", hero_cta2="Pour les organisateurs",
+    hero_cta1="Comment ça marche", hero_cta2="Pour les organisateurs", follow_us="Suivez-nous",
     how_eyebrow="Comment ça marche", how_h2="De la sortie trouvée au départ en groupe",
     steps=[("Trouvez une sortie", "L'écran d'accueil montre les sorties près de chez vous et celles de vos clubs. Le calendrier reprend aussi les randonnées du calendrier fédéral."),
            ("Participez", "Ouvrez une sortie : organisateur, distance, allure, départ et météo. Touchez <em>I'm in</em> et vous êtes sur la liste."),
@@ -450,6 +450,17 @@ APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pa
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6L21 12.6c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="currentColor"/></svg>'
 
 
+SOCIAL_SVG = {
+    "Facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
+    "Instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+}
+
+
+def follow(t):
+    links = "".join(f'<a href="{u}" target="_blank" rel="noopener">{SOCIAL_SVG.get(n, "")}<span>{n}</span></a>' for n, u in SOCIAL)
+    return f'<div class="follow"><span class="follow-label">{t["follow_us"]}</span>{links}</div>'
+
+
 def stores(t, dark=False):
     out = []
     for key, svg, pre_key, name in (("ios", APPLE_SVG, "store_pre", "App Store"),
@@ -491,6 +502,7 @@ def home(lang):
         <a class="btn btn-ghost" href="#organisatoren">{t['hero_cta2']}</a>
       </div>
       {stores(t)}
+      {follow(t)}
     </div>
     <div class="hero-brand">
       <img src="ocg-icon.png" alt="" width="96" height="96">

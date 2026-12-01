@@ -59,6 +59,12 @@ a { color: inherit; }
 .stores.on-dark { margin: 14px 0 12px; }
 .stores.on-dark .store.is-soon { color: #dfe5f2; border-color: rgba(255,255,255,.35); }
 @media (max-width: 900px) { .hero .stores { justify-content: center; } }
+.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px; font-weight: 700; color: var(--navy); }
+.follow-label { font-size: .95rem; }
+.follow a { display: inline-flex; align-items: center; gap: 7px; color: var(--navy); text-decoration: none; font-size: .95rem; }
+.follow a:hover { color: var(--accentText, var(--navy)); text-decoration: underline; }
+.follow svg { width: 22px; height: 22px; }
+@media (max-width: 900px) { .hero .follow { justify-content: center; } }
 
 /* SECTIONS */
 section { padding: 88px 0; }
