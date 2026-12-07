@@ -19,6 +19,8 @@ LANGS = ["nl", "en", "fr"]
 SUFFIX = {"nl": "", "en": "-en", "fr": "-fr"}
 # Er is (nog) geen Franse privacyverklaring; FR verwijst naar de Engelse.
 PRIVACY = {"nl": "privacy.html", "en": "privacy-en.html", "fr": "privacy-en.html"}
+# Anker van "account verwijderen" op support (Play Console vraagt een weblink om je account te laten verwijderen).
+ANCHOR_DELETE = {"nl": "account-verwijderen", "en": "delete-account", "fr": "supprimer-compte"}
 
 
 def css_version():
@@ -143,7 +145,12 @@ T = {
          ("Eigen club aanmaken en beheren", "–", "–", "✓")],
     apple="Betalen en abonnementen verlopen via de App Store of Google Play. Stoppen of wijzigen kan op je iPhone via Instellingen › je naam › Abonnementen, op Android in Google Play › je profielfoto › Betalingen en abonnementen › Abonnementen.",
     c_h="Een vraag, een probleem of een idee?", c_p="Mail ons, we antwoorden zo snel mogelijk.",
-    del_acc="Je account verwijderen kan in de app via je profiel.", read_priv='Lees ook het <a href="{privacy}">privacybeleid</a>.',
+    del_h="Je account verwijderen",
+    del_acc='In de app: <strong>Profiel › Account verwijderen</strong>. Zonder de app: mail naar <a href="mailto:{mail}">{mail}</a> vanaf het e-mailadres van je account en vraag om je account te verwijderen. We doen dat binnen een maand en bevestigen het per mail.',
+    del_list=["<strong>Gewist:</strong> je login, je profiel (naam, alias, e-mail, adres, coördinaten), je profielfoto, je toestellen en meldingsvoorkeuren, je club- en teamlidmaatschappen, je abonnementsgegevens bij ons en je inschrijvingen op komende ritten.",
+              "<strong>Afgelast:</strong> komende ritten die je organiseerde; de deelnemers krijgen een melding.",
+              "<strong>Blijft, zonder je naam</strong> (als \"Verwijderd lid\"): voorbije ritten, deelnames en chatberichten, zodat de geschiedenis van de anderen klopt.",
+              "Je abonnement stop je zelf bij Apple of in Google Play; je account verwijderen stopt de betaling niet."], read_priv='Lees ook het <a href="{privacy}">privacybeleid</a>.',
 ),
 "en": dict(
     html_lang="en", title="OCG — Open Cycling Group · ride together, without the hassle",
@@ -242,7 +249,12 @@ T = {
          ("Create and manage your own club", "–", "–", "✓")],
     apple="Payments and subscriptions go through the App Store or Google Play. To stop or change one: on your iPhone, Settings › your name › Subscriptions; on Android, Google Play › your profile picture › Payments & subscriptions › Subscriptions.",
     c_h="A question, a problem or an idea?", c_p="Email us and we'll get back to you as soon as we can.",
-    del_acc="You can delete your account in the app from your profile.", read_priv='Read the <a href="{privacy}">privacy policy</a>.',
+    del_h="Delete your account",
+    del_acc='In the app: <strong>Profile › Delete account</strong>. Without the app: email <a href="mailto:{mail}">{mail}</a> from your account\'s email address and ask us to delete your account. We do so within a month and confirm by email.',
+    del_list=["<strong>Deleted:</strong> your login, your profile (name, alias, email, address, coordinates), your profile photo, your devices and notification preferences, your club and team memberships, your subscription records with us and your sign-ups for upcoming rides.",
+              "<strong>Cancelled:</strong> upcoming rides you organised; the riders are notified.",
+              "<strong>Kept, without your name</strong> (as \"Deleted member\"): past rides, participations and chat messages, so the history of the others stays correct.",
+              "You cancel your subscription yourself with Apple or in Google Play; deleting your account does not stop the payment."], read_priv='Read the <a href="{privacy}">privacy policy</a>.',
 ),
 "fr": dict(
     html_lang="fr", title="OCG — Open Cycling Group · rouler ensemble, sans prise de tête",
@@ -341,7 +353,12 @@ T = {
          ("Créer et gérer votre propre club", "–", "–", "✓")],
     apple="Paiements et abonnements passent par l'App Store ou Google Play. Pour arrêter ou modifier un abonnement : sur iPhone, Réglages › votre nom › Abonnements ; sur Android, Google Play › votre photo de profil › Paiements et abonnements › Abonnements.",
     c_h="Une question, un problème ou une idée ?", c_p="Écrivez-nous, nous répondons dès que possible.",
-    del_acc="Vous pouvez supprimer votre compte dans l'app, via votre profil.", read_priv='Lisez aussi la <a href="{privacy}">politique de confidentialité</a> (en anglais).',
+    del_h="Supprimer votre compte",
+    del_acc='Dans l\'app : <strong>Profil › Supprimer le compte</strong>. Sans l\'app : écrivez à <a href="mailto:{mail}">{mail}</a> depuis l\'adresse e-mail de votre compte et demandez la suppression de votre compte. Nous le faisons dans le mois et vous le confirmons par e-mail.',
+    del_list=["<strong>Supprimé :</strong> votre connexion, votre profil (nom, alias, e-mail, adresse, coordonnées), votre photo de profil, vos appareils et préférences de notification, vos adhésions aux clubs et équipes, vos données d'abonnement chez nous et vos inscriptions aux sorties à venir.",
+              "<strong>Annulé :</strong> les sorties à venir que vous organisiez ; les participants sont prévenus.",
+              "<strong>Conservé, sans votre nom</strong> (comme « Membre supprimé ») : sorties passées, participations et messages de chat, pour que l'historique des autres reste correct.",
+              "Vous arrêtez votre abonnement vous-même chez Apple ou dans Google Play ; supprimer votre compte n'arrête pas le paiement."], read_priv='Lisez aussi la <a href="{privacy}">politique de confidentialité</a> (en anglais).',
     fr_note="L'app est disponible en néerlandais et en anglais ; les libellés en italique sont ceux de la version anglaise.",
 ),
 }
@@ -675,7 +692,9 @@ def support(lang):
       <p>{t['c_p']}</p>
       <a class="btn btn-yellow" href="mailto:{MAIL}">{ICON['mail']}{MAIL}</a>
     </div>
-    <p style="margin-top:24px">{t['del_acc']}</p>
+    <h2 id="{ANCHOR_DELETE[lang]}" style="margin-top:32px">{t['del_h']}</h2>
+    <p>{t['del_acc'].format(mail=MAIL)}</p>
+    <ul>{"".join(f"<li>{x}</li>" for x in t['del_list'])}</ul>
     <p>{t['read_priv'].format(privacy=PRIVACY[lang])}</p>
   </div>
 </section>

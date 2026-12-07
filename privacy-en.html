@@ -10,7 +10,7 @@
 <main>
 <h1 id="privacy-policy-ocg-open-cycling-group">Privacy Policy OCG (Open
 Cycling Group)</h1>
-<p><em>Last updated: 27 November 2026</em></p>
+<p><em>Last updated: 7 December 2026</em></p>
 <p>This policy explains which personal data the OCG app processes, why,
 where it is kept and who gets to see it.</p>
 <h2 id="1-who-is-responsible">1. Who is responsible</h2>
@@ -89,11 +89,11 @@ optional reason and a copy of the reported text</td>
 <tr>
 <td>Notification preferences and your device's push token</td>
 <td>Sending you the push notifications you switched on</td>
-<td>Consent (iOS asks for it)</td>
+<td>Consent (your device asks for it)</td>
 </tr>
 <tr>
-<td>Subscription: product, Apple transaction ID, purchase and expiry
-date, whether it auto-renews</td>
+<td>Subscription: product, Apple transaction ID or Google Play purchase
+token, purchase and expiry date, whether it auto-renews</td>
 <td>Activating and renewing your subscription</td>
 <td>Contract</td>
 </tr>
@@ -114,16 +114,18 @@ we do not track you across apps or websites.</p>
 <p><strong>Location.</strong> The app does not read your device's GPS.
 Coordinates come from the address you enter yourself and from the
 departure place of a ride. To turn an address into coordinates and to
-search for places, the app uses Apple's map services; what you type is
-sent to Apple for that.</p>
+search for places, the app uses Apple's map services on an iPhone and
+your device's address lookup on Android (usually a Google service); what
+you type is sent to that service. Maps on Android come from OpenFreeMap;
+like any map service, it receives your IP address and the map area you
+view.</p>
 <p><strong>Weather.</strong> The forecast for a ride comes from Apple
-WeatherKit. The app sends the coordinates of the ride (or points on its
-route) to Apple, not your name or account.</p>
-<p><strong>Strava.</strong> The code contains a Strava integration
-(linking an account, importing a route), but it is switched off in this
-version. If it is switched on, we will store your Strava athlete ID and
-the access tokens needed to fetch your routes, and update this
-policy.</p>
+WeatherKit on an iPhone and from Open-Meteo on Android. The app sends
+the coordinates of the ride (or points on its route), not your name or
+account.</p>
+<p><strong>Strava, Garmin, Komoot.</strong> OCG has no integration with
+these services. You share a route with OCG as a GPX file; we only
+receive that file.</p>
 <h2 id="3-who-sees-what">3. Who sees what</h2>
 <ul>
 <li><strong>Other signed-in users</strong> see your alias, first name,
@@ -151,8 +153,14 @@ subscriptions (App Store), weather (WeatherKit), maps and address
 search. When you buy, the app passes your OCG user ID to Apple (as
 <code>appAccountToken</code>) so we can link the purchase to your
 account. Apple notifies us of renewals and refunds.</li>
-<li><strong>Strava</strong> — only if the integration is switched on and
-you link your account (see above).</li>
+<li><strong>Google</strong> — on Android: push notifications (Firebase
+Cloud Messaging), purchases and subscriptions (Google Play) and address
+search. When you buy, the app passes your OCG user ID to Google Play so
+we can link the purchase to your account. Google notifies us of renewals
+and refunds.</li>
+<li><strong>Open-Meteo</strong> — on Android: weather (coordinates
+only).</li>
+<li><strong>OpenFreeMap</strong> — on Android: maps.</li>
 </ul>
 <p>We do not sell data and do not share it with others for their own
 purposes.</p>
@@ -164,7 +172,7 @@ automatically.</li>
 <li>Reports of a message or ride: until they are handled, and then 12
 more months; then deleted automatically.</li>
 <li>Your device's push token: until you sign out, delete your account,
-or Apple reports the token as invalid.</li>
+or Apple or Google reports the token as invalid.</li>
 <li>Subscription data: as long as your account exists; it is deleted
 together with your account.</li>
 <li>Rides, participations and chat messages: as long as your account
@@ -179,10 +187,10 @@ What happens then:</p>
 <ul>
 <li><strong>Deleted:</strong> your login, your profile (name, alias,
 email, address, coordinates, radius), your profile photo, your devices
-and notification preferences, whom you follow and block, your Strava
-link, your club join requests, your team memberships, your club
-memberships, your subscription records with us, and your sign-ups for
-rides that have not yet taken place.</li>
+and notification preferences, whom you follow and block, your club join
+requests, your team memberships, your club memberships, your
+subscription records with us, and your sign-ups for rides that have not
+yet taken place.</li>
 <li><strong>Cancelled:</strong> rides you organised that have not yet
 taken place. The participants are notified.</li>
 <li><strong>Deleted with the club:</strong> clubs you own and are the
@@ -201,7 +209,10 @@ switched on and you signed in that way, deleting your account also
 revokes the link with your Apple ID.</li>
 </ul>
 <p>You cancel the subscription itself with Apple (Settings › your name ›
-Subscriptions); deleting your account does not stop the payment.</p>
+Subscriptions) or in Google Play (Profile › Payments &amp; subscriptions
+› Subscriptions); deleting your account does not stop the payment.</p>
+<p>You can also request deletion without the app: see <a
+href="https://frederikarcanta.github.io/ocg-site/support-en.html#delete-account">https://frederikarcanta.github.io/ocg-site/support-en.html#delete-account</a>.</p>
 <h2 id="7-your-rights">7. Your rights</h2>
 <p>You have the right to:</p>
 <ul>
@@ -211,8 +222,8 @@ profile);</li>
 <li>have your data erased (see section 6);</li>
 <li>receive your data in a common format (portability);</li>
 <li>object to processing based on legitimate interest;</li>
-<li>withdraw consent you gave (e.g. switch notifications off in iOS,
-remove your profile photo).</li>
+<li>withdraw consent you gave (e.g. switch notifications off on your
+device, remove your profile photo).</li>
 </ul>
 <p>Send your request to <a
 href="mailto:info@opencyclinggroup.com">info@opencyclinggroup.com</a>.
