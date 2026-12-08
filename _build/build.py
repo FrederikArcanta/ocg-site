@@ -460,6 +460,7 @@ def footer(t, lang):
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/profile.php?id=61596866230776"),
     ("Instagram", "https://www.instagram.com/opencyclinggroup"),
+    ("Strava", "https://www.strava.com/clubs/opencyclinggroup"),
 ]
 
 STORE_URL = {"ios": "https://apps.apple.com/be/app/ocg-open-cycling-group/id6839540200", "android": ""}
@@ -470,6 +471,7 @@ PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .
 SOCIAL_SVG = {
     "Facebook": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
     "Instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    "Strava": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.39 17.94l-2.09-4.12h-3.06L15.39 24l5.15-10.18h-3.07M10.46 0l-7 13.83h4.17l2.83-5.6 2.84 5.6h4.17z"/></svg>',
 }
 
 
