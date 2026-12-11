@@ -106,7 +106,11 @@ T = {
     rel_nav="Wat is er nieuw", rel_title="OCG — Wat is er nieuw", rel_desc="Wat er nieuw is in elke versie van de OCG-app.",
     rel_h1="Wat is er nieuw", rel_lead="Per versie wat er voor jou veranderd is in de app.",
     # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
-    rel=[("1.1.0", "december 2026", "iOS", [
+    rel=[("1.2.0", "11 december 2026", "iOS en Android", [
+            "<strong>Nu ook op Android:</strong> OCG staat in Google Play, met dezelfde functies als op iPhone.",
+            "<strong>Routes delen:</strong> deel een GPX vanuit Strava, Garmin of Komoot naar OCG en je maakt meteen een rit. Titel, afstand en vertrekplaats komen uit de route, en het tempo als de route tijden bevat. Een route toevoegen kan met Rider+.",
+            "<strong>Eén abonnement:</strong> je abonnement hoort bij je account. Betaalde je in Google Play, dan geldt het ook op je iPhone; je beheert het in Google Play."]),
+         ("1.1.0", "december 2026", "iOS", [
             "<strong>Agenda:</strong> één doorlopende lijst om door te scrollen. Je filtert op afstand, en ritten op dezelfde dag staan van dichtbij naar verder weg.",
             "<strong>Ambassadeursniveau:</strong> voor organisatoren. Besloten clubs en ritten, toegankelijk met één code; je deelnemers rijden mee met de Rider+-functies.",
             "<strong>Meldingen:</strong> na het aanmelden zie je eerst wat elke melding doet, en kies je zelf wat je wil ontvangen.",
@@ -213,7 +217,11 @@ T = {
     cl_more='Setting up a club or managing teams? Read <a href="{clubs}">the guide to clubs and teams</a>.',
     rel_nav="What's new", rel_title="OCG — What's new", rel_desc="What's new in each version of the OCG app.",
     rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
-    rel=[("1.1.0", "December 2026", "iOS", [
+    rel=[("1.2.0", "11 December 2026", "iOS and Android", [
+            "<strong>Now on Android:</strong> OCG is on Google Play, with the same features as on iPhone.",
+            "<strong>Share routes:</strong> share a GPX from Strava, Garmin or Komoot to OCG and create a ride straight away. Title, distance and start come from the route, and the pace too when the route has times. Adding a route needs Rider+.",
+            "<strong>One subscription:</strong> your subscription belongs to your account. Paid in Google Play? It also counts on your iPhone; you manage it in Google Play."]),
+         ("1.1.0", "December 2026", "iOS", [
             "<strong>Calendar:</strong> one continuous list to scroll through. Filter by distance; rides on the same day are sorted from nearest to furthest.",
             "<strong>Ambassador level:</strong> for organisers. Private clubs and rides, open with a single code; your participants ride along with the Rider+ features.",
             "<strong>Notifications:</strong> after signing up you first see what each notification does, and you choose what you want to receive.",
@@ -320,7 +328,11 @@ T = {
     cl_more='Vous créez un club ou gérez des équipes ? Lisez <a href="{clubs}">le guide des clubs et équipes</a>.',
     rel_nav="Nouveautés", rel_title="OCG — Nouveautés", rel_desc="Les nouveautés de chaque version de l'app OCG.",
     rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
-    rel=[("1.1.0", "décembre 2026", "iOS", [
+    rel=[("1.2.0", "11 décembre 2026", "iOS et Android", [
+            "<strong>Désormais sur Android :</strong> OCG est sur Google Play, avec les mêmes fonctions que sur iPhone.",
+            "<strong>Partager des parcours :</strong> partagez un GPX depuis Strava, Garmin ou Komoot vers OCG et créez aussitôt une sortie. Le titre, la distance et le départ viennent du parcours, et le rythme aussi si le parcours contient des temps. Ajouter un parcours demande Rider+.",
+            "<strong>Un seul abonnement :</strong> votre abonnement est lié à votre compte. Payé sur Google Play ? Il vaut aussi sur votre iPhone ; vous le gérez dans Google Play."]),
+         ("1.1.0", "décembre 2026", "iOS", [
             "<strong>Calendrier :</strong> une seule liste continue à faire défiler. Filtrez par distance ; les sorties d'un même jour sont triées de la plus proche à la plus éloignée.",
             "<strong>Niveau ambassadeur :</strong> pour les organisateurs. Clubs et sorties privés, accessibles avec un seul code ; vos participants roulent avec les fonctions Rider+.",
             "<strong>Notifications :</strong> après l'inscription, vous voyez d'abord à quoi sert chaque notification, et vous choisissez ce que vous voulez recevoir.",
