@@ -108,7 +108,7 @@ T = {
     # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
     rel=[("1.2.0", "11 december 2026", "iOS en Android", [
             "<strong>Nu ook op Android:</strong> OCG staat in Google Play, met dezelfde functies als op iPhone.",
-            "<strong>Routes delen:</strong> deel een GPX vanuit Strava, Garmin of Komoot naar OCG en je maakt meteen een rit. Titel, afstand en vertrekplaats komen uit de route, en het tempo als de route tijden bevat. Een route toevoegen kan met Rider+.",
+            "<strong>Routes toevoegen:</strong> exporteer je route als GPX-bestand uit Strava (via de website), Garmin of Komoot en open het met OCG, of kies het bij een nieuwe rit. Titel, afstand en vertrekplaats komen uit de route, en het tempo als de route tijden bevat. Een route toevoegen kan met Rider+.",
             "<strong>Eén abonnement:</strong> je abonnement hoort bij je account. Betaalde je in Google Play, dan geldt het ook op je iPhone; je beheert het in Google Play."]),
          ("1.1.0", "december 2026", "iOS", [
             "<strong>Agenda:</strong> één doorlopende lijst om door te scrollen. Je filtert op afstand, en ritten op dezelfde dag staan van dichtbij naar verder weg.",
@@ -219,7 +219,7 @@ T = {
     rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
     rel=[("1.2.0", "11 December 2026", "iOS and Android", [
             "<strong>Now on Android:</strong> OCG is on Google Play, with the same features as on iPhone.",
-            "<strong>Share routes:</strong> share a GPX from Strava, Garmin or Komoot to OCG and create a ride straight away. Title, distance and start come from the route, and the pace too when the route has times. Adding a route needs Rider+.",
+            "<strong>Add routes:</strong> export your route as a GPX file from Strava (on the website), Garmin or Komoot and open it with OCG, or pick it when you create a ride. Title, distance and start come from the route, and the pace too when the route has times. Adding a route needs Rider+.",
             "<strong>One subscription:</strong> your subscription belongs to your account. Paid in Google Play? It also counts on your iPhone; you manage it in Google Play."]),
          ("1.1.0", "December 2026", "iOS", [
             "<strong>Calendar:</strong> one continuous list to scroll through. Filter by distance; rides on the same day are sorted from nearest to furthest.",
@@ -330,7 +330,7 @@ T = {
     rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
     rel=[("1.2.0", "11 décembre 2026", "iOS et Android", [
             "<strong>Désormais sur Android :</strong> OCG est sur Google Play, avec les mêmes fonctions que sur iPhone.",
-            "<strong>Partager des parcours :</strong> partagez un GPX depuis Strava, Garmin ou Komoot vers OCG et créez aussitôt une sortie. Le titre, la distance et le départ viennent du parcours, et le rythme aussi si le parcours contient des temps. Ajouter un parcours demande Rider+.",
+            "<strong>Ajouter des parcours :</strong> exportez votre parcours en fichier GPX depuis Strava (sur le site web), Garmin ou Komoot et ouvrez-le avec OCG, ou choisissez-le en créant une sortie. Le titre, la distance et le départ viennent du parcours, et le rythme aussi si le parcours contient des temps. Ajouter un parcours demande Rider+.",
             "<strong>Un seul abonnement :</strong> votre abonnement est lié à votre compte. Payé sur Google Play ? Il vaut aussi sur votre iPhone ; vous le gérez dans Google Play."]),
          ("1.1.0", "décembre 2026", "iOS", [
             "<strong>Calendrier :</strong> une seule liste continue à faire défiler. Filtrez par distance ; les sorties d'un même jour sont triées de la plus proche à la plus éloignée.",
