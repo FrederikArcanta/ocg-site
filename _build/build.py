@@ -106,7 +106,15 @@ T = {
     rel_nav="Wat is er nieuw", rel_title="OCG — Wat is er nieuw", rel_desc="Wat er nieuw is in elke versie van de OCG-app.",
     rel_h1="Wat is er nieuw", rel_lead="Per versie wat er voor jou veranderd is in de app.",
     # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
-    rel=[("1.2.0", "11 december 2026", "iOS en Android", [
+    rel=[("1.4.0", "december 2026", "iOS en Android", [
+            "<strong>Route uit Strava:</strong> deel een route in Strava naar OCG, of plak de link bij een nieuwe rit. Meld je één keer aan bij Strava, tik op \"GPX exporteren\" en de rit wordt voor je ingevuld. Een GPX-bestand van Garmin of Komoot kiezen kan nog altijd.",
+            "<strong>Hoogtemeters</strong> op de ritkaart en in het ritdetail; met Rider+ ook het hoogteprofiel van de route.",
+            "<strong>Op de ritkaart</strong> zie je hoe ver en in welke richting het vertrek ligt vanaf je adres.",
+            "<strong>Licht of donker thema,</strong> naar keuze.",
+            "<strong>Home is overzichtelijker:</strong> per onderdeel eerst één rit, tik op de titel om alles te zien.",
+            "<strong>Beoordelen</strong> doe je met een tik op de sterren; de starttijd kies je per 5 minuten.",
+            "<strong>Profiel en instellingen</strong> zijn herwerkt. Op Android kies je nu ook de taal van de app."]),
+         ("1.2.0", "11 december 2026", "iOS en Android", [
             "<strong>Nu ook op Android:</strong> OCG staat in Google Play, met dezelfde functies als op iPhone.",
             "<strong>Routes toevoegen:</strong> exporteer je route als GPX-bestand uit Strava (via de website), Garmin of Komoot en open het met OCG, of kies het bij een nieuwe rit. Titel, afstand en vertrekplaats komen uit de route, en het tempo als de route tijden bevat. Een route toevoegen kan met Rider+.",
             "<strong>Eén abonnement:</strong> je abonnement hoort bij je account. Betaalde je in Google Play, dan geldt het ook op je iPhone; je beheert het in Google Play."]),
@@ -217,7 +225,15 @@ T = {
     cl_more='Setting up a club or managing teams? Read <a href="{clubs}">the guide to clubs and teams</a>.',
     rel_nav="What's new", rel_title="OCG — What's new", rel_desc="What's new in each version of the OCG app.",
     rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
-    rel=[("1.2.0", "11 December 2026", "iOS and Android", [
+    rel=[("1.4.0", "December 2026", "iOS and Android", [
+            "<strong>Routes from Strava:</strong> share a route in Strava to OCG, or paste the link when creating a ride. Sign in to Strava once, tap \"Export GPX\" and the ride is filled in for you. You can still pick a GPX file from Garmin or Komoot.",
+            "<strong>Elevation gain</strong> on the ride card and in the ride details; with Rider+ also the route's elevation profile.",
+            "<strong>The ride card</strong> shows how far and in which direction the start is from your address.",
+            "<strong>Light or dark theme,</strong> your choice.",
+            "<strong>Home is clearer:</strong> one ride per section first, tap the title to see them all.",
+            "<strong>Rate a ride</strong> with a tap on the stars; start times are set in steps of 5 minutes.",
+            "<strong>Profile and settings</strong> have been reworked. On Android you can now also choose the app language."]),
+         ("1.2.0", "11 December 2026", "iOS and Android", [
             "<strong>Now on Android:</strong> OCG is on Google Play, with the same features as on iPhone.",
             "<strong>Add routes:</strong> export your route as a GPX file from Strava (on the website), Garmin or Komoot and open it with OCG, or pick it when you create a ride. Title, distance and start come from the route, and the pace too when the route has times. Adding a route needs Rider+.",
             "<strong>One subscription:</strong> your subscription belongs to your account. Paid in Google Play? It also counts on your iPhone; you manage it in Google Play."]),
@@ -328,7 +344,15 @@ T = {
     cl_more='Vous créez un club ou gérez des équipes ? Lisez <a href="{clubs}">le guide des clubs et équipes</a>.',
     rel_nav="Nouveautés", rel_title="OCG — Nouveautés", rel_desc="Les nouveautés de chaque version de l'app OCG.",
     rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
-    rel=[("1.2.0", "11 décembre 2026", "iOS et Android", [
+    rel=[("1.4.0", "décembre 2026", "iOS et Android", [
+            "<strong>Parcours depuis Strava :</strong> partagez un parcours de Strava vers OCG, ou collez le lien en créant une sortie. Connectez-vous une fois à Strava, touchez « Exporter GPX » et la sortie est remplie pour vous. Vous pouvez toujours choisir un fichier GPX de Garmin ou Komoot.",
+            "<strong>Dénivelé</strong> sur la carte de sortie et dans le détail ; avec Rider+, aussi le profil d'altitude du parcours.",
+            "<strong>Sur la carte de sortie,</strong> vous voyez à quelle distance et dans quelle direction se trouve le départ depuis votre adresse.",
+            "<strong>Thème clair ou sombre,</strong> au choix.",
+            "<strong>L'accueil est plus clair :</strong> d'abord une sortie par rubrique, touchez le titre pour tout voir.",
+            "<strong>Évaluer une sortie</strong> se fait d'une touche sur les étoiles ; l'heure de départ se choisit par 5 minutes.",
+            "<strong>Profil et réglages</strong> ont été revus. Sur Android, vous choisissez aussi la langue de l'app."]),
+         ("1.2.0", "11 décembre 2026", "iOS et Android", [
             "<strong>Désormais sur Android :</strong> OCG est sur Google Play, avec les mêmes fonctions que sur iPhone.",
             "<strong>Ajouter des parcours :</strong> exportez votre parcours en fichier GPX depuis Strava (sur le site web), Garmin ou Komoot et ouvrez-le avec OCG, ou choisissez-le en créant une sortie. Le titre, la distance et le départ viennent du parcours, et le rythme aussi si le parcours contient des temps. Ajouter un parcours demande Rider+.",
             "<strong>Un seul abonnement :</strong> votre abonnement est lié à votre compte. Payé sur Google Play ? Il vaut aussi sur votre iPhone ; vous le gérez dans Google Play."]),
