@@ -1,0 +1,320 @@
+/* OCG Shop — winkelmandje (fase 1: lokaal, zonder Shopify).
+ *
+ * - Het mandje staat in localStorage ("ocg-cart-v1") als lijst van regels {p: product, v: ventiel, m: model, q: aantal}.
+ *   Enkel id's: namen, foto's en prijzen komen uit de blok #shop-data van de pagina (in de taal van de pagina),
+ *   zodat het mandje over pagina's en talen heen werkt.
+ * - Staffel over ALLE Sjoepapkes in het mandje, gemengd, gulzig: zoveel mogelijk 5-tallen, dan 2-tallen, rest per stuk.
+ * - Verzending België: kost onder de grens, gratis vanaf de grens (op het bedrag na de staffel).
+ * - Afrekenen werkt nog niet (fase 3: Shopify-cart en checkout); de knop toont enkel een melding.
+ * - priceFor() moet gelijk lopen met tier_price() in _build/build.py.
+ */
+(function () {
+  'use strict';
+
+  var KEY = 'ocg-cart-v1';
+  var MAX_QTY = 99;
+
+  // ---------------------------------------------------------------- rekenregels (zonder DOM, ook in Node te testen)
+  function priceFor(n, staffel) {
+    var total = 0;
+    for (var i = 0; i < staffel.length; i++) {
+      var size = staffel[i][0], price = staffel[i][1];
+      total += Math.floor(n / size) * price;
+      n = n % size;
+    }
+    return total;
+  }
+
+  function totals(lines, products, staffel, verzending) {
+    var count = 0, list = 0;
+    lines.forEach(function (l) {
+      var p = products[l.p];
+      if (!p) return;
+      count += l.q;
+      list += l.q * p.price;
+    });
+    var sub = priceFor(count, staffel);
+    var ship = count === 0 ? 0 : (sub >= verzending.gratis_vanaf ? 0 : verzending.kost);
+    return { count: count, list: list, discount: list - sub, sub: sub, ship: ship, total: sub + ship };
+  }
+
+  // Volgende staffelstap: naar het volgende 5-tal, of bij één los dopje naar het volgende 2-tal.
+  function nextStep(count, staffel) {
+    var r = count % 5;
+    if (count === 0 || r === 0) return null;
+    var k = r === 1 ? 1 : 5 - r;
+    return { k: k, n: count + k, price: priceFor(count + k, staffel) };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep };
+    return;
+  }
+
+  // ---------------------------------------------------------------- pagina
+  var dataEl = document.getElementById('shop-data');
+  if (!dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var T = D.t;
+
+  function money(cents) {
+    var e = Math.floor(cents / 100), c = cents % 100;
+    var num = e + (D.lang === 'en' ? '.' : ',') + (c < 10 ? '0' : '') + c;
+    return D.lang === 'fr' ? num + '\u00a0€' : '€' + num;
+  }
+  function moneyShort(cents) {
+    if (cents % 100) return money(cents);
+    var e = String(cents / 100);
+    return D.lang === 'fr' ? e + '\u00a0€' : '€' + e;
+  }
+  function unit(n) { return n === 1 ? T.unit1 : T.unitN; }
+  function fill(tpl, vals) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return vals[k]; }); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---------------------------------------------------------------- opslag
+  function load() {
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { raw = []; }
+    if (!Array.isArray(raw)) return [];
+    // Enkel geldige regels houden (een product of model kan intussen verdwenen zijn).
+    return raw.filter(function (l) {
+      var p = l && D.products[l.p];
+      return p && D.valves[l.v] && (!l.m || p.models[l.m]) && l.q > 0;
+    }).map(function (l) { return { p: l.p, v: l.v, m: l.m || '', q: Math.min(MAX_QTY, Math.floor(l.q)) }; });
+  }
+  function save(lines) {
+    try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) { /* privévenster: mandje enkel voor deze pagina */ }
+  }
+
+  var lines = load();
+
+  function add(p, v, m, q) {
+    var hit = lines.filter(function (l) { return l.p === p && l.v === v && l.m === m; })[0];
+    if (hit) hit.q = Math.min(MAX_QTY, hit.q + q);
+    else lines.push({ p: p, v: v, m: m, q: Math.min(MAX_QTY, q) });
+    save(lines);
+    render();
+  }
+  function setQty(i, q) {
+    if (q <= 0) lines.splice(i, 1);
+    else lines[i].q = Math.min(MAX_QTY, q);
+    save(lines);
+    render();
+  }
+
+  // ---------------------------------------------------------------- lade
+  var drawer = document.getElementById('cart');
+  var shade = document.querySelector('.shade');
+  var openers = document.querySelectorAll('[data-cart-open]');
+  var $ = function (sel) { return drawer.querySelector(sel); };
+  var lastFocus = null;
+
+  function render() {
+    var s = totals(lines, D.products, D.staffel, D.verzending);
+    document.querySelectorAll('[data-cart-badge]').forEach(function (b) { b.textContent = s.count; });
+    openers.forEach(function (b) { b.setAttribute('aria-label', T.cart + ' (' + s.count + ')'); });
+    $('[data-cart-count]').textContent = s.count;
+
+    var ul = $('[data-cart-lines]');
+    ul.textContent = '';
+    lines.forEach(function (l, i) {
+      var p = D.products[l.p], v = D.valves[l.v];
+      var li = el('li', 'cart-line');
+      var img = el('img');
+      img.src = p.img; img.alt = ''; img.width = 68; img.height = 68;
+      li.appendChild(img);
+
+      var info = el('div');
+      var a = el('a', 'cart-name', p.name);
+      a.href = p.url;
+      info.appendChild(a);
+      var meta = el('span', 'cart-meta');
+      meta.appendChild(document.createTextNode(l.q + ' ' + unit(l.q) + ' · ' + (l.m ? p.models[l.m] + ' · ' : '')));
+      var tag = el('i', 'vtag');
+      tag.style.setProperty('--c', v.color);
+      meta.appendChild(tag);
+      meta.appendChild(document.createTextNode(v.name));
+      info.appendChild(meta);
+
+      var ctl = el('div', 'cart-ctl');
+      var minus = el('button', 'cart-step', '−');
+      minus.type = 'button';
+      minus.setAttribute('aria-label', T.less + ': ' + p.name);
+      minus.setAttribute('data-role', 'minus');
+      minus.addEventListener('click', function () { setQty(i, l.q - 1); focusLine(i, 'minus'); });
+      var qn = el('span', 'cart-q', String(l.q));
+      qn.setAttribute('aria-hidden', 'true');
+      var plus = el('button', 'cart-step', '+');
+      plus.type = 'button';
+      plus.setAttribute('aria-label', T.more + ': ' + p.name);
+      plus.setAttribute('data-role', 'plus');
+      plus.addEventListener('click', function () { setQty(i, l.q + 1); focusLine(i, 'plus'); });
+      var rm = el('button', 'cart-rm', T.remove);
+      rm.type = 'button';
+      rm.setAttribute('aria-label', T.remove + ': ' + p.name);
+      rm.setAttribute('data-role', 'rm');
+      rm.addEventListener('click', function () { setQty(i, 0); focusLine(i, 'rm'); });
+      ctl.appendChild(minus); ctl.appendChild(qn); ctl.appendChild(plus); ctl.appendChild(rm);
+      info.appendChild(ctl);
+      li.appendChild(info);
+
+      li.appendChild(el('b', 'cart-price', money(l.q * p.price)));
+      ul.appendChild(li);
+    });
+
+    var empty = s.count === 0;
+    $('[data-cart-empty]').hidden = !empty;
+    $('[data-cart-foot]').hidden = empty;
+
+    var hint = $('[data-cart-hint]');
+    var step = nextStep(s.count, D.staffel);
+    if (empty) hint.hidden = true;
+    else {
+      hint.hidden = false;
+      if (step) {
+        var txt = fill(T.hint, { k: step.k, unit: unit(step.k), p: moneyShort(step.price), n: step.n });
+        if (s.ship > 0 && step.price >= D.verzending.gratis_vanaf) txt += T.hint_ship;
+        hint.textContent = txt + '.';
+      } else {
+        hint.textContent = fill(T.hint_best, { p: moneyShort(priceFor(5, D.staffel) / 5) });
+      }
+    }
+
+    $('[data-cart-discount-row]').hidden = s.discount <= 0;
+    $('[data-cart-discount]').textContent = '−' + money(s.discount);
+    $('[data-cart-ship]').textContent = s.ship ? money(s.ship) : T.free;
+    $('[data-cart-total]').textContent = money(s.total);
+  }
+
+  // Na een wijziging in de lijst: de focus op een zinnige plaats houden.
+  function focusLine(i, role) {
+    var items = drawer.querySelectorAll('.cart-line');
+    var line = items[i] || items[i - 1];
+    var target = line ? line.querySelector('[data-role="' + role + '"]') : null;
+    (target || drawer.querySelector('.drawer-x')).focus();
+  }
+
+  function focusables() {
+    return Array.prototype.filter.call(
+      drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'),
+      function (e) { return e.offsetParent !== null; });
+  }
+
+  function open() {
+    if (!drawer.hidden) return;
+    lastFocus = document.activeElement;
+    $('[data-cart-msg]').textContent = '';
+    drawer.hidden = false;
+    shade.hidden = false;
+    document.documentElement.classList.add('cart-open');
+    openers.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    drawer.querySelector('.drawer-x').focus();
+  }
+  function close() {
+    if (drawer.hidden) return;
+    drawer.hidden = true;
+    shade.hidden = true;
+    document.documentElement.classList.remove('cart-open');
+    openers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    var back = lastFocus && document.contains(lastFocus) ? lastFocus : openers[0];
+    if (back) back.focus();
+  }
+
+  openers.forEach(function (b) { b.addEventListener('click', open); });
+  document.querySelectorAll('[data-cart-close]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      // Focus binnen de lade houden zolang ze open is.
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+  $('[data-cart-checkout]').addEventListener('click', function () {
+    $('[data-cart-msg]').textContent = T.checkout_soon;
+  });
+  // Ander tabblad wijzigde het mandje: bijwerken.
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { lines = load(); render(); } });
+
+  // ---------------------------------------------------------------- productpagina
+  var form = document.querySelector('.buy-form');
+  if (form) {
+    var qty = form.querySelector('input[name="qty"]');
+    var main = document.querySelector('[data-pdp-main]');
+    var modelName = form.querySelector('[data-model-name]');
+
+    function clampQty(n) { n = parseInt(n, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(MAX_QTY, n)); }
+    // .on volgt de gekozen radio (voor browsers zonder :has()).
+    function syncOn(name) {
+      form.querySelectorAll('input[name="' + name + '"]').forEach(function (r) { r.parentNode.classList.toggle('on', r.checked); });
+    }
+    function syncPack() {
+      var n = clampQty(qty.value);
+      form.querySelectorAll('input[name="pack"]').forEach(function (r) { r.checked = parseInt(r.value, 10) === n; });
+      syncOn('pack');
+    }
+    function showPhoto(src) {
+      if (!src || !main) return;
+      main.src = src;
+      document.querySelectorAll('.thumb').forEach(function (t) {
+        var on = t.getAttribute('data-src') === src;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'pack') { qty.value = t.value; syncOn('pack'); }
+      if (t.name === 'valve') syncOn('valve');
+      if (t.name === 'model') {
+        syncOn('model');
+        if (modelName) modelName.textContent = t.getAttribute('data-name');
+        showPhoto(t.getAttribute('data-src'));
+      }
+      if (t.name === 'qty') { qty.value = clampQty(qty.value); syncPack(); }
+    });
+    form.querySelectorAll('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        qty.value = clampQty(clampQty(qty.value) + parseInt(b.getAttribute('data-step'), 10));
+        syncPack();
+      });
+    });
+    document.querySelectorAll('.thumb').forEach(function (t) {
+      t.addEventListener('click', function () { showPhoto(t.getAttribute('data-src')); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = form.querySelector('input[name="valve"]:checked');
+      var m = form.querySelector('input[name="model"]:checked');
+      add(form.getAttribute('data-product'), v ? v.value : '', m ? m.value : '', clampQty(qty.value));
+      open();
+    });
+  }
+
+  // ---------------------------------------------------------------- shoppagina: filter Alles / Sjoepapkes / Merchandise
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (o) {
+        var on = o === c;
+        o.classList.toggle('on', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-cat]').forEach(function (s) { s.hidden = f !== 'all' && s.getAttribute('data-cat') !== f; });
+    });
+  });
+
+  render();
+})();

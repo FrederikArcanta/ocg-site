@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="fr" href="clubs-fr.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ocg-icon.png">
-<link rel="stylesheet" href="site.css?v=e707a95b">
+<link rel="stylesheet" href="site.css?v=eb1072ee">
 </head>
 <body>
 <header class="nav">
@@ -18,6 +18,7 @@
     <a class="nav-logo" href="index-en.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="index-en.html#hoe" class="hide-sm">How it works</a><a href="index-en.html#organisatoren" class="hide-sm">Organisers</a><a href="index-en.html#subscriptions" class="hide-sm">Subscriptions</a><a href="goodies-en.html" class="">Shop</a><a href="support-en.html" class="">Support</a></nav>
     <div class="lang"><a href="clubs.html" class="" hreflang="nl">NL</a><a href="clubs-en.html" class="active" hreflang="en">EN</a><a href="clubs-fr.html" class="" hreflang="fr">FR</a></div>
+    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
   </div>
 </header>
 
@@ -83,5 +84,25 @@
     els.forEach(function (e) { io.observe(e); });
   })();
 </script>
+<div class="shade" data-cart-close hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" hidden>
+  <header><h2 id="cart-title">Basket (<span data-cart-count>0</span>)</h2><button type="button" class="drawer-x" data-cart-close aria-label="Close">×</button></header>
+  <div class="drawer-body">
+    <ul class="cart-lines" data-cart-lines></ul>
+    <div class="cart-empty" data-cart-empty><p>Your basket is empty.</p><a class="btn btn-ghost" href="goodies-en.html">Go to the shop</a></div>
+    <p class="saving" data-cart-hint hidden></p>
+  </div>
+  <div class="foot" data-cart-foot hidden>
+    <div class="sum" data-cart-discount-row hidden><span>Volume discount</span><span data-cart-discount></span></div>
+    <div class="sum"><span>Shipping</span><span data-cart-ship></span></div>
+    <div class="sum total"><span>Total (incl. VAT)</span><span data-cart-total></span></div>
+    <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>Order as a business or club</b><br>You enter your VAT or company number at checkout.</span></label>
+    <button type="button" class="btn btn-primary" data-cart-checkout>Checkout</button>
+    <p class="checkout-msg" data-cart-msg role="status"></p>
+    <p class="pay">Secure payment with Bancontact or card</p>
+  </div>
+</aside>
+<script type="application/json" id="shop-data">{"lang": "en", "staffel": [[5, 2000], [2, 1000], [1, 750]], "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000}, "valves": {"presta": {"name": "Presta", "color": "#4FA88F"}, "schrader": {"name": "Schrader", "color": "#2F6FD6"}}, "products": {"koerstruitje": {"name": "Belgian jersey", "img": "assets/img/sjoepapkes-jersey.jpg", "url": "shop-koerstruitje-en.html", "price": 750, "models": {"m1": "model 1", "m2": "model 2"}}, "smileys": {"name": "Smileys with a cap", "img": "assets/img/sjoepapkes-koppen.jpg", "url": "shop-smileys-en.html", "price": 750, "models": {"rood": "red", "lichtblauw": "light blue", "groen": "green", "geel": "yellow", "donkerblauw": "dark blue"}}, "emoji": {"name": "Emoji", "img": "assets/img/sjoepapkes-emoji.jpg", "url": "shop-emoji-en.html", "price": 750, "models": {}}}, "t": {"cart": "Basket", "empty": "Your basket is empty.", "remove": "Remove", "less": "Fewer", "more": "More", "unit1": "cap", "unitN": "caps", "free": "Free", "hint": "{k} more {unit} and you pay {p} for {n}", "hint_ship": " — and shipping is free", "hint_best": "{p} per cap and free shipping.", "checkout_soon": "Checkout is coming soon."}}</script>
+<script src="shop.js?v=5209c328" defer></script>
 </body>
 </html>

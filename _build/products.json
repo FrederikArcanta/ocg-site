@@ -1,0 +1,66 @@
+{
+  "_uitleg": "Lokaal productbestand voor de shop (fase 1 van docs/webshop-plan.md in de OCG-repo). Wordt in fase 3 vervangen door Shopify-data. Bedragen in eurocent, incl. btw. Teksten per taal (nl/en/fr). Na een wijziging: python3 _build/build.py.",
+  "staffel": [[5, 2000], [2, 1000], [1, 750]],
+  "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000},
+  "ventielen": [
+    {"id": "presta", "kleur": "#4FA88F",
+     "naam": {"nl": "Presta", "en": "Presta", "fr": "Presta"},
+     "sub": {"nl": "Frans ventiel", "en": "French valve", "fr": "valve française"}},
+    {"id": "schrader", "kleur": "#2F6FD6",
+     "naam": {"nl": "Schrader", "en": "Schrader", "fr": "Schrader"},
+     "sub": {"nl": "autoventiel", "en": "car-type valve", "fr": "valve type auto"}}
+  ],
+  "producten": [
+    {
+      "id": "koerstruitje", "pagina": "shop-koerstruitje", "collectie": "sjoepapkes", "prijs": 750,
+      "naam": {"nl": "Koerstruitje België", "en": "Belgian jersey", "fr": "Maillot belge"},
+      "kort": {"nl": "Truitje in de Belgische kleuren", "en": "A jersey in the Belgian colours", "fr": "Un maillot aux couleurs de la Belgique"},
+      "lang": {"nl": "Een ventieldopje in de vorm van een koerstruitje in de Belgische kleuren.",
+               "en": "A valve cap shaped like a cycling jersey in the Belgian colours.",
+               "fr": "Un bouchon de valve en forme de maillot aux couleurs de la Belgique."},
+      "fotos": ["sjoepapkes-jersey.jpg", "sjoepapkes-jerseys.jpg", "sjoepapkes-op-fiets.jpg", "sjoepapkes-verpakt.jpg"],
+      "model_label": {"nl": "Model", "en": "Model", "fr": "Modèle"},
+      "_modellen": "De render toont twee modellen als foto, zonder naam. Namen hieronder zijn neutraal tot ze bevestigd zijn.",
+      "modellen": [
+        {"id": "m1", "foto": "sjoepapkes-jersey.jpg", "naam": {"nl": "model 1", "en": "model 1", "fr": "modèle 1"}},
+        {"id": "m2", "foto": "sjoepapkes-jerseys.jpg", "naam": {"nl": "model 2", "en": "model 2", "fr": "modèle 2"}}
+      ]
+    },
+    {
+      "id": "smileys", "pagina": "shop-smileys", "collectie": "sjoepapkes", "prijs": 750,
+      "naam": {"nl": "Smileys met pet", "en": "Smileys with a cap", "fr": "Smileys à casquette"},
+      "kort": {"nl": "Vijf kleuren, elk met een eigen kop", "en": "Five colours, each with its own face", "fr": "Cinq couleurs, chacune avec sa propre tête"},
+      "lang": {"nl": "Een ventieldopje met een pet en een eigen kop, in vijf kleuren.",
+               "en": "A valve cap with a cap and a face of its own, in five colours.",
+               "fr": "Un bouchon de valve avec une casquette et une tête bien à lui, en cinq couleurs."},
+      "fotos": ["sjoepapkes-koppen.jpg", "sjoepapkes-emoji.jpg", "sjoepapkes-verpakt.jpg"],
+      "model_label": {"nl": "Kleur", "en": "Colour", "fr": "Couleur"},
+      "_modellen": "Kleuren afgeleid van de foto sjoepapkes-koppen.jpg; enkel 'geel' staat letterlijk in de render. Te bevestigen.",
+      "modellen": [
+        {"id": "rood", "kleur": "#B3202A", "naam": {"nl": "rood", "en": "red", "fr": "rouge"}},
+        {"id": "lichtblauw", "kleur": "#A9CFEA", "naam": {"nl": "lichtblauw", "en": "light blue", "fr": "bleu clair"}},
+        {"id": "groen", "kleur": "#2E6B45", "naam": {"nl": "groen", "en": "green", "fr": "vert"}},
+        {"id": "geel", "kleur": "#F5D51E", "naam": {"nl": "geel", "en": "yellow", "fr": "jaune"}},
+        {"id": "donkerblauw", "kleur": "#2F4A7A", "naam": {"nl": "donkerblauw", "en": "dark blue", "fr": "bleu foncé"}}
+      ]
+    },
+    {
+      "id": "emoji", "pagina": "shop-emoji", "collectie": "sjoepapkes", "prijs": 750,
+      "naam": {"nl": "Emoji", "en": "Emoji", "fr": "Emoji"},
+      "kort": {"nl": "Knipoog, tong en meer", "en": "Wink, tongue out and more", "fr": "Clin d'œil, langue tirée et plus encore"},
+      "lang": {"nl": "Een ventieldopje als emoji: knipoog, tong en meer.",
+               "en": "A valve cap shaped like an emoji: wink, tongue out and more.",
+               "fr": "Un bouchon de valve en forme d'emoji : clin d'œil, langue tirée et plus encore."},
+      "fotos": ["sjoepapkes-emoji.jpg", "sjoepapkes-jerseys.jpg", "sjoepapkes-verpakt.jpg"],
+      "_modellen": "Geen modelkeuze: de render en het plan noemen geen modellen voor Emoji.",
+      "modellen": []
+    },
+    {
+      "id": "op-maat", "pagina": null, "collectie": "sjoepapkes", "prijs": null, "op_maat": true,
+      "naam": {"nl": "Jouw club of logo", "en": "Your club or logo", "fr": "Votre club ou logo"},
+      "kort": {"nl": "Voor clubs, teams en bedrijven", "en": "For clubs, teams and companies", "fr": "Pour les clubs, équipes et entreprises"},
+      "fotos": ["sjoepapkes-verpakt.jpg"],
+      "mail_onderwerp": {"nl": "Sjoepapkes op maat", "en": "Custom Sjoepapkes", "fr": "Sjoepapkes sur mesure"}
+    }
+  ]
+}

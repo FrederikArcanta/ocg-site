@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bouwt de OCG-site (home, goodies, support, clubs) in NL, EN en FR.
+"""Bouwt de OCG-site (home, shop, productpagina's, support, clubs, nieuw) in NL, EN en FR.
 
 Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
 
@@ -9,8 +9,11 @@ Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
 - privacy.html en privacy-en.html worden NIET door dit script beheerd: hun URL's staan in de
   App Store-listing en blijven ongewijzigd.
 - Teksten pas je hieronder aan in T (per taal), daarna opnieuw draaien.
+- Shop: producten, prijzen en staffel staan in _build/products.json; het winkelmandje is shop.js (extern script).
 """
 import hashlib
+import html
+import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,11 +26,35 @@ PRIVACY = {"nl": "privacy.html", "en": "privacy-en.html", "fr": "privacy-en.html
 ANCHOR_DELETE = {"nl": "account-verwijderen", "en": "delete-account", "fr": "supprimer-compte"}
 
 
-def css_version():
-    """Korte hash van site.css: verandert de stylesheet, dan verandert de URL (?v=...),
-    zodat browsers geen oude CSS uit hun cache combineren met nieuwe HTML."""
-    with open(os.path.join(ROOT, "site.css"), "rb") as f:
+def asset_version(name):
+    """Korte hash van een bestand (site.css, shop.js): verandert het bestand, dan verandert de URL (?v=...),
+    zodat browsers geen oude CSS of JS uit hun cache combineren met nieuwe HTML."""
+    with open(os.path.join(ROOT, name), "rb") as f:
         return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+# Lokaal productbestand van de shop (fase 1). In fase 3 komen deze gegevens uit Shopify.
+with open(os.path.join(ROOT, "_build", "products.json"), encoding="utf-8") as f:
+    SHOP = json.load(f)
+PRODUCTS = SHOP["producten"]
+VALVES = SHOP["ventielen"]
+
+
+def money(cents, lang, short=False):
+    """Bedrag in eurocent → tekst per taal: €7,50 (nl) · €7.50 (en) · 7,50 € (fr). short: €10 i.p.v. €10,00."""
+    e, c = divmod(cents, 100)
+    num = str(e) if short and c == 0 else f"{e}{'.' if lang == 'en' else ','}{c:02d}"
+    return f"{num}\u00a0€" if lang == "fr" else f"€{num}"
+
+
+def tier_price(n):
+    """Staffelprijs (eurocent) voor n Sjoepapkes, gulzig: eerst 5-tallen, dan 2-tallen, rest per stuk.
+    Moet gelijk lopen met priceFor() in shop.js."""
+    total = 0
+    for size, price in SHOP["staffel"]:
+        total += (n // size) * price
+        n %= size
+    return total
 
 
 def page_file(page, lang):
@@ -45,6 +72,10 @@ ICON = {
     "cloud": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>',
+    # shop
+    "bag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+    "plus": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    "building": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
 }
 
 # ------------------------------------------------------------------ TEKSTEN
@@ -88,14 +119,27 @@ T = {
     gt_btn="Naar de goodies",
     f_tag="Samen fietsen, zonder gedoe.", f_app="De app", f_more="Meer", f_privacy="Privacy",
     f_legal="OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285",
-    # goodies
-    g_title="OCG Goodies — Sjoepapkes en meer", g_desc="Sjoepapkes ventieldopjes en OCG-merchandise.",
-    g_pill="Webshop opent binnenkort", g_h1="OCG Goodies",
-    g_lead="Kleine dingen voor wie graag fietst. We starten met Sjoepapkes, later volgt OCG-merchandise.",
-    sj_p1="Ventieldopjes uit de 3D-printer, ontworpen om je fiets een eigen gezicht te geven: koerstruitjes in Belgische kleuren, smileys en meer.",
-    sj_p2="Sjoepapkes krijgt een nieuw leven als deel van OCG. Dezelfde dopjes, nu bij de fietsers die samen rijden.",
-    shop_h="De webshop opent binnenkort", shop_p="Wil je als eerste weten wanneer je kan bestellen? Mail ons.", shop_btn="Hou me op de hoogte", shop_subject="Sjoepapkes",
-    merch_eyebrow="Later", merch_h2="OCG-merchandise", merch_lead="We werken aan een kleine lijn met het OCG-logo.", merch_ph="Ontwerp volgt",
+    # shop (bestandsnaam blijft goodies.html: externe domeinen verwijzen naar /goodies)
+    g_title="OCG Shop — Sjoepapkes en OCG-merchandise", g_desc="Sjoepapkes: ventieldopjes uit de 3D-printer voor Presta- en Schrader-ventielen. Gratis verzending vanaf €20.",
+    g_pill="Shop", g_h1="OCG Shop",
+    g_lead="Kleine dingen voor wie graag fietst: Sjoepapkes-ventieldopjes, en binnenkort OCG-merchandise.",
+    perks=["Gratis verzending vanaf €20", "3D-geprint in België", "Levering in 2–4 dagen", "Betalen met Bancontact"],
+    chips=["Alles", "Sjoepapkes", "Merchandise"], chips_label="Toon",
+    sj_lead="Ventieldopjes uit de 3D-printer, voor Presta- en Schrader-ventielen. Geef je fiets een eigen gezicht.",
+    deal="Hoe meer, hoe voordeliger — mix gerust", tier_tpl="{n} voor {p}",
+    per_unit="/ stuk", on_request="Prijs op aanvraag", custom_pill="Op maat", card_go="Bekijk {}", custom_go="Vraag een prijs voor {}",
+    merch_eyebrow="Merchandise", merch_h2="OCG-merchandise", merch_lead="Een kleine lijn met het OCG-logo. We laten het weten zodra ze er is.",
+    merch_card_h="Binnenkort", merch_card_p="Wil je als eerste weten wanneer ze er is?", shop_btn="Hou me op de hoogte", shop_subject="OCG-merchandise",
+    b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vink bij het afrekenen \"Bestellen als bedrijf\" aan en vul je btw- of ondernemingsnummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
+    # productpagina
+    crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
+    less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
+    facts=["Gratis verzending vanaf €20", "Op bestelling geprint, in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
+    # winkelmandje (lade)
+    cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending", free="Gratis",
+    total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Btw- of ondernemingsnummer vul je in bij het afrekenen.",
+    checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", remove="Verwijderen",
+    hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.",
     # support
     s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
     s_h1="Support", s_lead="Handleiding, abonnementen en contact.",
@@ -210,13 +254,24 @@ T = {
     gt_btn="See the goodies",
     f_tag="Ride together, without the hassle.", f_app="The app", f_more="More", f_privacy="Privacy",
     f_legal="OCG is an app by Triple Solutions BV · company number 0788.708.285",
-    g_title="OCG Goodies — Sjoepapkes and more", g_desc="Sjoepapkes valve caps and OCG merchandise.",
-    g_pill="Shop opening soon", g_h1="OCG Goodies",
-    g_lead="Small things for people who love to ride. We start with Sjoepapkes; OCG merchandise follows later.",
-    sj_p1="3D-printed valve caps, designed to give your bike a face of its own: jerseys in Belgian colours, smileys and more.",
-    sj_p2="Sjoepapkes gets a new life as part of OCG. The same caps, now with the riders who ride together.",
-    shop_h="The shop opens soon", shop_p="Want to know first when you can order? Drop us a line.", shop_btn="Keep me posted", shop_subject="Sjoepapkes",
-    merch_eyebrow="Later", merch_h2="OCG merchandise", merch_lead="We're working on a small line with the OCG logo.", merch_ph="Design coming",
+    g_title="OCG Shop — Sjoepapkes and OCG merchandise", g_desc="Sjoepapkes: 3D-printed valve caps for Presta and Schrader valves. Free shipping from €20.",
+    g_pill="Shop", g_h1="OCG Shop",
+    g_lead="Little things for people who love to ride: Sjoepapkes valve caps, and OCG merchandise soon.",
+    perks=["Free shipping from €20", "3D-printed in Belgium", "Delivered in 2–4 days", "Pay with Bancontact"],
+    chips=["All", "Sjoepapkes", "Merchandise"], chips_label="Show",
+    sj_lead="3D-printed valve caps for Presta and Schrader valves. Give your bike a face of its own.",
+    deal="The more you buy, the more you save — mix as you like", tier_tpl="{n} for {p}",
+    per_unit="/ each", on_request="Price on request", custom_pill="Custom", card_go="View {}", custom_go="Ask for a price for {}",
+    merch_eyebrow="Merchandise", merch_h2="OCG merchandise", merch_lead="A small line with the OCG logo. We'll let you know as soon as it's ready.",
+    merch_card_h="Coming soon", merch_card_p="Want to be the first to know when it's ready?", shop_btn="Keep me posted", shop_subject="OCG merchandise",
+    b2b_h="Ordering for a club or company?", b2b_p="At checkout, tick \"Order as a business\" and enter your VAT or company number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
+    crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
+    less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
+    facts=["Free shipping from €20", "Printed to order, with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
+    cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping", free="Free",
+    total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="You enter your VAT or company number at checkout.",
+    checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", remove="Remove",
+    hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.",
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
     s_h1="Support", s_lead="Guide, subscriptions and contact.",
     cl_title="OCG — Clubs and teams", cl_desc="How to set up a club in OCG, invite members and work with teams.",
@@ -329,13 +384,24 @@ T = {
     gt_btn="Voir les goodies",
     f_tag="Rouler ensemble, sans prise de tête.", f_app="L'app", f_more="Plus", f_privacy="Confidentialité",
     f_legal="OCG est une app de Triple Solutions BV · numéro d'entreprise 0788.708.285",
-    g_title="OCG Goodies — Sjoepapkes et plus", g_desc="Bouchons de valve Sjoepapkes et merchandising OCG.",
-    g_pill="Boutique bientôt ouverte", g_h1="OCG Goodies",
-    g_lead="De petites choses pour ceux qui aiment rouler. Nous commençons avec Sjoepapkes ; le merchandising OCG suivra.",
-    sj_p1="Des bouchons de valve imprimés en 3D, pensés pour donner un visage à votre vélo : maillots aux couleurs belges, smileys et plus encore.",
-    sj_p2="Sjoepapkes reprend vie au sein d'OCG. Les mêmes bouchons, désormais chez les cyclistes qui roulent ensemble.",
-    shop_h="La boutique ouvre bientôt", shop_p="Envie de savoir en premier quand vous pourrez commander ? Écrivez-nous.", shop_btn="Tenez-moi au courant", shop_subject="Sjoepapkes",
-    merch_eyebrow="Plus tard", merch_h2="Merchandising OCG", merch_lead="Nous préparons une petite ligne avec le logo OCG.", merch_ph="Design à venir",
+    g_title="OCG Shop — Sjoepapkes et merchandising OCG", g_desc="Sjoepapkes : des bouchons de valve imprimés en 3D pour valves Presta et Schrader. Livraison gratuite dès 20 €.",
+    g_pill="Shop", g_h1="OCG Shop",
+    g_lead="De petites choses pour ceux qui aiment rouler : les bouchons de valve Sjoepapkes, et bientôt le merchandising OCG.",
+    perks=["Livraison gratuite dès 20 €", "Imprimé en 3D en Belgique", "Livraison en 2 à 4 jours", "Paiement par Bancontact"],
+    chips=["Tout", "Sjoepapkes", "Merchandising"], chips_label="Afficher",
+    sj_lead="Des bouchons de valve imprimés en 3D, pour valves Presta et Schrader. Donnez à votre vélo un visage bien à lui.",
+    deal="Plus vous en prenez, moins c'est cher — mélangez à votre guise", tier_tpl="{n} pour {p}",
+    per_unit="/ pièce", on_request="Prix sur demande", custom_pill="Sur mesure", card_go="Voir {}", custom_go="Demander un prix pour {}",
+    merch_eyebrow="Merchandising", merch_h2="Merchandising OCG", merch_lead="Une petite collection avec le logo OCG. Nous vous préviendrons dès qu'elle sera disponible.",
+    merch_card_h="Bientôt", merch_card_p="Envie d'être le premier informé ?", shop_btn="Tenez-moi au courant", shop_subject="Merchandising OCG",
+    b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, cochez « Commander en tant qu'entreprise » et indiquez votre numéro de TVA ou d'entreprise. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
+    crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
+    less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
+    facts=["Livraison gratuite dès 20 €", "Imprimé à la commande, chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
+    cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison", free="Gratuite",
+    total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Vous indiquerez votre numéro de TVA ou d'entreprise au moment de payer.",
+    checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", remove="Supprimer",
+    hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
     s_h1="Support", s_lead="Guide, abonnements et contact.",
     cl_title="OCG — Clubs et équipes", cl_desc="Comment créer un club dans OCG, inviter des membres et travailler avec des équipes.",
@@ -427,7 +493,7 @@ def head(t, title, desc, page, lang):
 {alts}
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ocg-icon.png">
-<link rel="stylesheet" href="site.css?v={css_version()}">
+<link rel="stylesheet" href="site.css?v={asset_version('site.css')}">
 </head>
 <body>
 '''
@@ -441,17 +507,63 @@ def nav(t, page, lang):
         a(f"{home}#hoe", t["nav_how"], "hide-sm"),
         a(f"{home}#organisatoren", t["nav_org"], "hide-sm"),
         a(f"{home}#{ANCHOR_PLANS[lang]}", t["nav_plans"], "hide-sm"),
-        a(page_file("goodies", lang), t["nav_goodies"], "active" if page == "goodies" else ""),
+        a(page_file("goodies", lang), t["nav_goodies"], "active" if page == "goodies" or page.startswith("shop-") else ""),
         a(page_file("support", lang), t["nav_support"], "active" if page == "support" else ""),
     ]
     langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
+    # Winkelmandje-knop op elke pagina; shop.js vult de teller en opent de lade.
+    cart = (f'<button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="{t["cart"]}">'
+            f'{ICON["bag"]}<b data-cart-badge aria-hidden="true">0</b></button>')
     return f'''<header class="nav">
   <div class="wrap">
     <a class="nav-logo" href="{home}"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links">{"".join(links)}</nav>
     <div class="lang">{langs}</div>
+    {cart}
   </div>
 </header>
+'''
+
+
+def shop_data(lang):
+    """Gegevens voor shop.js, in de taal van de pagina. Het mandje bewaart enkel id's (product, ventiel,
+    model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
+    t = T[lang]
+    keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon"]
+    data = {
+        "lang": lang,
+        "staffel": SHOP["staffel"],
+        "verzending": SHOP["verzending"],
+        "valves": {v["id"]: {"name": v["naam"][lang], "color": v["kleur"]} for v in VALVES},
+        "products": {p["id"]: {"name": p["naam"][lang], "img": "assets/img/" + p["fotos"][0], "url": page_file(p["pagina"], lang),
+                               "price": p["prijs"], "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])}}
+                     for p in PRODUCTS if not p.get("op_maat")},
+        "t": {k: t[k] for k in keys},
+    }
+    # Niet-uitvoerbare JSON-blok (geen inline script); "</" ontsnappen zodat de blok niet vroegtijdig sluit.
+    return '<script type="application/json" id="shop-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def cart_drawer(t, lang):
+    """Lade van het winkelmandje (verborgen tot ze geopend wordt). Afrekenen werkt nog niet (fase 3)."""
+    return f'''<div class="shade" data-cart-close hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" hidden>
+  <header><h2 id="cart-title">{t['cart']} (<span data-cart-count>0</span>)</h2><button type="button" class="drawer-x" data-cart-close aria-label="{t['close']}">×</button></header>
+  <div class="drawer-body">
+    <ul class="cart-lines" data-cart-lines></ul>
+    <div class="cart-empty" data-cart-empty><p>{t['empty']}</p><a class="btn btn-ghost" href="{page_file('goodies', lang)}">{t['to_shop']}</a></div>
+    <p class="saving" data-cart-hint hidden></p>
+  </div>
+  <div class="foot" data-cart-foot hidden>
+    <div class="sum" data-cart-discount-row hidden><span>{t['discount']}</span><span data-cart-discount></span></div>
+    <div class="sum"><span>{t['ship']}</span><span data-cart-ship></span></div>
+    <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
+    <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
+    <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
+    <p class="checkout-msg" data-cart-msg role="status"></p>
+    <p class="pay">{t['pay']}</p>
+  </div>
+</aside>
 '''
 
 
@@ -498,6 +610,8 @@ def footer(t, lang):
     els.forEach(function (e) {{ io.observe(e); }});
   }})();
 </script>
+{cart_drawer(t, lang)}{shop_data(lang)}
+<script src="shop.js?v={asset_version('shop.js')}" defer></script>
 </body>
 </html>
 '''
@@ -662,56 +776,160 @@ def home(lang):
 ''' + footer(t, lang)
 
 
+def esc(x):
+    return html.escape(x, quote=True)
+
+
+def valve_chips(lang):
+    return '<div class="valves">' + "".join(
+        f'<span class="vt" style="--c:{v["kleur"]}">{v["naam"][lang]}</span>' for v in VALVES) + "</div>"
+
+
+def unit(t, n):
+    return t["unit1"] if n == 1 else t["unitN"]
+
+
 def goodies(lang):
+    """Shoppagina. Bestandsnaam blijft goodies(-en|-fr).html: externe domeinen verwijzen naar /goodies."""
     t = T[lang]
-    mail = f'mailto:{MAIL}?subject={t["shop_subject"]}'
+    perks = "".join(f'<span><i aria-hidden="true">✓</i>{x}</span>' for x in t["perks"])
+    chips = "".join(
+        f'<button type="button" class="chip{" on" if k == 0 else ""}" data-filter="{cat}" aria-pressed="{"true" if k == 0 else "false"}">{label}</button>'
+        for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "merch"), t["chips"])))
+    tiers = "".join(f'<span>{t["tier_tpl"].format(n=n, p=money(c, lang, short=True))}</span>' for n, c in sorted(SHOP["staffel"]))
+    cards = ""
+    for pr in PRODUCTS:
+        name = pr["naam"][lang]
+        img = f'<img src="assets/img/{pr["fotos"][0]}" alt="" loading="lazy" width="1100" height="825">'
+        if pr.get("op_maat"):
+            href = f'mailto:{MAIL}?subject={pr["mail_onderwerp"][lang].replace(" ", "%20")}'
+            cards += (f'<article class="shop-card"><div class="img">{img}<span class="pill">{t["custom_pill"]}</span></div>'
+                      f'<div class="body"><h3><a class="stretch" href="{href}" aria-label="{esc(t["custom_go"].format(name))}">{name}</a></h3>'
+                      f'<p class="sub">{pr["kort"][lang]}</p>'
+                      f'<div class="row"><span class="price"><small>{t["on_request"]}</small></span><span class="add" aria-hidden="true">{ICON["arrow"]}</span></div></div></article>')
+        else:
+            href = page_file(pr["pagina"], lang)
+            cards += (f'<article class="shop-card"><div class="img">{img}</div>'
+                      f'<div class="body"><h3><a class="stretch" href="{href}">{name}</a></h3>'
+                      f'<p class="sub">{pr["kort"][lang]}</p>{valve_chips(lang)}'
+                      f'<div class="row"><span class="price">{money(pr["prijs"], lang)} <small>{t["per_unit"]}</small></span>'
+                      f'<span class="add" aria-hidden="true">{ICON["plus"]}</span></div></div></article>')
+    merch_mail = f'mailto:{MAIL}?subject={t["shop_subject"].replace(" ", "%20")}'
     return head(t, t["g_title"], t["g_desc"], "goodies", lang) + nav(t, "goodies", lang) + f'''
 <main>
-<section class="page-hero">
+<section class="page-hero shop-hero">
   <div class="wrap">
     <span class="pill soft">{t['g_pill']}</span>
     <h1>{t['g_h1']}</h1>
     <p class="lead">{t['g_lead']}</p>
+    <div class="perks">{perks}</div>
   </div>
 </section>
 
-<section id="sjoepapkes" class="alt">
+<section class="alt shop">
   <div class="wrap">
-    <div class="brand-block">
-      <div class="reveal">
-        <img src="assets/img/sjoepapkes-logo.png" alt="Sjoepapkes — Your bike. Your vibe." width="331" height="144" style="width:260px;margin-bottom:22px">
-        <p class="lead" style="margin-bottom:14px">{t['sj_p1']}</p>
-        <p style="color:var(--muted)">{t['sj_p2']}</p>
+    <div class="chips" role="group" aria-label="{t['chips_label']}">{chips}</div>
+
+    <div id="sjoepapkes" data-cat="sjoepapkes">
+      <div class="shop-head">
+        <img src="assets/img/sjoepapkes-logo-transparant.png" alt="Sjoepapkes — Your bike. Your vibe." width="552" height="191">
+        <p class="lead">{t['sj_lead']}</p>
       </div>
-      <div class="reveal"><img src="assets/img/sjoepapkes-jersey.jpg" alt="Sjoepapkes" style="border-radius:22px;box-shadow:var(--shadow-lg)" width="1100" height="825"></div>
+      <div class="deal"><strong>{t['deal']}</strong><div class="tiers">{tiers}</div></div>
+      <div class="shop-grid">{cards}</div>
     </div>
-    <div class="gallery">
-      <img class="reveal" src="assets/img/sjoepapkes-emoji.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
-      <img class="reveal" src="assets/img/sjoepapkes-op-fiets.jpg" alt="Sjoepapkes" loading="lazy" width="825" height="1100">
-      <img class="reveal" src="assets/img/sjoepapkes-verpakt.jpg" alt="Sjoepapkes" loading="lazy" width="1100" height="825">
-    </div>
-    <div id="shop" class="shop-box reveal">
-      <!-- SHOPIFY BUY BUTTON: plak hier de embed-code van de producten (Shopify › Buy Button-kanaal) -->
-      <h3>{t['shop_h']}</h3>
-      <p>{t['shop_p']}</p>
-      <a class="btn btn-yellow" href="{mail}">{ICON['mail']}{t['shop_btn']}</a>
-    </div>
-  </div>
-</section>
 
-<section id="merch">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <p class="eyebrow">{t['merch_eyebrow']}</p>
-      <h2>{t['merch_h2']}</h2>
-      <p class="lead">{t['merch_lead']}</p>
+    <div id="merch" data-cat="merch">
+      <div class="section-head shop-merch-head">
+        <p class="eyebrow">{t['merch_eyebrow']}</p>
+        <h2>{t['merch_h2']}</h2>
+        <p class="lead">{t['merch_lead']}</p>
+      </div>
+      <!-- Nog geen merchandise gekozen (webshop-plan, par. 2): één neutrale kaart, geen voorbeeldproducten. -->
+      <div class="shop-grid">
+        <article class="shop-card soon">
+          <div class="img"><img src="brand/ocg-mark.svg" alt="" width="72" height="72"></div>
+          <div class="body"><h3>{t['merch_card_h']}</h3><p class="sub">{t['merch_card_p']}</p>
+            <div class="row"><a class="pill soft" href="{merch_mail}">{t['shop_btn']}</a></div></div>
+        </article>
+      </div>
     </div>
-    <!-- PLACEHOLDER (tijdelijk verborgen): OCG-merchandise.
-         Terugzetten: <div class="photo-placeholder reveal" style="min-height:180px;margin-top:0">{{t['merch_ph']}}</div> -->
+
+    <div class="b2b">
+      <div class="ico">{ICON['building']}</div>
+      <div><h3>{t['b2b_h']}</h3><p>{t['b2b_p']}</p></div>
+      <a class="btn btn-yellow" href="{page_file('clubs', lang)}">{t['b2b_btn']}</a>
+    </div>
   </div>
 </section>
 </main>
 ''' + footer(t, lang)
+
+
+def product(pr):
+    """Productpagina van één Sjoepapke (niet voor 'op maat')."""
+    def build(lang):
+        t = T[lang]
+        name = pr["naam"][lang]
+        shop = page_file("goodies", lang)
+        fotos = pr["fotos"]
+        thumbs = "".join(
+            f'<button type="button" class="thumb{" on" if k == 0 else ""}" data-src="assets/img/{f}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{t["photo_n"].format(k + 1)}">'
+            f'<img src="assets/img/{f}" alt="" loading="lazy" width="1100" height="825"></button>' for k, f in enumerate(fotos))
+        tiles = ""
+        for k, (n, c) in enumerate(sorted(SHOP["staffel"])):
+            sub = money(c, lang) if n == 1 else f'{money(c, lang, short=True)} · {money(c // n, lang, short=True)} {t["per_piece"]}'
+            tiles += (f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="pack" value="{n}"{" checked" if k == 0 else ""}>'
+                      f'<b>{n} {unit(t, n)}</b><span>{sub}</span></label>')
+        valves = "".join(
+            f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="valve" value="{v["id"]}"{" checked" if k == 0 else ""}>'
+            f'<span class="dot" style="--c:{v["kleur"]}"></span><span><b>{v["naam"][lang]}</b><span>{v["sub"][lang]}</span></span></label>'
+            for k, v in enumerate(VALVES))
+        models = ""
+        if pr.get("modellen"):
+            sw = ""
+            for k, m in enumerate(pr["modellen"]):
+                mname = m["naam"][lang]
+                inner = (f'<img src="assets/img/{m["foto"]}" alt="" width="1100" height="825">' if m.get("foto")
+                         else f'<span class="fill" style="--c:{m["kleur"]}"></span>')
+                src = f' data-src="assets/img/{m["foto"]}"' if m.get("foto") else ""
+                sw += (f'<label class="sw{" on" if k == 0 else ""}" title="{esc(mname)}"><input type="radio" name="model" value="{m["id"]}" data-name="{esc(mname)}"{src}{" checked" if k == 0 else ""}>'
+                       f'{inner}<span class="sr-only">{mname}</span></label>')
+            # Gekozen naam naast het label enkel bij kleuren; bij foto-modellen zegt "Model: model 1" niets extra.
+            chosen = f': <span data-model-name>{pr["modellen"][0]["naam"][lang]}</span>' if pr["modellen"][0].get("kleur") else ""
+            models = (f'<fieldset><legend class="lbl">{pr["model_label"][lang]}{chosen}</legend>'
+                      f'<div class="swatches">{sw}</div></fieldset>')
+        facts = "".join(f'<li><i aria-hidden="true">✓</i>{x}</li>' for x in t["facts"])
+        return head(t, f"{name} — Sjoepapkes · OCG Shop", pr["lang"][lang], pr["pagina"], lang) + nav(t, pr["pagina"], lang) + f'''
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="{t['crumbs']}"><a href="{shop}">Shop</a> › <a href="{shop}#sjoepapkes">Sjoepapkes</a> › <span aria-current="page">{name}</span></nav>
+  <div class="pdp">
+    <div class="pdp-media">
+      <div class="main"><img data-pdp-main src="assets/img/{fotos[0]}" alt="{esc(name)}" width="1100" height="825"></div>
+      <div class="thumbs" role="group" aria-label="{t['photos']}">{thumbs}</div>
+    </div>
+    <div class="pdp-info">
+      <span class="pill">Sjoepapkes</span>
+      <h1>{name}</h1>
+      <p class="lead">{pr['lang'][lang]}</p>
+      <p class="big">{money(pr['prijs'], lang)}</p>
+      <form class="buy-form" data-product="{pr['id']}">
+        <fieldset><legend class="lbl">{t['qty_lbl']}</legend><div class="tiles">{tiles}</div></fieldset>
+        <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div></fieldset>
+        {models}
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
+          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
+        </div>
+      </form>
+      <ul class="facts">{facts}</ul>
+    </div>
+  </div>
+</div>
+</main>
+''' + footer(t, lang)
+    return build
 
 
 def support(lang):
@@ -812,7 +1030,9 @@ def nieuw(lang):
 
 if __name__ == "__main__":
     for lang in LANGS:
-        for name, fn in (("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw)):
+        pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw)]
+        pages += [(p["pagina"], product(p)) for p in PRODUCTS if not p.get("op_maat")]
+        for name, fn in pages:
             path = os.path.join(ROOT, page_file(name, lang))
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(lang))
