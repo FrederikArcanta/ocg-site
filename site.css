@@ -189,7 +189,7 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; letter-spacing: 
 
 /* GOODIES TEASER (home) + PAGINAKOP */
 /* Shop-kaart op de home, meteen onder de hero */
-.shop-strip-wrap { padding: 0 0 8px; }
+.shop-strip-wrap { padding: 32px 0 8px; }
 .shop-strip { display: grid; grid-template-columns: 160px 1fr auto; gap: 28px; align-items: center; padding: 18px 28px 18px 18px;
   background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
   color: inherit; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
