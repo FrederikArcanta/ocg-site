@@ -115,8 +115,11 @@ T = {
            ("Ambassadeur", ["Vanaf €50 per jaar: een besloten club met 50 zitjes", "Meer zitjes met staffelkorting, extra clubs inbegrepen vanaf 200 zitjes", "Eén gedeelde clubcode; je leden zien in je clubritten alles zoals met Rider+"])],
     plans_note='Prijzen zie je in de app. Betalen en abonnementen verlopen via de App Store of Google Play. <a href="{support}#abonnementen">Vergelijk alle functies</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: ventieldopjes met karakter",
-    gt_p="Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG-goodiesshop, later aangevuld met OCG-merchandise.",
-    gt_btn="Naar de goodies",
+    gt_p="Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Nu te koop in de OCG Shop; OCG-merchandise volgt later.",
+    gt_btn="Naar de shop",
+    ss_eyebrow="Nieuw: OCG Shop", ss_h="Sjoepapkes — ventieldopjes met karakter",
+    ss_p="Koerstruitjes, smileys en emoji voor je ventiel. 1 voor €7,50 · 5 voor €20 · gratis verzending vanaf €20.",
+    ss_btn="Naar de shop",
     f_tag="Samen fietsen, zonder gedoe.", f_app="De app", f_more="Meer", f_privacy="Privacy",
     f_legal="OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285",
     # shop (bestandsnaam blijft goodies.html: externe domeinen verwijzen naar /goodies)
@@ -250,8 +253,11 @@ T = {
            ("Ambassador", ["From €50 a year: one private club with 50 seats", "More seats with volume discounts, extra clubs included from 200 seats", "One shared club code; your members see everything in your club rides as with Rider+"])],
     plans_note='Prices are shown in the app. Payments and subscriptions go through the App Store or Google Play. <a href="{support}#subscriptions">Compare all features</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: valve caps with character",
-    gt_p="3D-printed valve caps: jerseys in Belgian colours, smileys and more. Soon available in the OCG goodies shop, later joined by OCG merchandise.",
-    gt_btn="See the goodies",
+    gt_p="3D-printed valve caps: jerseys in Belgian colours, smileys and more. Now available in the OCG Shop; OCG merchandise will follow later.",
+    gt_btn="Visit the shop",
+    ss_eyebrow="New: OCG Shop", ss_h="Sjoepapkes — valve caps with character",
+    ss_p="Jerseys, smileys and emoji for your valve. 1 for €7.50 · 5 for €20 · free shipping from €20.",
+    ss_btn="Visit the shop",
     f_tag="Ride together, without the hassle.", f_app="The app", f_more="More", f_privacy="Privacy",
     f_legal="OCG is an app by Triple Solutions BV · company number 0788.708.285",
     g_title="OCG Shop — Sjoepapkes and OCG merchandise", g_desc="Sjoepapkes: 3D-printed valve caps for Presta and Schrader valves. Free shipping from €20.",
@@ -380,8 +386,11 @@ T = {
            ("Ambassadeur", ["À partir de 50 € par an : un club privé avec 50 places", "Plus de places avec remise par palier, clubs supplémentaires inclus dès 200 places", "Un code de club partagé ; vos membres voient tout dans vos sorties de club comme avec Rider+"])],
     plans_note='Les prix sont indiqués dans l\'app. Paiements et abonnements passent par l\'App Store ou Google Play. <a href="{support}#abonnements">Comparer toutes les fonctions</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes : des bouchons de valve qui ont du caractère",
-    gt_p="Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG, complétée plus tard par du merchandising OCG.",
-    gt_btn="Voir les goodies",
+    gt_p="Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Désormais en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.",
+    gt_btn="Voir la boutique",
+    ss_eyebrow="Nouveau : la boutique OCG", ss_h="Sjoepapkes — des bouchons de valve qui ont du caractère",
+    ss_p="Maillots, smileys et emoji pour votre valve. 1 pour 7,50 € · 5 pour 20 € · livraison gratuite dès 20 €.",
+    ss_btn="Voir la boutique",
     f_tag="Rouler ensemble, sans prise de tête.", f_app="L'app", f_more="Plus", f_privacy="Confidentialité",
     f_legal="OCG est une app de Triple Solutions BV · numéro d'entreprise 0788.708.285",
     g_title="OCG Shop — Sjoepapkes et merchandising OCG", g_desc="Sjoepapkes : des bouchons de valve imprimés en 3D pour valves Presta et Schrader. Livraison gratuite dès 20 €.",
@@ -504,10 +513,10 @@ def nav(t, page, lang):
     def a(href, label, cls=""):
         return f'<a href="{href}" class="{cls}">{label}</a>'
     links = [
+        a(page_file("goodies", lang), t["nav_goodies"], "active" if page == "goodies" or page.startswith("shop-") else ""),
         a(f"{home}#hoe", t["nav_how"], "hide-sm"),
         a(f"{home}#organisatoren", t["nav_org"], "hide-sm"),
         a(f"{home}#{ANCHOR_PLANS[lang]}", t["nav_plans"], "hide-sm"),
-        a(page_file("goodies", lang), t["nav_goodies"], "active" if page == "goodies" or page.startswith("shop-") else ""),
         a(page_file("support", lang), t["nav_support"], "active" if page == "support" else ""),
     ]
     langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
@@ -697,6 +706,20 @@ def home(lang):
       {phone("app-home.jpg", "", "p1")}
       {phone("app-ride.jpg", "", "p2")}
     </div>
+  </div>
+</section>
+
+<section class="shop-strip-wrap" aria-label="{t['ss_eyebrow']}">
+  <div class="wrap">
+    <a class="shop-strip reveal" href="{page_file('goodies', lang)}">
+      <img src="assets/img/sjoepapkes-jersey.jpg" alt="" width="1100" height="825" loading="lazy">
+      <div class="shop-strip-text">
+        <p class="eyebrow">{t['ss_eyebrow']}</p>
+        <h2>{t['ss_h']}</h2>
+        <p>{t['ss_p']}</p>
+      </div>
+      <span class="btn btn-primary">{t['ss_btn']}{ICON['arrow']}</span>
+    </a>
   </div>
 </section>
 
