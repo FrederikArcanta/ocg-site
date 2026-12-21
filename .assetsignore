@@ -1,0 +1,8 @@
+# Niet publiceren via Cloudflare
+.git
+.wrangler
+node_modules
+_build
+wrangler.jsonc
+.assetsignore
+*.md
