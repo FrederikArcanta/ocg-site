@@ -1,0 +1,13 @@
+// Cloudflare Workers — statische site opencyclinggroup.com.
+// Alles in de root wordt gepubliceerd, behalve wat in .assetsignore staat.
+// GitHub Pages blijft aan: de privacy-/support-URL's in App Store en Play Console en de
+// beelden in m/ (sociale media) wijzen nog naar frederikarcanta.github.io/ocg-site/.
+{
+  "name": "ocg-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
