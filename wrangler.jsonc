@@ -5,6 +5,8 @@
 {
   "name": "ocg-site",
   "compatibility_date": "2026-12-01",
+  // Testlink per branch: elke branch behalve main krijgt https://<branch>-ocg-site.frederik-29a.workers.dev (noindex).
+  "previews": {},
   "assets": {
     "directory": "./",
     "html_handling": "auto-trailing-slash",
