@@ -293,6 +293,15 @@ section.shop { padding-top: 44px; }
   .shop-card.pkt .pkt-code code { font-size: .74rem; letter-spacing: 0; }
   .pkt-face.big .pkt-code code { font-size: 1.2rem; }
 }
+/* binnenkort-stand (22/12) */
+.soon-banner { margin: 22px auto 0; display: flex; flex-direction: column; gap: 4px; background: var(--navy, #14213D); color: #fff; border-left: 4px solid #FFB703; border-radius: 14px; padding: 14px 18px; max-width: 720px; }
+.soon-banner strong { font-size: 1rem; }
+.soon-banner span { color: #D6DBE7; font-size: .92rem; }
+.soon-tag { display: inline-block; background: #FFF8E1; color: #8a5b00; border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.btn-soon { background: #E1E5EE; color: #5D6782; cursor: not-allowed; box-shadow: none; flex: 1; justify-content: center; }
+.soon-note { margin: 10px 0 0; color: #5D6782; font-size: .9rem; }
+.org-link { margin: 14px 0 0; font-size: .92rem; }
+.org-link a { color: #FFB703; font-weight: 700; text-decoration: none; }
 .cart-pkt { margin: 12px 24px 0; padding: 10px 14px; background: var(--cream); border-radius: 10px; font-size: .85rem; color: var(--text); }
 .shop-card.soon:hover { transform: none; box-shadow: var(--shadow); }
 .shop-card.soon .img { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #FFF8E1 0 12px, #FFF3CC 12px 24px); }

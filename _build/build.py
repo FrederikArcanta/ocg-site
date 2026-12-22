@@ -39,6 +39,11 @@ with open(os.path.join(ROOT, "_build", "products.json"), encoding="utf-8") as f:
 PRODUCTS = SHOP["producten"]
 # Ambassadeurspakketten: digitaal (pakketcode per mail), geen verzending, niet in de staffel.
 PAKKETTEN = SHOP.get("pakketten", [])
+# Verkoop per onderdeel (products.json › verkoop). Dicht = te zien, met "binnenkort", zonder mandje of koopknop.
+VERKOOP = SHOP.get("verkoop", {})
+OPEN_SJ = bool(VERKOOP.get("sjoepapkes", True))
+OPEN_PK = bool(VERKOOP.get("pakketten", True))
+OPEN_ANY = OPEN_SJ or OPEN_PK
 VALVES = SHOP["ventielen"]
 
 
@@ -137,6 +142,18 @@ T = {
     merch_card_h="Binnenkort", merch_card_p="Wil je als eerste weten wanneer ze er is?", shop_btn="Hou me op de hoogte", shop_subject="OCG-merchandise",
     b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vink bij het afrekenen \"Bestellen als bedrijf\" aan en vul je btw- of ondernemingsnummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
     # ambassadeurspakketten (22/12)
+    # binnenkort-stand (22/12)
+    soon_tag='Binnenkort',
+    soon_h='De OCG Shop opent binnenkort',
+    soon_p='Je kan alles al bekijken; bestellen kan zodra de shop open is. Vragen? Mail naar info@opencyclinggroup.com.',
+    soon_sj='Sjoepapkes zijn binnenkort te koop.',
+    soon_pk='Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.',
+    soon_btn='Binnenkort te koop',
+    gt_p_soon='Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG Shop; OCG-merchandise volgt later.',
+    org_card_h_soon='Start als ambassadeur',
+    org_card_p_soon='Ambassadeurspakketten koop je binnenkort in de OCG Shop. Wil je nu al starten? Neem contact met ons op.',
+    org_btn_soon='Neem contact op',
+    org_link_soon='Bekijk de pakketten',
     pk_chip="Ambassadeur", pk_eyebrow="Voor clubs en organisatoren", pk_h2="Ambassadeur", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail en geeft die in de app in.", pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeur", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
@@ -276,6 +293,18 @@ T = {
     merch_card_h="Coming soon", merch_card_p="Want to be the first to know when it's ready?", shop_btn="Keep me posted", shop_subject="OCG merchandise",
     b2b_h="Ordering for a club or company?", b2b_p="At checkout, tick \"Order as a business\" and enter your VAT or company number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
     # ambassadeurspakketten (22/12)
+    # binnenkort-stand (22/12)
+    soon_tag='Coming soon',
+    soon_h='The OCG Shop opens soon',
+    soon_p='You can already browse everything; ordering opens when the shop does. Questions? Email info@opencyclinggroup.com.',
+    soon_sj='Sjoepapkes will be on sale soon.',
+    soon_pk='Ambassador packages go on sale once the new version of the OCG app is out.',
+    soon_btn='Coming soon',
+    gt_p_soon='3D-printed valve caps: jerseys in Belgian colours, smileys and more. Coming soon to the OCG Shop; OCG merchandise will follow later.',
+    org_card_h_soon='Become an ambassador',
+    org_card_p_soon='Ambassador packages will soon be available in the OCG Shop. Want to start now? Get in touch.',
+    org_btn_soon='Get in touch',
+    org_link_soon='See the packages',
     pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
@@ -411,6 +440,18 @@ T = {
     merch_card_h="Bientôt", merch_card_p="Envie d'être le premier informé ?", shop_btn="Tenez-moi au courant", shop_subject="Merchandising OCG",
     b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, cochez « Commander en tant qu'entreprise » et indiquez votre numéro de TVA ou d'entreprise. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
     # ambassadeurspakketten (22/12)
+    # binnenkort-stand (22/12)
+    soon_tag='Bientôt',
+    soon_h='La boutique OCG ouvre bientôt',
+    soon_p='Vous pouvez déjà tout consulter ; les commandes ouvriront avec la boutique. Des questions ? Écrivez à info@opencyclinggroup.com.',
+    soon_sj='Les Sjoepapkes seront bientôt en vente.',
+    soon_pk="Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.",
+    soon_btn='Bientôt en vente',
+    gt_p_soon='Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.',
+    org_card_h_soon='Devenez ambassadeur',
+    org_card_p_soon='Les forfaits ambassadeur seront bientôt en vente dans la boutique OCG. Vous voulez commencer dès maintenant ? Contactez-nous.',
+    org_btn_soon='Nous contacter',
+    org_link_soon='Voir les forfaits',
     pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
@@ -529,7 +570,7 @@ def nav(t, page, lang):
     ]
     langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
     # Winkelmandje-knop op elke pagina; shop.js vult de teller en opent de lade.
-    cart = (f'<button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="{t["cart"]}">'
+    cart = "" if not OPEN_ANY else (f'<button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="{t["cart"]}">'
             f'{ICON["bag"]}<b data-cart-badge aria-hidden="true">0</b></button>')
     return f'''<header class="nav">
   <div class="wrap">
@@ -691,13 +732,23 @@ def home(lang):
     steps = "".join(f'<div class="step reveal"><h3>{h}</h3><p>{p}</p></div>' for h, p in t["steps"])
     feats = "".join(f'<li><span class="ico">{ICON[i]}</span><div><strong>{h}</strong><span>{p}</span></div></li>' for i, h, p in t["feats"])
     org = "".join(f'<li><span class="ico">{ICON[i]}</span><div><strong>{h}</strong><span>{p}</span></div></li>' for i, h, p in t["org_list"])
-    # Ambassadeur koop je in de shop (22/12): geen contactmail meer nodig.
+    # Ambassadeur koop je in de shop (22/12). Zolang de pakketten dicht zijn: contactmail + link naar de shop.
     shop_amb = page_file("goodies", lang) + "#pakketten"
+    mail_org = f'mailto:{MAIL}?subject={t["org_subject"].replace(" ", "%20")}'
+    if OPEN_PK:
+        amb_btn = f'<a class="btn btn-primary" href="{shop_amb}">{ICON["bag"]}{t["plans_amb_btn"]}</a>'
+        org_card = (f'<h3>{t["org_card_h"]}</h3><p>{t["org_card_p"]}</p>'
+                    f'<a class="btn btn-yellow" href="{shop_amb}">{ICON["bag"]}{t["org_btn"]}</a>')
+    else:
+        amb_btn = f'<a class="btn btn-primary" href="{mail_org}">{ICON["mail"]}{t["org_btn_soon"]}</a>'
+        org_card = (f'<h3>{t["org_card_h_soon"]}</h3><p>{t["org_card_p_soon"]}</p>'
+                    f'<a class="btn btn-yellow" href="{mail_org}">{ICON["mail"]}{t["org_btn_soon"]}</a>'
+                    f'<p class="org-link"><a href="{shop_amb}">{t["org_link_soon"]} →</a></p>')
     plan_cls = {2: " featured", 3: " amb"}
     plans = ""
     for k, (n, items) in enumerate(t["plans"]):
         base = f'<p class="plan-base">{t["plans_plus"].format(t["plans"][k - 1][0])}</p>' if k else ""
-        btn = f'<a class="btn btn-primary" href="{shop_amb}">{ICON["bag"]}{t["plans_amb_btn"]}</a>' if k == 3 else ""
+        btn = amb_btn if k == 3 else ""
         plans += f'<div class="plan{plan_cls.get(k, "")} reveal"><h3>{n}</h3>{base}<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{btn}</div>'
     return head(t, t["title"], t["desc"], "index", lang) + nav(t, "index", lang) + f'''
 <main>
@@ -779,9 +830,7 @@ def home(lang):
         <ul class="org-feats">{org}</ul>
       </div>
       <div class="org-card">
-        <h3>{t['org_card_h']}</h3>
-        <p>{t['org_card_p']}</p>
-        <a class="btn btn-yellow" href="{shop_amb}">{ICON['bag']}{t['org_btn']}</a>
+        {org_card}
       </div>
     </div>
   </div>
@@ -805,7 +854,7 @@ def home(lang):
       <div class="reveal">
         <p class="eyebrow">{t['gt_eyebrow']}</p>
         <h2>{t['gt_h2']}</h2>
-        <p class="lead" style="margin-bottom:24px">{t['gt_p']}</p>
+        <p class="lead" style="margin-bottom:24px">{t['gt_p'] if OPEN_SJ else t['gt_p_soon']}</p>
         <a class="btn btn-primary" href="{page_file('goodies', lang)}">{t['gt_btn']}{ICON['arrow']}</a>
       </div>
     </div>
@@ -852,7 +901,7 @@ def goodies(lang):
                       f'<div class="body"><h3><a class="stretch" href="{href}">{name}</a></h3>'
                       f'<p class="sub">{pr["kort"][lang]}</p>{valve_chips(lang)}'
                       f'<div class="row"><span class="price">{money(pr["prijs"], lang)} <small>{t["per_unit"]}</small></span>'
-                      f'<span class="add" aria-hidden="true">{ICON["plus"]}</span></div></div></article>')
+                      f'{add_or_soon(OPEN_SJ, t)}</div></div></article>')
     merch_mail = f'mailto:{MAIL}?subject={t["shop_subject"].replace(" ", "%20")}'
     return head(t, t["g_title"], t["g_desc"], "goodies", lang) + nav(t, "goodies", lang) + f'''
 <main>
@@ -862,6 +911,7 @@ def goodies(lang):
     <h1>{t['g_h1']}</h1>
     <p class="lead">{t['g_lead']}</p>
     <div class="perks">{perks}</div>
+    {"" if OPEN_SJ and OPEN_PK else f'<div class="soon-banner"><strong>{t["soon_h"]}</strong><span>{t["soon_p"]}</span></div>'}
   </div>
 </section>
 
@@ -907,6 +957,25 @@ def goodies(lang):
 ''' + footer(t, lang)
 
 
+def add_or_soon(is_open, t):
+    """Plusknop op een kaart, of het label "binnenkort" als dat onderdeel nog niet te koop is."""
+    if is_open:
+        return f'<span class="add" aria-hidden="true">{ICON["plus"]}</span>'
+    return f'<span class="soon-tag">{t["soon_tag"]}</span>'
+
+
+def buy_block(is_open, t, note):
+    """Aantal + koopknop, of een uitgeschakelde knop met uitleg als het onderdeel dicht is."""
+    if is_open:
+        return f'''<div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
+          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
+        </div>'''
+    return f'''<input type="hidden" name="qty" value="1">
+        <div class="buy"><button type="button" class="btn btn-soon" disabled>{t['soon_btn']}</button></div>
+        <p class="soon-note">{note}</p>'''
+
+
 def pkt_face(pk, lang, big=False):
     """Beeld van een pakket: het gezicht van de codemail (merkgids §8), navy met gele lijn en een codekaartje."""
     return (f'<div class="pkt-face{" big" if big else ""}" aria-hidden="true"><div class="pkt-bar"><b>OCG</b><span>Open Cycling Group</span></div>'
@@ -930,7 +999,7 @@ def pakket_section(lang):
         f'<article class="shop-card pkt"><div class="img">{pkt_face(pk, lang)}</div>'
         f'<div class="body"><h3><a class="stretch" href="{page_file(pk["pagina"], lang)}">{pk["kaart_naam"][lang]}</a></h3>'
         f'<p class="sub">{pk["kort"][lang]}</p><div class="pkt-tags">{"".join(f"<span>{x}</span>" for x in pk["tags"][lang])}</div>'
-        f'<div class="row"><span class="price">{pkt_price(pk, lang)}</span><span class="add" aria-hidden="true">{ICON["plus"]}</span></div></div></article>'
+        f'<div class="row"><span class="price">{pkt_price(pk, lang)}</span>{add_or_soon(OPEN_PK, t)}</div></div></article>'
         for pk in PAKKETTEN)
     return f'''<div id="pakketten" class="pkt-section" data-cat="pakketten">
       <div class="section-head shop-merch-head">
@@ -970,12 +1039,9 @@ def pakket(pk):
       <h1>{name}</h1>
       <p class="lead">{pk['lead'][lang]}</p>
       <p class="big">{pkt_price(pk, lang)}</p>
-      <form class="buy-form" data-product="{pk['id']}">
+      <form class="buy-form" data-product="{pk['id']}"{"" if OPEN_PK else " data-closed"}>
         {models}
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
-          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
-        </div>
+        {buy_block(OPEN_PK, t, t['soon_pk'])}
       </form>
       <ul class="facts">{facts}</ul>
     </div>
@@ -1034,14 +1100,11 @@ def product(pr):
       <h1>{name}</h1>
       <p class="lead">{pr['lang'][lang]}</p>
       <p class="big">{money(pr['prijs'], lang)}</p>
-      <form class="buy-form" data-product="{pr['id']}">
+      <form class="buy-form" data-product="{pr['id']}"{"" if OPEN_SJ else " data-closed"}>
         <fieldset><legend class="lbl">{t['qty_lbl']}</legend><div class="tiles">{tiles}</div></fieldset>
         <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div></fieldset>
         {models}
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
-          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
-        </div>
+        {buy_block(OPEN_SJ, t, t['soon_sj'])}
       </form>
       <ul class="facts">{facts}</ul>
     </div>

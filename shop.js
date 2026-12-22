@@ -308,6 +308,7 @@
       t.addEventListener('click', function () { showPhoto(t.getAttribute('data-src')); });
     });
     form.addEventListener('submit', function (e) {
+      if (form.hasAttribute('data-closed')) { e.preventDefault(); return; }
       e.preventDefault();
       var v = form.querySelector('input[name="valve"]:checked');
       var m = form.querySelector('input[name="model"]:checked');

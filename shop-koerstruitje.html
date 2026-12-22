@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="fr" href="shop-koerstruitje-fr.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ocg-icon.png">
-<link rel="stylesheet" href="site.css?v=741d87ca">
+<link rel="stylesheet" href="site.css?v=5758309a">
 </head>
 <body>
 <header class="nav">
@@ -18,7 +18,7 @@
     <a class="nav-logo" href="index.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="goodies.html" class="active">Shop</a><a href="index.html#hoe" class="hide-sm">Hoe het werkt</a><a href="index.html#organisatoren" class="hide-sm">Organisatoren</a><a href="index.html#abonnementen" class="hide-sm">Abonnementen</a><a href="support.html" class="">Support</a></nav>
     <div class="lang"><a href="shop-koerstruitje.html" class="active" hreflang="nl">NL</a><a href="shop-koerstruitje-en.html" class="" hreflang="en">EN</a><a href="shop-koerstruitje-fr.html" class="" hreflang="fr">FR</a></div>
-    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Winkelmandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
+    
   </div>
 </header>
 
@@ -35,14 +35,13 @@
       <h1>Koerstruitje België</h1>
       <p class="lead">Een ventieldopje in de vorm van een koerstruitje in de Belgische kleuren.</p>
       <p class="big">€7,50</p>
-      <form class="buy-form" data-product="koerstruitje">
+      <form class="buy-form" data-product="koerstruitje" data-closed>
         <fieldset><legend class="lbl">Aantal</legend><div class="tiles"><label class="tile on"><input type="radio" name="pack" value="1" checked><b>1 dopje</b><span>€7,50</span></label><label class="tile"><input type="radio" name="pack" value="2"><b>2 dopjes</b><span>€10 · €5 per stuk</span></label><label class="tile"><input type="radio" name="pack" value="5"><b>5 dopjes</b><span>€20 · €4 per stuk</span></label></div></fieldset>
         <fieldset><legend class="lbl">Ventiel</legend><div class="valve-tiles"><label class="tile on"><input type="radio" name="valve" value="presta" checked><span class="dot" style="--c:#4FA88F"></span><span><b>Presta</b><span>Frans ventiel</span></span></label><label class="tile"><input type="radio" name="valve" value="schrader"><span class="dot" style="--c:#2F6FD6"></span><span><b>Schrader</b><span>autoventiel</span></span></label></div></fieldset>
         <fieldset><legend class="lbl">Model</legend><div class="swatches"><label class="sw on" title="model 1"><input type="radio" name="model" value="m1" data-name="model 1" data-src="assets/img/sjoepapkes-jersey.jpg" checked><img src="assets/img/sjoepapkes-jersey.jpg" alt="" width="1100" height="825"><span class="sr-only">model 1</span></label><label class="sw" title="model 2"><input type="radio" name="model" value="m2" data-name="model 2" data-src="assets/img/sjoepapkes-jerseys.jpg"><img src="assets/img/sjoepapkes-jerseys.jpg" alt="" width="1100" height="825"><span class="sr-only">model 2</span></label></div></fieldset>
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="Minder">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Aantal"><button type="button" data-step="1" aria-label="Meer">+</button></div>
-          <button type="submit" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>In winkelmandje</button>
-        </div>
+        <input type="hidden" name="qty" value="1">
+        <div class="buy"><button type="button" class="btn btn-soon" disabled>Binnenkort te koop</button></div>
+        <p class="soon-note">Sjoepapkes zijn binnenkort te koop.</p>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Gratis verzending vanaf €20</li><li><i aria-hidden="true">✓</i>Op bestelling geprint, in 2–4 dagen bij je</li><li><i aria-hidden="true">✓</i>Mix gerust: de korting geldt op je hele mandje</li></ul>
     </div>
@@ -110,6 +109,6 @@
   </div>
 </aside>
 <script type="application/json" id="shop-data">{"lang": "nl", "staffel": [[5, 2000], [2, 1000], [1, 750]], "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000}, "valves": {"presta": {"name": "Presta", "color": "#4FA88F"}, "schrader": {"name": "Schrader", "color": "#2F6FD6"}}, "products": {"koerstruitje": {"name": "Koerstruitje België", "img": "assets/img/sjoepapkes-jersey.jpg", "url": "shop-koerstruitje.html", "price": 750, "models": {"m1": "model 1", "m2": "model 2"}}, "smileys": {"name": "Smileys met pet", "img": "assets/img/sjoepapkes-koppen.jpg", "url": "shop-smileys.html", "price": 750, "models": {"rood": "rood", "lichtblauw": "lichtblauw", "groen": "groen", "geel": "geel", "donkerblauw": "donkerblauw"}}, "emoji": {"name": "Emoji", "img": "assets/img/sjoepapkes-emoji.jpg", "url": "shop-emoji.html", "price": 750, "models": {}}, "ambassadeur": {"kind": "pakket", "name": "Ambassadeur startpakket", "sub": "1 club met 50 seats die bij die club horen", "img": "assets/img/pakket.svg", "url": "shop-ambassadeur.html", "price": 9680, "models": {}, "prices": {}}, "club": {"kind": "pakket", "name": "Club", "sub": "Eén extra ambassadeursclub, zonder seats", "img": "assets/img/pakket.svg", "url": "shop-club.html", "price": 6050, "models": {}, "prices": {}}, "team": {"kind": "pakket", "name": "Team", "sub": "Eén extra team in een ambassadeursclub, boven de 5 standaard", "img": "assets/img/pakket.svg", "url": "shop-team.html", "price": 1210, "models": {}, "prices": {}}, "seats": {"kind": "pakket", "name": "Seats", "sub": "Extra seats voor je ambassadeursclubs: 50 tot 1000", "img": "assets/img/pakket.svg", "url": "shop-seats.html", "price": 7260, "models": {"50": "50 seats", "100": "100 seats", "200": "200 seats", "500": "500 seats", "1000": "1000 seats"}, "prices": {"50": 7260, "100": 12100, "200": 21780, "500": 48400, "1000": 90750}}}, "t": {"cart": "Winkelmandje", "empty": "Je winkelmandje is leeg.", "remove": "Verwijderen", "less": "Minder", "more": "Meer", "unit1": "dopje", "unitN": "dopjes", "free": "Gratis", "hint": "Nog {k} {unit} en je betaalt {p} voor {n}", "hint_ship": " — én gratis verzending", "hint_best": "{p} per dopje en gratis verzending.", "checkout_soon": "Afrekenen kan binnenkort."}}</script>
-<script src="shop.js?v=08c1d1d1" defer></script>
+<script src="shop.js?v=ac2e4770" defer></script>
 </body>
 </html>
