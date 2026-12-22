@@ -1,6 +1,6 @@
 {
  "_uitleg": "Gegenereerd door _build/shopify_sync.py; niet met de hand aanpassen.",
- "opgehaald": "2026-12-22T22:22:35Z",
+ "opgehaald": "2026-12-22T22:25:27Z",
  "storefront": {
   "url": "https://ik50vk-n0.myshopify.com/api/2026-10/graphql.json",
   "token": "03fbca6ed0ad27887179c635e82f6b3c"
@@ -140,7 +140,7 @@
     "cents": 9680,
     "available": true,
     "options": {
-     "Pakket": "Standaard"
+     "Title": "Default Title"
     }
    }
   ],
@@ -192,7 +192,7 @@
     "cents": 6050,
     "available": true,
     "options": {
-     "Pakket": "Standaard"
+     "Title": "Default Title"
     }
    }
   ],
@@ -202,7 +202,7 @@
     "cents": 1210,
     "available": true,
     "options": {
-     "Pakket": "Standaard"
+     "Title": "Default Title"
     }
    }
   ]
