@@ -57,8 +57,21 @@
     return { k: k, n: count + k, price: priceFor(count + k, staffel) };
   }
 
+  // Btw-nummer: Belgisch met controle (mod 97), anders een EU-vorm (landcode + 2 tot 12 tekens).
+  // Enkel cijfers (ondernemingsnummer, 9 of 10 cijfers) wordt BE0123456789. Geeft het genormaliseerde nummer of null.
+  function normVat(raw) {
+    var s = String(raw || '').toUpperCase().replace(/[\s.\-\/]/g, '');
+    if (/^\d{9,10}$/.test(s)) s = 'BE' + (s.length === 9 ? '0' + s : s);
+    if (/^BE/.test(s)) {
+      if (!/^BE[01]\d{9}$/.test(s)) return null;
+      var n = parseInt(s.slice(2, 10), 10), check = parseInt(s.slice(10), 10);
+      return 97 - (n % 97) === check ? s : null;
+    }
+    return /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(s) ? s : null;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep, linePrice: linePrice };
+    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep, linePrice: linePrice, normVat: normVat };
     return;
   }
 
@@ -275,12 +288,17 @@
       var attrs = p.modelAttr && l.m ? [{ key: 'Model', value: p.models[l.m] }] : [];
       out.push({ merchandiseId: 'gid://shopify/ProductVariant/' + id, quantity: l.q, attributes: attrs });
     });
-    var biz = $('[data-cart-biz]');
-    return {
-      lines: out,
-      buyerIdentity: { countryCode: 'BE' },
-      attributes: biz && biz.checked ? [{ key: 'Bestelling als bedrijf of club', value: 'ja' }] : []
-    };
+    var biz = $('[data-cart-biz]'), attrs = [];
+    if (biz && biz.checked) {
+      attrs.push({ key: 'Bestelling als bedrijf of club', value: 'ja' });
+      var vat = $('[data-cart-vat]').value.trim();
+      if (vat) {
+        var ok = normVat(vat);
+        if (!ok) throw new Error('vat');
+        attrs.push({ key: 'Btw-nummer', value: ok });
+      }
+    }
+    return { lines: out, buyerIdentity: { countryCode: 'BE' }, attributes: attrs };
   }
   var CART_CREATE = 'mutation($input: CartInput!, $lang: LanguageCode!) @inContext(country: BE, language: $lang) ' +
     '{ cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }';
@@ -288,7 +306,11 @@
     var btn = this, msg = $('[data-cart-msg]');
     if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
     var input;
-    try { input = cartInput(); } catch (e) { msg.textContent = T.checkout_err; return; }
+    try { input = cartInput(); } catch (e) {
+      msg.textContent = e.message === 'vat' ? T.vat_err : T.checkout_err;
+      if (e.message === 'vat') $('[data-cart-vat]').focus();
+      return;
+    }
     btn.disabled = true;
     msg.textContent = T.checkout_busy;
     sf(CART_CREATE, { input: input, lang: D.lang.toUpperCase() }).then(function (res) {
@@ -300,6 +322,15 @@
       btn.disabled = false;
       msg.textContent = T.checkout_err;
     });
+  });
+  // Bedrijf of club: veld voor het btw-nummer tonen (Shopify vraagt het niet voor een Belgisch adres).
+  $('[data-cart-biz]').addEventListener('change', function () {
+    $('[data-cart-vat-row]').hidden = !this.checked;
+    if (this.checked) $('[data-cart-vat]').focus();
+  });
+  $('[data-cart-vat]').addEventListener('blur', function () {
+    var ok = normVat(this.value);
+    if (ok) this.value = ok;
   });
   // Terug van de checkout: bestaat de Shopify-cart niet meer, dan is de bestelling afgerond (of de cart verlopen).
   (function () {

@@ -214,7 +214,7 @@ T = {
     facts=["Gratis verzending vanaf €20", "Op bestelling geprint, in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending", free="Gratis",
-    total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Btw- of ondernemingsnummer vul je in bij het afrekenen.",
+    total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.",
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.",
     # support
@@ -363,7 +363,7 @@ T = {
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Free shipping from €20", "Printed to order, with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping", free="Free",
-    total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="You enter your VAT or company number at checkout.",
+    total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.",
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.",
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
@@ -510,7 +510,7 @@ T = {
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison gratuite dès 20 €", "Imprimé à la commande, chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison", free="Gratuite",
-    total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Vous indiquerez votre numéro de TVA ou d'entreprise au moment de payer.",
+    total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
@@ -641,7 +641,7 @@ def shop_data(lang):
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
-            "checkout_busy", "checkout_err"]
+            "checkout_busy", "checkout_err", "vat_err"]
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
@@ -684,6 +684,7 @@ def cart_drawer(t, lang):
     <div class="sum" data-cart-ship-row><span>{t['ship']}</span><span data-cart-ship></span></div>
     <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
     <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
+    <div class="biz-vat" data-cart-vat-row hidden><label for="cart-vat-{lang}">{t['vat_lbl']}</label><input id="cart-vat-{lang}" data-cart-vat type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="BE0123456789"></div>
     <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
     <p class="checkout-msg" data-cart-msg role="status"></p>
     <p class="pay">{t['pay']}</p>

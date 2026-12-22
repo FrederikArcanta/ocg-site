@@ -397,6 +397,10 @@ html.cart-open { overflow: hidden; }
 .biz input:checked + .box::after { content: "✓"; color: #fff; font-size: .72rem; font-weight: 900; }
 .biz input:focus-visible + .box { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .biz b { color: var(--navy); }
+.biz-vat { margin-top: 10px; display: grid; gap: 6px; font-size: .86rem; }
+.biz-vat label { font-weight: 700; color: var(--navy); }
+.biz-vat input { font: inherit; font-size: 1rem; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; letter-spacing: .02em; }
+.biz-vat input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--navy); }
 .drawer .btn { justify-content: center; padding: 14px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .checkout-msg { text-align: center; color: var(--navy); font-weight: 700; font-size: .9rem; }
 .checkout-msg:empty { display: none; }
