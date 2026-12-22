@@ -18,7 +18,7 @@
     <a class="nav-logo" href="index.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="goodies.html" class="active">Shop</a><a href="index.html#hoe" class="hide-sm">Hoe het werkt</a><a href="index.html#organisatoren" class="hide-sm">Organisatoren</a><a href="index.html#abonnementen" class="hide-sm">Abonnementen</a><a href="support.html" class="">Support</a></nav>
     <div class="lang"><a href="shop-smileys.html" class="active" hreflang="nl">NL</a><a href="shop-smileys-en.html" class="" hreflang="en">EN</a><a href="shop-smileys-fr.html" class="" hreflang="fr">FR</a></div>
-    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Winkelmandje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
+    
   </div>
 </header>
 
@@ -35,14 +35,13 @@
       <h1>Smileys met pet</h1>
       <p class="lead">Een ventieldopje met een pet en een eigen kop, in vijf kleuren.</p>
       <p class="big">€7,50</p>
-      <form class="buy-form" data-product="smileys">
+      <form class="buy-form" data-product="smileys" data-closed>
         <fieldset><legend class="lbl">Aantal</legend><div class="tiles"><label class="tile on"><input type="radio" name="pack" value="1" checked><b>1 dopje</b><span>€7,50</span></label><label class="tile"><input type="radio" name="pack" value="2"><b>2 dopjes</b><span>€10 · €5 per stuk</span></label><label class="tile"><input type="radio" name="pack" value="5"><b>5 dopjes</b><span>€20 · €4 per stuk</span></label></div></fieldset>
         <fieldset><legend class="lbl">Ventiel</legend><div class="valve-tiles"><label class="tile on"><input type="radio" name="valve" value="presta" checked><span class="dot" style="--c:#4FA88F"></span><span><b>Presta</b><span>Frans ventiel</span></span></label><label class="tile"><input type="radio" name="valve" value="schrader"><span class="dot" style="--c:#2F6FD6"></span><span><b>Schrader</b><span>autoventiel</span></span></label></div></fieldset>
         <fieldset><legend class="lbl">Kleur: <span data-model-name>rood</span></legend><div class="swatches"><label class="sw on" title="rood"><input type="radio" name="model" value="rood" data-name="rood" checked><span class="fill" style="--c:#B3202A"></span><span class="sr-only">rood</span></label><label class="sw" title="lichtblauw"><input type="radio" name="model" value="lichtblauw" data-name="lichtblauw"><span class="fill" style="--c:#A9CFEA"></span><span class="sr-only">lichtblauw</span></label><label class="sw" title="groen"><input type="radio" name="model" value="groen" data-name="groen"><span class="fill" style="--c:#2E6B45"></span><span class="sr-only">groen</span></label><label class="sw" title="geel"><input type="radio" name="model" value="geel" data-name="geel"><span class="fill" style="--c:#F5D51E"></span><span class="sr-only">geel</span></label><label class="sw" title="donkerblauw"><input type="radio" name="model" value="donkerblauw" data-name="donkerblauw"><span class="fill" style="--c:#2F4A7A"></span><span class="sr-only">donkerblauw</span></label></div></fieldset>
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="Minder">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Aantal"><button type="button" data-step="1" aria-label="Meer">+</button></div>
-          <button type="submit" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>In winkelmandje</button>
-        </div>
+        <input type="hidden" name="qty" value="1">
+        <div class="buy"><button type="button" class="btn btn-soon" disabled>Binnenkort te koop</button></div>
+        <p class="soon-note">Sjoepapkes zijn binnenkort te koop.</p>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Gratis verzending vanaf €20</li><li><i aria-hidden="true">✓</i>Op bestelling geprint, in 2–4 dagen bij je</li><li><i aria-hidden="true">✓</i>Mix gerust: de korting geldt op je hele mandje</li></ul>
     </div>

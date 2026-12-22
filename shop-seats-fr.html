@@ -18,7 +18,7 @@
     <a class="nav-logo" href="index-fr.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="goodies-fr.html" class="active">Shop</a><a href="index-fr.html#hoe" class="hide-sm">Comment ça marche</a><a href="index-fr.html#organisatoren" class="hide-sm">Organisateurs</a><a href="index-fr.html#abonnements" class="hide-sm">Abonnements</a><a href="support-fr.html" class="">Support</a></nav>
     <div class="lang"><a href="shop-seats.html" class="" hreflang="nl">NL</a><a href="shop-seats-en.html" class="" hreflang="en">EN</a><a href="shop-seats-fr.html" class="active" hreflang="fr">FR</a></div>
-    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
+    
   </div>
 </header>
 
@@ -34,12 +34,11 @@
       <h1>Seats</h1>
       <p class="lead">Des seats en plus pour vos clubs ambassadeur : 50, 100, 200, 500 ou 1000.</p>
       <p class="big"><small>à partir de</small> 72,60 €</p>
-      <form class="buy-form" data-product="seats">
+      <form class="buy-form" data-product="seats" data-closed>
         <fieldset><legend class="lbl">Nombre de seats</legend><div class="tiles"><label class="tile on"><input type="radio" name="model" value="50" data-name="50 seats" checked><b>50 seats</b><span>72,60 €</span></label><label class="tile"><input type="radio" name="model" value="100" data-name="100 seats"><b>100 seats</b><span>121,00 €</span></label><label class="tile"><input type="radio" name="model" value="200" data-name="200 seats"><b>200 seats</b><span>217,80 €</span></label><label class="tile"><input type="radio" name="model" value="500" data-name="500 seats"><b>500 seats</b><span>484,00 €</span></label><label class="tile"><input type="radio" name="model" value="1000" data-name="1000 seats"><b>1000 seats</b><span>907,50 €</span></label></div></fieldset>
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantité"><button type="button" data-step="1" aria-label="Plus">+</button></div>
-          <button type="submit" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Ajouter au panier</button>
-        </div>
+        <input type="hidden" name="qty" value="1">
+        <div class="buy"><button type="button" class="btn btn-soon" disabled>Bientôt en vente</button></div>
+        <p class="soon-note">Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.</p>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>À la saisie, vous choisissez : dans Shared (pour tous vos clubs) ou dans un seul club.</li><li><i aria-hidden="true">✓</i>Les seats de Shared peuvent encore aller à un club plus tard. Les seats d'un club ne retournent pas dans Shared.</li><li><i aria-hidden="true">✓</i>Ce qui expire en premier est toujours utilisé en premier.</li><li><i aria-hidden="true">✓</i>Saisissez d'abord votre forfait de démarrage Ambassadeur.</li><li><i aria-hidden="true">✓</i>Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours.</li><li><i aria-hidden="true">✓</i>Les seats sont valables un an à partir de la saisie du code.</li><li><i aria-hidden="true">✓</i>Une fois attribués à un club, ils suivent la date de fin de ce club.</li></ul>
     </div>

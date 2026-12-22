@@ -18,7 +18,7 @@
     <a class="nav-logo" href="index-fr.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="goodies-fr.html" class="active">Shop</a><a href="index-fr.html#hoe" class="hide-sm">Comment ça marche</a><a href="index-fr.html#organisatoren" class="hide-sm">Organisateurs</a><a href="index-fr.html#abonnements" class="hide-sm">Abonnements</a><a href="support-fr.html" class="">Support</a></nav>
     <div class="lang"><a href="shop-koerstruitje.html" class="" hreflang="nl">NL</a><a href="shop-koerstruitje-en.html" class="" hreflang="en">EN</a><a href="shop-koerstruitje-fr.html" class="active" hreflang="fr">FR</a></div>
-    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
+    
   </div>
 </header>
 
@@ -35,14 +35,13 @@
       <h1>Maillot belge</h1>
       <p class="lead">Un bouchon de valve en forme de maillot aux couleurs de la Belgique.</p>
       <p class="big">7,50 €</p>
-      <form class="buy-form" data-product="koerstruitje">
+      <form class="buy-form" data-product="koerstruitje" data-closed>
         <fieldset><legend class="lbl">Quantité</legend><div class="tiles"><label class="tile on"><input type="radio" name="pack" value="1" checked><b>1 bouchon</b><span>7,50 €</span></label><label class="tile"><input type="radio" name="pack" value="2"><b>2 bouchons</b><span>10 € · 5 € pièce</span></label><label class="tile"><input type="radio" name="pack" value="5"><b>5 bouchons</b><span>20 € · 4 € pièce</span></label></div></fieldset>
         <fieldset><legend class="lbl">Valve</legend><div class="valve-tiles"><label class="tile on"><input type="radio" name="valve" value="presta" checked><span class="dot" style="--c:#4FA88F"></span><span><b>Presta</b><span>valve française</span></span></label><label class="tile"><input type="radio" name="valve" value="schrader"><span class="dot" style="--c:#2F6FD6"></span><span><b>Schrader</b><span>valve type auto</span></span></label></div></fieldset>
         <fieldset><legend class="lbl">Modèle</legend><div class="swatches"><label class="sw on" title="modèle 1"><input type="radio" name="model" value="m1" data-name="modèle 1" data-src="assets/img/sjoepapkes-jersey.jpg" checked><img src="assets/img/sjoepapkes-jersey.jpg" alt="" width="1100" height="825"><span class="sr-only">modèle 1</span></label><label class="sw" title="modèle 2"><input type="radio" name="model" value="m2" data-name="modèle 2" data-src="assets/img/sjoepapkes-jerseys.jpg"><img src="assets/img/sjoepapkes-jerseys.jpg" alt="" width="1100" height="825"><span class="sr-only">modèle 2</span></label></div></fieldset>
-        <div class="buy">
-          <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantité"><button type="button" data-step="1" aria-label="Plus">+</button></div>
-          <button type="submit" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Ajouter au panier</button>
-        </div>
+        <input type="hidden" name="qty" value="1">
+        <div class="buy"><button type="button" class="btn btn-soon" disabled>Bientôt en vente</button></div>
+        <p class="soon-note">Les Sjoepapkes seront bientôt en vente.</p>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Livraison gratuite dès 20 €</li><li><i aria-hidden="true">✓</i>Imprimé à la commande, chez vous en 2 à 4 jours</li><li><i aria-hidden="true">✓</i>Mélangez à votre guise : la remise s'applique à tout votre panier</li></ul>
     </div>
