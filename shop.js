@@ -5,7 +5,10 @@
  *   zodat het mandje over pagina's en talen heen werkt.
  * - Staffel over ALLE Sjoepapkes in het mandje, gemengd, gulzig: zoveel mogelijk 5-tallen, dan 2-tallen, rest per stuk.
  * - Verzending België: kost onder de grens, gratis vanaf de grens (op het bedrag na de staffel).
- * - Afrekenen werkt nog niet (fase 3: Shopify-cart en checkout); de knop toont enkel een melding.
+ * - Afrekenen (fase 3): maakt via de Storefront API een Shopify-cart aan met de variant-id's uit #shop-data
+ *   (sleutel "ventiel|model") en stuurt door naar de Shopify-checkout. Staffel, verzending en btw rekent Shopify zelf.
+ *   Het cart-id blijft bewaard ("ocg-cart-sf"): is die cart bij een volgend bezoek weg (bestelling afgerond of
+ *   verlopen), dan wordt het mandje geleegd.
  * - priceFor() moet gelijk lopen met tier_price() in _build/build.py.
  * - Ambassadeurspakketten (kind "pakket"): digitaal, geen ventiel, prijs per model (seats), niet in de staffel en
  *   zonder verzending; ze tellen wel mee voor gratis verzending (zoals Shopify). Enkel pakketten: geen verzendrij.
@@ -254,8 +257,67 @@
       else if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
     }
   });
+  // ---------------------------------------------------------------- afrekenen via Shopify
+  var SF_KEY = 'ocg-cart-sf';
+  function sf(query, variables) {
+    return fetch(D.sf.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': D.sf.token },
+      body: JSON.stringify({ query: query, variables: variables })
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function cartInput() {
+    var out = [];
+    lines.forEach(function (l) {
+      var p = D.products[l.p];
+      var id = p.variants && p.variants[(l.v || '') + '|' + (l.m || '')];
+      if (!id) throw new Error('geen variant voor ' + l.p);
+      var attrs = p.modelAttr && l.m ? [{ key: 'Model', value: p.models[l.m] }] : [];
+      out.push({ merchandiseId: 'gid://shopify/ProductVariant/' + id, quantity: l.q, attributes: attrs });
+    });
+    var biz = $('[data-cart-biz]');
+    return {
+      lines: out,
+      buyerIdentity: { countryCode: 'BE' },
+      attributes: biz && biz.checked ? [{ key: 'Bestelling als bedrijf of club', value: 'ja' }] : []
+    };
+  }
+  var CART_CREATE = 'mutation($input: CartInput!, $lang: LanguageCode!) @inContext(country: BE, language: $lang) ' +
+    '{ cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }';
   $('[data-cart-checkout]').addEventListener('click', function () {
-    $('[data-cart-msg]').textContent = T.checkout_soon;
+    var btn = this, msg = $('[data-cart-msg]');
+    if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
+    var input;
+    try { input = cartInput(); } catch (e) { msg.textContent = T.checkout_err; return; }
+    btn.disabled = true;
+    msg.textContent = T.checkout_busy;
+    sf(CART_CREATE, { input: input, lang: D.lang.toUpperCase() }).then(function (res) {
+      var c = res && res.data && res.data.cartCreate;
+      if (!c || !c.cart || (c.userErrors && c.userErrors.length)) throw new Error('cartCreate');
+      try { localStorage.setItem(SF_KEY, c.cart.id); } catch (e) { /* privévenster */ }
+      window.location.href = c.cart.checkoutUrl;
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = T.checkout_err;
+    });
+  });
+  // Terug van de checkout: bestaat de Shopify-cart niet meer, dan is de bestelling afgerond (of de cart verlopen).
+  (function () {
+    var id;
+    try { id = localStorage.getItem(SF_KEY); } catch (e) { return; }
+    if (!id || !D.sf) return;
+    sf('query($id: ID!) { cart(id: $id) { id } }', { id: id }).then(function (res) {
+      if (res && res.data && res.data.cart === null) {
+        try { localStorage.removeItem(SF_KEY); } catch (e) { /* niets */ }
+        lines = [];
+        save(lines);
+        render();
+      }
+    }).catch(function () { /* geen verbinding: mandje laten staan */ });
+  })();
+  // Terug met de knop "vorige" (pagina uit de cache): knop weer bruikbaar maken.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { $('[data-cart-checkout]').disabled = false; $('[data-cart-msg]').textContent = ''; }
   });
   // Ander tabblad wijzigde het mandje: bijwerken.
   window.addEventListener('storage', function (e) { if (e.key === KEY) { lines = load(); render(); } });

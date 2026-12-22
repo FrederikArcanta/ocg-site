@@ -33,7 +33,7 @@ def asset_version(name):
         return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
-# Lokaal productbestand van de shop (fase 1). In fase 3 komen deze gegevens uit Shopify.
+# Productbestand van de shop: teksten, foto's, staffel. Prijzen en variant-id's komen uit Shopify (shopify.json).
 with open(os.path.join(ROOT, "_build", "products.json"), encoding="utf-8") as f:
     SHOP = json.load(f)
 PRODUCTS = SHOP["producten"]
@@ -45,6 +45,59 @@ OPEN_SJ = bool(VERKOOP.get("sjoepapkes", True))
 OPEN_PK = bool(VERKOOP.get("pakketten", True))
 OPEN_ANY = OPEN_SJ or OPEN_PK
 VALVES = SHOP["ventielen"]
+
+# Shopify (fase 3): prijzen en variant-id's komen uit _build/shopify.json (python3 _build/shopify_sync.py).
+with open(os.path.join(ROOT, "_build", "shopify.json"), encoding="utf-8") as f:
+    SHOPIFY = json.load(f)
+
+
+def _norm(x):
+    return "".join(str(x).lower().split()).replace("\u202f", "")
+
+
+def shopify_link(p, with_valves):
+    """Koppelt een product van de site aan zijn Shopify-varianten.
+
+    Sleutel "ventiel|model" -> variant-id. Ventiel = optie "Ventiel" in Shopify; model = een andere optie
+    waarvan de waarde gelijk is aan het model-id (rood, 100 ...). Heeft Shopify geen optie voor het model
+    (koerstruitje: model 1/2), dan gaat het model als regelkenmerk mee (modelAttr).
+    Prijzen worden overschreven met die van Shopify. Ontbreekt een combinatie, dan stopt de build."""
+    variants = SHOPIFY["products"].get(p["id"])
+    if not variants:
+        raise SystemExit(f"Shopify heeft geen product met handle '{p['id']}'")
+    valves = [v["id"] for v in VALVES] if with_valves else [""]
+    models = p.get("modellen", [])
+    opt_names = {n for v in variants for n in v["options"]}
+    model_opts = opt_names - {"Ventiel", "Pakket", "Title"}
+    model_attr = bool(models and not model_opts)
+    priced_models = bool(models) and not model_attr
+    link = {}
+    for vid in valves:
+        for m in (models or [None]):
+            mid = m["id"] if m else ""
+            hit = [v for v in variants
+                   if (not vid or _norm(v["options"].get("Ventiel", "")) == vid)
+                   and (not mid or model_attr or any(_norm(v["options"].get(o, "")) == _norm(mid) for o in model_opts))]
+            if len(hit) != 1:
+                raise SystemExit(f"Geen eenduidige Shopify-variant voor {p['id']} ventiel={vid or '-'} model={mid or '-'}: {len(hit)}")
+            link[f"{vid}|{mid}"] = hit[0]["id"]
+            cents = hit[0]["cents"]
+            if priced_models and "prijs" in m:
+                if m["prijs"] != cents:
+                    print(f"  prijs uit Shopify: {p['id']} {mid}: {m['prijs']} -> {cents}")
+                m["prijs"] = cents
+            elif p.get("prijs") != cents:
+                print(f"  prijs uit Shopify: {p['id']}: {p.get('prijs')} -> {cents}")
+                p["prijs"] = cents
+    p["_variants"] = link
+    p["_model_attr"] = model_attr
+
+
+for _p in PRODUCTS:
+    if not _p.get("op_maat"):
+        shopify_link(_p, True)
+for _p in PAKKETTEN:
+    shopify_link(_p, False)
 
 
 def money(cents, lang, short=False):
@@ -162,7 +215,7 @@ T = {
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending", free="Gratis",
     total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Btw- of ondernemingsnummer vul je in bij het afrekenen.",
-    checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", remove="Verwijderen",
+    checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.",
     # support
     s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
@@ -311,7 +364,7 @@ T = {
     facts=["Free shipping from €20", "Printed to order, with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping", free="Free",
     total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="You enter your VAT or company number at checkout.",
-    checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", remove="Remove",
+    checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.",
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
     s_h1="Support", s_lead="Guide, subscriptions and contact.",
@@ -458,7 +511,7 @@ T = {
     facts=["Livraison gratuite dès 20 €", "Imprimé à la commande, chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison", free="Gratuite",
     total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Vous indiquerez votre numéro de TVA ou d'entreprise au moment de payer.",
-    checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", remove="Supprimer",
+    checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
     s_h1="Support", s_lead="Guide, abonnements et contact.",
@@ -587,7 +640,8 @@ def shop_data(lang):
     """Gegevens voor shop.js, in de taal van de pagina. Het mandje bewaart enkel id's (product, ventiel,
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
-    keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon"]
+    keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
+            "checkout_busy", "checkout_err"]
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
@@ -597,19 +651,25 @@ def shop_data(lang):
                                "price": p["prijs"], "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])}}
                      for p in PRODUCTS if not p.get("op_maat")},
         "t": {k: t[k] for k in keys},
+        # Shopify Storefront API (publiek token): shop.js maakt er bij "Afrekenen" een cart mee aan.
+        "sf": SHOPIFY["storefront"],
     }
+    for p in PRODUCTS:
+        if not p.get("op_maat"):
+            data["products"][p["id"]].update(variants=p["_variants"], modelAttr=p["_model_attr"])
     for p in PAKKETTEN:
         data["products"][p["id"]] = {
             "kind": "pakket", "name": p["kaart_naam"][lang], "sub": p["kort"][lang], "img": "assets/img/pakket.svg",
             "url": page_file(p["pagina"], lang), "price": p["prijs"],
             "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])},
-            "prices": {m["id"]: m["prijs"] for m in p.get("modellen", [])}}
+            "prices": {m["id"]: m["prijs"] for m in p.get("modellen", [])},
+            "variants": p["_variants"], "modelAttr": p["_model_attr"]}
     # Niet-uitvoerbare JSON-blok (geen inline script); "</" ontsnappen zodat de blok niet vroegtijdig sluit.
     return '<script type="application/json" id="shop-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def cart_drawer(t, lang):
-    """Lade van het winkelmandje (verborgen tot ze geopend wordt). Afrekenen werkt nog niet (fase 3)."""
+    """Lade van het winkelmandje (verborgen tot ze geopend wordt). Afrekenen: shop.js maakt een Shopify-cart aan."""
     return f'''<div class="shade" data-cart-close hidden></div>
 <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" hidden>
   <header><h2 id="cart-title">{t['cart']} (<span data-cart-count>0</span>)</h2><button type="button" class="drawer-x" data-cart-close aria-label="{t['close']}">×</button></header>
