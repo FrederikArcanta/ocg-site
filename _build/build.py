@@ -107,14 +107,14 @@ T = {
               ("key", "Eén clubcode", "Je deelt één code; deelnemers installeren de app en voeren ze in."),
               ("route", "Meer voor je deelnemers", "Ze rijden gratis mee en krijgen in jouw ritten je route (GPX) en het weer langs de route."),
               ("shield", "Co-beheerders", "Je duidt beheerders aan die mee ritten plannen en deelnemers beheren.")],
-    org_card_h="Interesse?", org_card_p="Het ambassadeursniveau is beschikbaar. Neem contact met ons op, dan bekijken we samen welk pakket bij je past.",
-    org_btn="Neem contact op", org_subject="Ambassadeur OCG",
+    org_card_h="Start als ambassadeur", org_card_p="Kies in de shop een startpakket: een club met 50 seats. Je krijgt de pakketcode per mail en geeft die in de app in.",
+    org_btn="Naar de shop", org_subject="Ambassadeur OCG",
     plans_h2="Abonnementen", plans_lead="Lanceringsactie: registreer je vóór 1 maart en Rider+ is gratis tot eind maart. Daarna krijgen nieuwe accounts een welkomstmaand Rider+.",
-    plans_plus="Alles van {}, plus:", plans_amb_btn="Neem contact op",
+    plans_plus="Alles van {}, plus:", plans_amb_btn="Naar de shop",
     plans=[("Free Rider", ["Onbeperkt meerijden", "Lid van clubs, met groeps- en ritchat", "Route op de kaart, hoogtemeters en weer bij vertrek"]),
            ("Rider", ["Ritten organiseren: 5 per week, tot 20 deelnemers", "Route downloaden (GPX)"]),
            ("Rider+", ["Onbeperkt eigen ritten en deelnemers", "GPX-route aan je rit toevoegen", "Weer langs de route met grafieken", "Eén eigen club, open of met een code per persoon"]),
-           ("Ambassadeur", ["Vanaf €50 per jaar: een besloten club met 50 zitjes", "Meer zitjes met staffelkorting, extra clubs inbegrepen vanaf 200 zitjes", "Eén gedeelde clubcode; je leden zien in je clubritten alles zoals met Rider+"])],
+           ("Ambassadeur", ["Startpakket: een club met 50 seats, €96,80 incl. btw voor een jaar", "Extra seats, clubs en teams koop je los in de shop", "Eén gedeelde clubcode; je leden zien in je clubritten alles zoals met Rider+"])],
     plans_note='Prijzen zie je in de app. Betalen en abonnementen verlopen via de App Store of Google Play. <a href="{support}#abonnementen">Vergelijk alle functies</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: ventieldopjes met karakter",
     gt_p="Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Nu te koop in de OCG Shop; OCG-merchandise volgt later.",
@@ -137,7 +137,7 @@ T = {
     merch_card_h="Binnenkort", merch_card_p="Wil je als eerste weten wanneer ze er is?", shop_btn="Hou me op de hoogte", shop_subject="OCG-merchandise",
     b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vink bij het afrekenen \"Bestellen als bedrijf\" aan en vul je btw- of ondernemingsnummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
     # ambassadeurspakketten (22/12)
-    pk_chip="Pakketten", pk_eyebrow="Voor clubs", pk_h2="Ambassadeurspakketten", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail en geeft die in de app in.", pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeurspakketten", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
+    pk_chip="Ambassadeur", pk_eyebrow="Voor clubs en organisatoren", pk_h2="Ambassadeur", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail en geeft die in de app in.", pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeur", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
     less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
@@ -247,14 +247,14 @@ T = {
               ("key", "One club code", "You share one code; participants install the app and enter it."),
               ("route", "More for your participants", "They ride along for free and get your route (GPX) and the weather along the route in your rides."),
               ("shield", "Co-admins", "You appoint admins who help plan rides and manage participants.")],
-    org_card_h="Interested?", org_card_p="The ambassador level is now available. Get in touch and we'll find the package that fits you.",
-    org_btn="Get in touch", org_subject="OCG Ambassador",
+    org_card_h="Become an ambassador", org_card_p="Choose a starter pack in the shop: a club with 50 seats. You receive the package code by email and enter it in the app.",
+    org_btn="To the shop", org_subject="OCG Ambassador",
     plans_h2="Subscriptions", plans_lead="Launch offer: sign up before 1 March and Rider+ is free until the end of March. After that, new accounts get a welcome month of Rider+.",
-    plans_plus="Everything in {}, plus:", plans_amb_btn="Get in touch",
+    plans_plus="Everything in {}, plus:", plans_amb_btn="To the shop",
     plans=[("Free Rider", ["Join unlimited rides", "Club member, with group and ride chat", "Route on the map, elevation gain and weather at the start"]),
            ("Rider", ["Organise rides: 5 per week, up to 20 riders", "Download the route (GPX)"]),
            ("Rider+", ["Unlimited own rides and riders", "Add a GPX route to your ride", "Weather along the route with charts", "One club of your own, open or with a code per person"]),
-           ("Ambassador", ["From €50 a year: one private club with 50 seats", "More seats with volume discounts, extra clubs included from 200 seats", "One shared club code; your members see everything in your club rides as with Rider+"])],
+           ("Ambassador", ["Starter pack: a club with 50 seats, €96.80 incl. VAT for one year", "Buy extra seats, clubs and teams separately in the shop", "One shared club code; your members see everything in your club rides as with Rider+"])],
     plans_note='Prices are shown in the app. Payments and subscriptions go through the App Store or Google Play. <a href="{support}#subscriptions">Compare all features</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes: valve caps with character",
     gt_p="3D-printed valve caps: jerseys in Belgian colours, smileys and more. Now available in the OCG Shop; OCG merchandise will follow later.",
@@ -276,7 +276,7 @@ T = {
     merch_card_h="Coming soon", merch_card_p="Want to be the first to know when it's ready?", shop_btn="Keep me posted", shop_subject="OCG merchandise",
     b2b_h="Ordering for a club or company?", b2b_p="At checkout, tick \"Order as a business\" and enter your VAT or company number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
     # ambassadeurspakketten (22/12)
-    pk_chip="Packages", pk_eyebrow="For clubs", pk_h2="Ambassador packages", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador packages", pk_cart="Package codes arrive by email, within a few minutes of payment.",
+    pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Free shipping from €20", "Printed to order, with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
@@ -382,14 +382,14 @@ T = {
               ("key", "Un seul code de club", "Vous partagez un code ; les participants installent l'app et le saisissent."),
               ("route", "Plus pour vos participants", "Ils roulent gratuitement et reçoivent dans vos sorties votre parcours (GPX) et la météo le long du parcours."),
               ("shield", "Co-gestionnaires", "Vous désignez des gestionnaires qui planifient les sorties et gèrent les participants avec vous.")],
-    org_card_h="Intéressé ?", org_card_p="Le niveau ambassadeur est disponible. Contactez-nous et nous verrons ensemble quelle formule vous convient.",
-    org_btn="Nous contacter", org_subject="Ambassadeur OCG",
+    org_card_h="Devenez ambassadeur", org_card_p="Choisissez un forfait de démarrage dans la boutique : un club avec 50 seats. Vous recevez le code de forfait par e-mail et le saisissez dans l'app.",
+    org_btn="Vers la boutique", org_subject="Ambassadeur OCG",
     plans_h2="Abonnements", plans_lead="Offre de lancement : inscrivez-vous avant le 1er mars et Rider+ est gratuit jusqu'à fin mars. Ensuite, les nouveaux comptes reçoivent un mois de bienvenue Rider+.",
-    plans_plus="Tout ce qu'offre {}, plus :", plans_amb_btn="Nous contacter",
+    plans_plus="Tout ce qu'offre {}, plus :", plans_amb_btn="Vers la boutique",
     plans=[("Free Rider", ["Participation illimitée aux sorties", "Membre de clubs, avec chat de groupe et de sortie", "Parcours sur la carte, dénivelé et météo au départ"]),
            ("Rider", ["Organiser des sorties : 5 par semaine, jusqu'à 20 participants", "Télécharger le parcours (GPX)"]),
            ("Rider+", ["Sorties et participants illimités", "Ajouter un parcours GPX à votre sortie", "Météo le long du parcours avec graphiques", "Un club à vous, ouvert ou avec un code par personne"]),
-           ("Ambassadeur", ["À partir de 50 € par an : un club privé avec 50 places", "Plus de places avec remise par palier, clubs supplémentaires inclus dès 200 places", "Un code de club partagé ; vos membres voient tout dans vos sorties de club comme avec Rider+"])],
+           ("Ambassadeur", ["Forfait de démarrage : un club avec 50 seats, 96,80 € TVA incl. pour un an", "Seats, clubs et équipes en plus s'achètent séparément dans la boutique", "Un code de club partagé ; vos membres voient tout dans vos sorties de club comme avec Rider+"])],
     plans_note='Les prix sont indiqués dans l\'app. Paiements et abonnements passent par l\'App Store ou Google Play. <a href="{support}#abonnements">Comparer toutes les fonctions</a>',
     gt_eyebrow="OCG Goodies", gt_h2="Sjoepapkes : des bouchons de valve qui ont du caractère",
     gt_p="Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Désormais en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.",
@@ -411,7 +411,7 @@ T = {
     merch_card_h="Bientôt", merch_card_p="Envie d'être le premier informé ?", shop_btn="Tenez-moi au courant", shop_subject="Merchandising OCG",
     b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, cochez « Commander en tant qu'entreprise » et indiquez votre numéro de TVA ou d'entreprise. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
     # ambassadeurspakketten (22/12)
-    pk_chip="Forfaits", pk_eyebrow="Pour les clubs", pk_h2="Forfaits ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Forfaits ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
+    pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison gratuite dès 20 €", "Imprimé à la commande, chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
@@ -691,12 +691,13 @@ def home(lang):
     steps = "".join(f'<div class="step reveal"><h3>{h}</h3><p>{p}</p></div>' for h, p in t["steps"])
     feats = "".join(f'<li><span class="ico">{ICON[i]}</span><div><strong>{h}</strong><span>{p}</span></div></li>' for i, h, p in t["feats"])
     org = "".join(f'<li><span class="ico">{ICON[i]}</span><div><strong>{h}</strong><span>{p}</span></div></li>' for i, h, p in t["org_list"])
-    mail_org = f'mailto:{MAIL}?subject={t["org_subject"].replace(" ", "%20")}'
+    # Ambassadeur koop je in de shop (22/12): geen contactmail meer nodig.
+    shop_amb = page_file("goodies", lang) + "#pakketten"
     plan_cls = {2: " featured", 3: " amb"}
     plans = ""
     for k, (n, items) in enumerate(t["plans"]):
         base = f'<p class="plan-base">{t["plans_plus"].format(t["plans"][k - 1][0])}</p>' if k else ""
-        btn = f'<a class="btn btn-primary" href="{mail_org}">{ICON["mail"]}{t["plans_amb_btn"]}</a>' if k == 3 else ""
+        btn = f'<a class="btn btn-primary" href="{shop_amb}">{ICON["bag"]}{t["plans_amb_btn"]}</a>' if k == 3 else ""
         plans += f'<div class="plan{plan_cls.get(k, "")} reveal"><h3>{n}</h3>{base}<ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{btn}</div>'
     return head(t, t["title"], t["desc"], "index", lang) + nav(t, "index", lang) + f'''
 <main>
@@ -780,7 +781,7 @@ def home(lang):
       <div class="org-card">
         <h3>{t['org_card_h']}</h3>
         <p>{t['org_card_p']}</p>
-        <a class="btn btn-yellow" href="{mail_org}">{ICON['mail']}{t['org_btn']}</a>
+        <a class="btn btn-yellow" href="{shop_amb}">{ICON['bag']}{t['org_btn']}</a>
       </div>
     </div>
   </div>
@@ -833,7 +834,7 @@ def goodies(lang):
     perks = "".join(f'<span><i aria-hidden="true">✓</i>{x}</span>' for x in t["perks"])
     chips = "".join(
         f'<button type="button" class="chip{" on" if k == 0 else ""}" data-filter="{cat}" aria-pressed="{"true" if k == 0 else "false"}">{label}</button>'
-        for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "merch", "pakketten"), t["chips"] + [t["pk_chip"]])))
+        for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "pakketten", "merch"), t["chips"][:2] + [t["pk_chip"]] + t["chips"][2:])))
     tiers = "".join(f'<span>{t["tier_tpl"].format(n=n, p=money(c, lang, short=True))}</span>' for n, c in sorted(SHOP["staffel"]))
     cards = ""
     for pr in PRODUCTS:
@@ -877,6 +878,8 @@ def goodies(lang):
       <div class="shop-grid">{cards}</div>
     </div>
 
+    {pakket_section(lang)}
+
     <div id="merch" data-cat="merch">
       <div class="section-head shop-merch-head">
         <p class="eyebrow">{t['merch_eyebrow']}</p>
@@ -892,8 +895,6 @@ def goodies(lang):
         </article>
       </div>
     </div>
-
-    {pakket_section(lang)}
 
     <div class="b2b">
       <div class="ico">{ICON['building']}</div>

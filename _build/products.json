@@ -87,7 +87,7 @@
      "code_detail": {"nl": "50 tot 1000 seats", "en": "50 to 1000 seats", "fr": "50 à 1000 seats"},
      "tags": {"nl": ["Voor ambassadeurs", "Code per mail"], "en": ["For ambassadors", "Code by email"], "fr": ["Pour ambassadeurs", "Code par e-mail"]},
      "lead": {"nl": "Extra seats voor je ambassadeursclubs: 50, 100, 200, 500 of 1000.", "en": "Extra seats for your ambassador clubs: 50, 100, 200, 500 or 1000.", "fr": "Des seats en plus pour vos clubs ambassadeur : 50, 100, 200, 500 ou 1000."},
-     "punten": {"nl": ["Bij het ingeven kies je: in Shared (voor al je clubs) of bij één club.", "Seats uit Shared kan je later nog aan een club geven. Seats van een club gaan niet terug naar Shared.", "Altijd eerst gebruikt wat het eerst vervalt.", "Geef eerst je startpakket Ambassadeur in.", "Je krijgt een pakketcode per mail, binnen 14 dagen in te geven. Seats in Shared zijn een jaar geldig vanaf het ingeven; bij een club volgen ze de clubdatum."], "en": ["When you enter the code, you choose: in Shared (for all your clubs) or with one club.", "Seats in Shared can still go to a club later. Seats of a club do not go back to Shared.", "Whatever expires first is always used first.", "Enter your Ambassador starter pack first.", "You receive a package code by email, to enter within 14 days. Seats in Shared are valid for one year from the day you enter the code; with a club they follow the club date."], "fr": ["À la saisie, vous choisissez : dans Shared (pour tous vos clubs) ou dans un seul club.", "Les seats de Shared peuvent encore aller à un club plus tard. Les seats d'un club ne retournent pas dans Shared.", "Ce qui expire en premier est toujours utilisé en premier.", "Saisissez d'abord votre forfait de démarrage Ambassadeur.", "Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours. Les seats dans Shared sont valables un an à partir de la saisie ; dans un club, ils suivent la date du club."]},
+     "punten": {"nl": ["Bij het ingeven kies je: in Shared (voor al je clubs) of bij één club.", "Seats uit Shared kan je later nog aan een club geven. Seats van een club gaan niet terug naar Shared.", "Altijd eerst gebruikt wat het eerst vervalt.", "Geef eerst je startpakket Ambassadeur in.", "Je krijgt een pakketcode per mail, binnen 14 dagen in te geven.", "Seats zijn een jaar geldig vanaf het ingeven van de code.", "Wijs je ze toe aan een club, dan volgen ze de einddatum van die club."], "en": ["When you enter the code, you choose: in Shared (for all your clubs) or with one club.", "Seats in Shared can still go to a club later. Seats of a club do not go back to Shared.", "Whatever expires first is always used first.", "Enter your Ambassador starter pack first.", "You receive a package code by email, to enter within 14 days.", "Seats are valid for one year from the day you enter the code.", "Once you assign them to a club, they follow that club's end date."], "fr": ["À la saisie, vous choisissez : dans Shared (pour tous vos clubs) ou dans un seul club.", "Les seats de Shared peuvent encore aller à un club plus tard. Les seats d'un club ne retournent pas dans Shared.", "Ce qui expire en premier est toujours utilisé en premier.", "Saisissez d'abord votre forfait de démarrage Ambassadeur.", "Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours.", "Les seats sont valables un an à partir de la saisie du code.", "Une fois attribués à un club, ils suivent la date de fin de ce club."]},
      "model_label": {"nl": "Aantal seats", "en": "Number of seats", "fr": "Nombre de seats"},
      "modellen": [
        {"id": "50", "sku": "PKT-SEATS-50", "prijs": 7260, "naam": {"nl": "50 seats", "en": "50 seats", "fr": "50 seats"}},
@@ -95,6 +95,30 @@
        {"id": "200", "sku": "PKT-SEATS-200", "prijs": 21780, "naam": {"nl": "200 seats", "en": "200 seats", "fr": "200 seats"}},
        {"id": "500", "sku": "PKT-SEATS-500", "prijs": 48400, "naam": {"nl": "500 seats", "en": "500 seats", "fr": "500 seats"}},
        {"id": "1000", "sku": "PKT-SEATS-1000", "prijs": 90750, "naam": {"nl": "1000 seats", "en": "1000 seats", "fr": "1000 seats"}}
-     ]}
+     ]},
+    {"id": "club",
+     "pagina": "shop-club",
+     "sku": "PKT-CLUB-1",
+     "prijs": 6050,
+     "naam": {"nl": "Club", "en": "Club", "fr": "Club"},
+     "kaart_naam": {"nl": "Club", "en": "Club", "fr": "Club"},
+     "kort": {"nl": "Eén extra ambassadeursclub, zonder seats", "en": "One extra ambassador club, without seats", "fr": "Un club ambassadeur en plus, sans seats"},
+     "code_label": {"nl": "Club", "en": "Club", "fr": "Club"},
+     "code_detail": {"nl": "1 extra club", "en": "1 extra club", "fr": "1 club en plus"},
+     "tags": {"nl": ["Voor ambassadeurs", "Code per mail"], "en": ["For ambassadors", "Code by email"], "fr": ["Pour ambassadeurs", "Code par e-mail"]},
+     "lead": {"nl": "Eén extra ambassadeursclub, zonder seats.", "en": "One extra ambassador club, without seats.", "fr": "Un club ambassadeur en plus, sans seats."},
+     "punten": {"nl": ["Seats geef je uit Shared aan de club, of je wijst een Seats-pakket toe aan die club.", "Een jaar geldig vanaf het ingeven van de code.", "Altijd eerst gebruikt wat het eerst vervalt.", "Geef eerst je startpakket Ambassadeur in.", "Je krijgt een pakketcode per mail, binnen 14 dagen in te geven."], "en": ["Give the club seats from Shared, or assign a Seats pack to that club.", "Valid for one year from the day you enter the code.", "Whatever expires first is always used first.", "Enter your Ambassador starter pack first.", "You receive a package code by email, to enter within 14 days."], "fr": ["Donnez au club des seats de Shared, ou attribuez un forfait Seats à ce club.", "Valable un an à partir de la saisie du code.", "Ce qui expire en premier est toujours utilisé en premier.", "Saisissez d'abord votre forfait de démarrage Ambassadeur.", "Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours."]}},
+    {"id": "team",
+     "pagina": "shop-team",
+     "sku": "PKT-TEAM-1",
+     "prijs": 1210,
+     "naam": {"nl": "Team", "en": "Team", "fr": "Team"},
+     "kaart_naam": {"nl": "Team", "en": "Team", "fr": "Team"},
+     "kort": {"nl": "Eén extra team in een ambassadeursclub, boven de 5 standaard", "en": "One extra team in an ambassador club, above the standard 5", "fr": "Une équipe en plus dans un club ambassadeur, au-delà des 5 standard"},
+     "code_label": {"nl": "Team", "en": "Team", "fr": "Team"},
+     "code_detail": {"nl": "1 extra team", "en": "1 extra team", "fr": "1 équipe en plus"},
+     "tags": {"nl": ["Voor ambassadeurs", "Code per mail"], "en": ["For ambassadors", "Code by email"], "fr": ["Pour ambassadeurs", "Code par e-mail"]},
+     "lead": {"nl": "Eén extra team in één ambassadeursclub, boven de 5 standaard.", "en": "One extra team in one ambassador club, above the standard 5.", "fr": "Une équipe en plus dans un club ambassadeur, au-delà des 5 standard."},
+     "punten": {"nl": ["Je geeft de code in via het ambassadeursscherm, bij de club.", "Loopt tot de einddatum van die club.", "Geef eerst je startpakket Ambassadeur in.", "Je krijgt een pakketcode per mail, binnen 14 dagen in te geven."], "en": ["You enter the code on the ambassador screen, with the club.", "Runs until that club's end date.", "Enter your Ambassador starter pack first.", "You receive a package code by email, to enter within 14 days."], "fr": ["Vous saisissez le code dans l'écran ambassadeur, au niveau du club.", "Court jusqu'à la date de fin de ce club.", "Saisissez d'abord votre forfait de démarrage Ambassadeur.", "Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours."]}}
   ]
 }
