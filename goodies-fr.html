@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="fr" href="goodies-fr.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="ocg-icon.png">
-<link rel="stylesheet" href="site.css?v=e6d7dd3a">
+<link rel="stylesheet" href="site.css?v=a96b4a56">
 </head>
 <body>
 <header class="nav">
@@ -34,7 +34,7 @@
 
 <section class="alt shop">
   <div class="wrap">
-    <div class="chips" role="group" aria-label="Afficher"><button type="button" class="chip on" data-filter="all" aria-pressed="true">Tout</button><button type="button" class="chip" data-filter="sjoepapkes" aria-pressed="false">Sjoepapkes</button><button type="button" class="chip" data-filter="merch" aria-pressed="false">Merchandising</button></div>
+    <div class="chips" role="group" aria-label="Afficher"><button type="button" class="chip on" data-filter="all" aria-pressed="true">Tout</button><button type="button" class="chip" data-filter="sjoepapkes" aria-pressed="false">Sjoepapkes</button><button type="button" class="chip" data-filter="merch" aria-pressed="false">Merchandising</button><button type="button" class="chip" data-filter="pakketten" aria-pressed="false">Forfaits</button></div>
 
     <div id="sjoepapkes" data-cat="sjoepapkes">
       <div class="shop-head">
@@ -59,6 +59,16 @@
             <div class="row"><a class="pill soft" href="mailto:info@opencyclinggroup.com?subject=Merchandising%20OCG">Tenez-moi au courant</a></div></div>
         </article>
       </div>
+    </div>
+
+    <div id="pakketten" class="pkt-section" data-cat="pakketten">
+      <div class="section-head shop-merch-head">
+        <p class="eyebrow">Pour les clubs</p>
+        <h2>Forfaits ambassadeur</h2>
+        <p class="lead">Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.</p>
+      </div>
+      <div class="shop-grid"><article class="shop-card pkt"><div class="img"><div class="pkt-face" aria-hidden="true"><div class="pkt-bar"><b>OCG</b><span>Open Cycling Group</span></div><div class="pkt-code"><small>Ambassadeur</small><em>1 club + 50 seats</em><code>PKT-•••••-•••••</code></div></div></div><div class="body"><h3><a class="stretch" href="shop-ambassadeur-fr.html">Forfait de démarrage Ambassadeur</a></h3><p class="sub">1 club avec 50 seats qui appartiennent à ce club</p><div class="pkt-tags"><span>Nécessite Rider+</span><span>Code par e-mail</span></div><div class="row"><span class="price">96,80 € <small>TVA incl.</small></span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div></div></article><article class="shop-card pkt"><div class="img"><div class="pkt-face" aria-hidden="true"><div class="pkt-bar"><b>OCG</b><span>Open Cycling Group</span></div><div class="pkt-code"><small>Seats</small><em>50 à 1000 seats</em><code>PKT-•••••-•••••</code></div></div></div><div class="body"><h3><a class="stretch" href="shop-seats-fr.html">Seats</a></h3><p class="sub">Des seats en plus pour vos clubs ambassadeur : 50 à 1000</p><div class="pkt-tags"><span>Pour ambassadeurs</span><span>Code par e-mail</span></div><div class="row"><span class="price"><small>à partir de</small> 72,60 €</span><span class="add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div></div></article></div>
+      <p class="pkt-mail"><span aria-hidden="true">✉</span><span>Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.</span></p>
     </div>
 
     <div class="b2b">
@@ -117,10 +127,11 @@
     <ul class="cart-lines" data-cart-lines></ul>
     <div class="cart-empty" data-cart-empty><p>Votre panier est vide.</p><a class="btn btn-ghost" href="goodies-fr.html">Voir la boutique</a></div>
     <p class="saving" data-cart-hint hidden></p>
+    <p class="cart-pkt" data-cart-pkt hidden>Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.</p>
   </div>
   <div class="foot" data-cart-foot hidden>
     <div class="sum" data-cart-discount-row hidden><span>Remise sur quantité</span><span data-cart-discount></span></div>
-    <div class="sum"><span>Livraison</span><span data-cart-ship></span></div>
+    <div class="sum" data-cart-ship-row><span>Livraison</span><span data-cart-ship></span></div>
     <div class="sum total"><span>Total (TVA comprise)</span><span data-cart-total></span></div>
     <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>Commander en tant qu'entreprise ou club</b><br>Vous indiquerez votre numéro de TVA ou d'entreprise au moment de payer.</span></label>
     <button type="button" class="btn btn-primary" data-cart-checkout>Passer commande</button>
@@ -128,7 +139,7 @@
     <p class="pay">Paiement sécurisé par Bancontact ou carte</p>
   </div>
 </aside>
-<script type="application/json" id="shop-data">{"lang": "fr", "staffel": [[5, 2000], [2, 1000], [1, 750]], "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000}, "valves": {"presta": {"name": "Presta", "color": "#4FA88F"}, "schrader": {"name": "Schrader", "color": "#2F6FD6"}}, "products": {"koerstruitje": {"name": "Maillot belge", "img": "assets/img/sjoepapkes-jersey.jpg", "url": "shop-koerstruitje-fr.html", "price": 750, "models": {"m1": "modèle 1", "m2": "modèle 2"}}, "smileys": {"name": "Smileys à casquette", "img": "assets/img/sjoepapkes-koppen.jpg", "url": "shop-smileys-fr.html", "price": 750, "models": {"rood": "rouge", "lichtblauw": "bleu clair", "groen": "vert", "geel": "jaune", "donkerblauw": "bleu foncé"}}, "emoji": {"name": "Emoji", "img": "assets/img/sjoepapkes-emoji.jpg", "url": "shop-emoji-fr.html", "price": 750, "models": {}}}, "t": {"cart": "Panier", "empty": "Votre panier est vide.", "remove": "Supprimer", "less": "Moins", "more": "Plus", "unit1": "bouchon", "unitN": "bouchons", "free": "Gratuite", "hint": "Encore {k} {unit} et vous payez {p} pour {n}", "hint_ship": " — et la livraison est gratuite", "hint_best": "{p} par bouchon et livraison gratuite.", "checkout_soon": "Le paiement en ligne arrive bientôt."}}</script>
-<script src="shop.js?v=5209c328" defer></script>
+<script type="application/json" id="shop-data">{"lang": "fr", "staffel": [[5, 2000], [2, 1000], [1, 750]], "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000}, "valves": {"presta": {"name": "Presta", "color": "#4FA88F"}, "schrader": {"name": "Schrader", "color": "#2F6FD6"}}, "products": {"koerstruitje": {"name": "Maillot belge", "img": "assets/img/sjoepapkes-jersey.jpg", "url": "shop-koerstruitje-fr.html", "price": 750, "models": {"m1": "modèle 1", "m2": "modèle 2"}}, "smileys": {"name": "Smileys à casquette", "img": "assets/img/sjoepapkes-koppen.jpg", "url": "shop-smileys-fr.html", "price": 750, "models": {"rood": "rouge", "lichtblauw": "bleu clair", "groen": "vert", "geel": "jaune", "donkerblauw": "bleu foncé"}}, "emoji": {"name": "Emoji", "img": "assets/img/sjoepapkes-emoji.jpg", "url": "shop-emoji-fr.html", "price": 750, "models": {}}, "ambassadeur": {"kind": "pakket", "name": "Forfait de démarrage Ambassadeur", "sub": "1 club avec 50 seats qui appartiennent à ce club", "img": "assets/img/pakket.svg", "url": "shop-ambassadeur-fr.html", "price": 9680, "models": {}, "prices": {}}, "seats": {"kind": "pakket", "name": "Seats", "sub": "Des seats en plus pour vos clubs ambassadeur : 50 à 1000", "img": "assets/img/pakket.svg", "url": "shop-seats-fr.html", "price": 7260, "models": {"50": "50 seats", "100": "100 seats", "200": "200 seats", "500": "500 seats", "1000": "1000 seats"}, "prices": {"50": 7260, "100": 12100, "200": 21780, "500": 48400, "1000": 90750}}}, "t": {"cart": "Panier", "empty": "Votre panier est vide.", "remove": "Supprimer", "less": "Moins", "more": "Plus", "unit1": "bouchon", "unitN": "bouchons", "free": "Gratuite", "hint": "Encore {k} {unit} et vous payez {p} pour {n}", "hint_ship": " — et la livraison est gratuite", "hint_best": "{p} par bouchon et livraison gratuite.", "checkout_soon": "Le paiement en ligne arrive bientôt."}}</script>
+<script src="shop.js?v=08c1d1d1" defer></script>
 </body>
 </html>

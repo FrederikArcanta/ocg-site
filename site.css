@@ -262,6 +262,38 @@ section.shop { padding-top: 44px; }
 .price small { font-weight: 600; color: var(--muted); font-size: .78rem; }
 .add { width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(255,183,3,.35); flex-shrink: 0; }
 .add svg { width: 17px; height: 17px; }
+/* Ambassadeurspakketten: het gezicht van de codemail (merkgids §8) in plaats van een productfoto */
+.pkt-section { margin-top: 56px; }
+.shop-card.pkt .img { background: var(--navy); }
+.pkt-face { width: 100%; height: 100%; background: var(--navy); display: flex; flex-direction: column; }
+.pkt-bar { padding: 14px 16px 12px; border-bottom: 4px solid var(--yellow); display: flex; align-items: baseline; gap: 8px; }
+.pkt-bar b { color: #fff; font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; }
+.pkt-bar span { color: #c8cfdd; font-size: .72rem; }
+.pkt-code { margin: auto 16px; background: #fff; border-radius: 12px; border-left: 4px solid var(--yellow); padding: 12px 14px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.pkt-code small { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pkt-code em { display: block; font-style: normal; font-size: .78rem; color: var(--text); margin: 1px 0 6px; }
+.pkt-code code { display: block; font: 700 1.02rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy); letter-spacing: .04em; white-space: nowrap; }
+.pkt-face.big .pkt-bar { padding: 22px 28px 18px; }
+.pkt-face.big .pkt-bar b { font-size: 1.6rem; }
+.pkt-face.big .pkt-bar span { font-size: .9rem; }
+.pkt-face.big .pkt-code { margin: auto 12%; padding: 22px 26px; }
+.pkt-face.big .pkt-code small { font-size: .8rem; }
+.pkt-face.big .pkt-code em { font-size: 1rem; margin: 2px 0 10px; }
+.pkt-face.big .pkt-code code { font-size: 1.6rem; }
+.pdp-media .main.pkt-main { aspect-ratio: 4 / 3; background: var(--navy); }
+.pkt-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pkt-tags span { font-size: .72rem; font-weight: 700; color: var(--navy); background: var(--cream); border-radius: 999px; padding: 3px 10px; }
+.pkt-mail { margin-top: 20px; display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: var(--cream); border-left: 4px solid var(--yellow); border-radius: 12px; color: var(--text); font-size: .92rem; }
+@media (max-width: 560px) {
+  .shop-card.pkt .pkt-bar { padding: 10px 12px 8px; }
+  .shop-card.pkt .pkt-bar span { display: none; }
+  .shop-card.pkt .pkt-code { margin: auto 10px; padding: 8px 10px; }
+  .shop-card.pkt .pkt-code small { font-size: .6rem; }
+  .shop-card.pkt .pkt-code em { font-size: .7rem; margin-bottom: 4px; }
+  .shop-card.pkt .pkt-code code { font-size: .74rem; letter-spacing: 0; }
+  .pkt-face.big .pkt-code code { font-size: 1.2rem; }
+}
+.cart-pkt { margin: 12px 24px 0; padding: 10px 14px; background: var(--cream); border-radius: 10px; font-size: .85rem; color: var(--text); }
 .shop-card.soon:hover { transform: none; box-shadow: var(--shadow); }
 .shop-card.soon .img { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #FFF8E1 0 12px, #FFF3CC 12px 24px); }
 .shop-card.soon .img img { width: 72px; height: 72px; object-fit: contain; }

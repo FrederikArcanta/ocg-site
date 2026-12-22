@@ -37,6 +37,8 @@ def asset_version(name):
 with open(os.path.join(ROOT, "_build", "products.json"), encoding="utf-8") as f:
     SHOP = json.load(f)
 PRODUCTS = SHOP["producten"]
+# Ambassadeurspakketten: digitaal (pakketcode per mail), geen verzending, niet in de staffel.
+PAKKETTEN = SHOP.get("pakketten", [])
 VALVES = SHOP["ventielen"]
 
 
@@ -134,6 +136,8 @@ T = {
     merch_eyebrow="Merchandise", merch_h2="OCG-merchandise", merch_lead="Een kleine lijn met het OCG-logo. We laten het weten zodra ze er is.",
     merch_card_h="Binnenkort", merch_card_p="Wil je als eerste weten wanneer ze er is?", shop_btn="Hou me op de hoogte", shop_subject="OCG-merchandise",
     b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vink bij het afrekenen \"Bestellen als bedrijf\" aan en vul je btw- of ondernemingsnummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
+    # ambassadeurspakketten (22/12)
+    pk_chip="Pakketten", pk_eyebrow="Voor clubs", pk_h2="Ambassadeurspakketten", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail en geeft die in de app in.", pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeurspakketten", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
     less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
@@ -271,6 +275,8 @@ T = {
     merch_eyebrow="Merchandise", merch_h2="OCG merchandise", merch_lead="A small line with the OCG logo. We'll let you know as soon as it's ready.",
     merch_card_h="Coming soon", merch_card_p="Want to be the first to know when it's ready?", shop_btn="Keep me posted", shop_subject="OCG merchandise",
     b2b_h="Ordering for a club or company?", b2b_p="At checkout, tick \"Order as a business\" and enter your VAT or company number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
+    # ambassadeurspakketten (22/12)
+    pk_chip="Packages", pk_eyebrow="For clubs", pk_h2="Ambassador packages", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador packages", pk_cart="Package codes arrive by email, within a few minutes of payment.",
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Free shipping from €20", "Printed to order, with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
@@ -404,6 +410,8 @@ T = {
     merch_eyebrow="Merchandising", merch_h2="Merchandising OCG", merch_lead="Une petite collection avec le logo OCG. Nous vous préviendrons dès qu'elle sera disponible.",
     merch_card_h="Bientôt", merch_card_p="Envie d'être le premier informé ?", shop_btn="Tenez-moi au courant", shop_subject="Merchandising OCG",
     b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, cochez « Commander en tant qu'entreprise » et indiquez votre numéro de TVA ou d'entreprise. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
+    # ambassadeurspakketten (22/12)
+    pk_chip="Forfaits", pk_eyebrow="Pour les clubs", pk_h2="Forfaits ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Forfaits ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison gratuite dès 20 €", "Imprimé à la commande, chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
@@ -549,6 +557,12 @@ def shop_data(lang):
                      for p in PRODUCTS if not p.get("op_maat")},
         "t": {k: t[k] for k in keys},
     }
+    for p in PAKKETTEN:
+        data["products"][p["id"]] = {
+            "kind": "pakket", "name": p["kaart_naam"][lang], "sub": p["kort"][lang], "img": "assets/img/pakket.svg",
+            "url": page_file(p["pagina"], lang), "price": p["prijs"],
+            "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])},
+            "prices": {m["id"]: m["prijs"] for m in p.get("modellen", [])}}
     # Niet-uitvoerbare JSON-blok (geen inline script); "</" ontsnappen zodat de blok niet vroegtijdig sluit.
     return '<script type="application/json" id="shop-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -562,10 +576,11 @@ def cart_drawer(t, lang):
     <ul class="cart-lines" data-cart-lines></ul>
     <div class="cart-empty" data-cart-empty><p>{t['empty']}</p><a class="btn btn-ghost" href="{page_file('goodies', lang)}">{t['to_shop']}</a></div>
     <p class="saving" data-cart-hint hidden></p>
+    <p class="cart-pkt" data-cart-pkt hidden>{t['pk_cart']}</p>
   </div>
   <div class="foot" data-cart-foot hidden>
     <div class="sum" data-cart-discount-row hidden><span>{t['discount']}</span><span data-cart-discount></span></div>
-    <div class="sum"><span>{t['ship']}</span><span data-cart-ship></span></div>
+    <div class="sum" data-cart-ship-row><span>{t['ship']}</span><span data-cart-ship></span></div>
     <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
     <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
     <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
@@ -818,7 +833,7 @@ def goodies(lang):
     perks = "".join(f'<span><i aria-hidden="true">✓</i>{x}</span>' for x in t["perks"])
     chips = "".join(
         f'<button type="button" class="chip{" on" if k == 0 else ""}" data-filter="{cat}" aria-pressed="{"true" if k == 0 else "false"}">{label}</button>'
-        for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "merch"), t["chips"])))
+        for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "merch", "pakketten"), t["chips"] + [t["pk_chip"]])))
     tiers = "".join(f'<span>{t["tier_tpl"].format(n=n, p=money(c, lang, short=True))}</span>' for n, c in sorted(SHOP["staffel"]))
     cards = ""
     for pr in PRODUCTS:
@@ -878,6 +893,8 @@ def goodies(lang):
       </div>
     </div>
 
+    {pakket_section(lang)}
+
     <div class="b2b">
       <div class="ico">{ICON['building']}</div>
       <div><h3>{t['b2b_h']}</h3><p>{t['b2b_p']}</p></div>
@@ -887,6 +904,85 @@ def goodies(lang):
 </section>
 </main>
 ''' + footer(t, lang)
+
+
+def pkt_face(pk, lang, big=False):
+    """Beeld van een pakket: het gezicht van de codemail (merkgids §8), navy met gele lijn en een codekaartje."""
+    return (f'<div class="pkt-face{" big" if big else ""}" aria-hidden="true"><div class="pkt-bar"><b>OCG</b><span>Open Cycling Group</span></div>'
+            f'<div class="pkt-code"><small>{pk["code_label"][lang]}</small><em>{pk["code_detail"][lang]}</em>'
+            f'<code>PKT-•••••-•••••</code></div></div>')
+
+
+def pkt_price(pk, lang):
+    t = T[lang]
+    if pk.get("modellen"):
+        return f'<small>{t["pk_from"]}</small> {money(min(m["prijs"] for m in pk["modellen"]), lang)}'
+    return f'{money(pk["prijs"], lang)} <small>{t["pk_incl"]}</small>'
+
+
+def pakket_section(lang):
+    """Ambassadeurspakketten op de shoppagina (render 22/12, goedgekeurd)."""
+    if not PAKKETTEN:
+        return ""
+    t = T[lang]
+    cards = "".join(
+        f'<article class="shop-card pkt"><div class="img">{pkt_face(pk, lang)}</div>'
+        f'<div class="body"><h3><a class="stretch" href="{page_file(pk["pagina"], lang)}">{pk["kaart_naam"][lang]}</a></h3>'
+        f'<p class="sub">{pk["kort"][lang]}</p><div class="pkt-tags">{"".join(f"<span>{x}</span>" for x in pk["tags"][lang])}</div>'
+        f'<div class="row"><span class="price">{pkt_price(pk, lang)}</span><span class="add" aria-hidden="true">{ICON["plus"]}</span></div></div></article>'
+        for pk in PAKKETTEN)
+    return f'''<div id="pakketten" class="pkt-section" data-cat="pakketten">
+      <div class="section-head shop-merch-head">
+        <p class="eyebrow">{t['pk_eyebrow']}</p>
+        <h2>{t['pk_h2']}</h2>
+        <p class="lead">{t['pk_lead']}</p>
+      </div>
+      <div class="shop-grid">{cards}</div>
+      <p class="pkt-mail"><span aria-hidden="true">✉</span><span>{t['pk_mail']}</span></p>
+    </div>'''
+
+
+def pakket(pk):
+    """Productpagina van een ambassadeurspakket. Seats: één tegel per aantal, met de prijs erbij."""
+    def build(lang):
+        t = T[lang]
+        name = pk["naam"][lang]
+        shop = page_file("goodies", lang)
+        models = ""
+        if pk.get("modellen"):
+            tiles = "".join(
+                f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="model" value="{m["id"]}" data-name="{esc(m["naam"][lang])}"{" checked" if k == 0 else ""}>'
+                f'<b>{m["naam"][lang]}</b><span>{money(m["prijs"], lang)}</span></label>'
+                for k, m in enumerate(pk["modellen"]))
+            models = f'<fieldset><legend class="lbl">{pk["model_label"][lang]}</legend><div class="tiles">{tiles}</div></fieldset>'
+        facts = "".join(f'<li><i aria-hidden="true">✓</i>{x}</li>' for x in pk["punten"][lang])
+        return head(t, f"{name} · OCG Shop", pk["lead"][lang], pk["pagina"], lang) + nav(t, pk["pagina"], lang) + f'''
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="{t['crumbs']}"><a href="{shop}">Shop</a> › <a href="{shop}#pakketten">{t['pk_crumb']}</a> › <span aria-current="page">{pk["kaart_naam"][lang]}</span></nav>
+  <div class="pdp">
+    <div class="pdp-media">
+      <div class="main pkt-main">{pkt_face(pk, lang, big=True)}</div>
+    </div>
+    <div class="pdp-info">
+      <span class="pill">OCG</span>
+      <h1>{name}</h1>
+      <p class="lead">{pk['lead'][lang]}</p>
+      <p class="big">{pkt_price(pk, lang)}</p>
+      <form class="buy-form" data-product="{pk['id']}">
+        {models}
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
+          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
+        </div>
+      </form>
+      <ul class="facts">{facts}</ul>
+    </div>
+  </div>
+</div>
+</main>
+''' + footer(t, lang)
+    return build
 
 
 def product(pr):
@@ -1055,6 +1151,7 @@ if __name__ == "__main__":
     for lang in LANGS:
         pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw)]
         pages += [(p["pagina"], product(p)) for p in PRODUCTS if not p.get("op_maat")]
+        pages += [(p["pagina"], pakket(p)) for p in PAKKETTEN]
         for name, fn in pages:
             path = os.path.join(ROOT, page_file(name, lang))
             with open(path, "w", encoding="utf-8") as f:

@@ -7,6 +7,8 @@
  * - Verzending België: kost onder de grens, gratis vanaf de grens (op het bedrag na de staffel).
  * - Afrekenen werkt nog niet (fase 3: Shopify-cart en checkout); de knop toont enkel een melding.
  * - priceFor() moet gelijk lopen met tier_price() in _build/build.py.
+ * - Ambassadeurspakketten (kind "pakket"): digitaal, geen ventiel, prijs per model (seats), niet in de staffel en
+ *   zonder verzending; ze tellen wel mee voor gratis verzending (zoals Shopify). Enkel pakketten: geen verzendrij.
  */
 (function () {
   'use strict';
@@ -25,17 +27,23 @@
     return total;
   }
 
+  function linePrice(l, p) { return p.prices && l.m && p.prices[l.m] != null ? p.prices[l.m] : p.price; }
+
   function totals(lines, products, staffel, verzending) {
-    var count = 0, list = 0;
+    var count = 0, list = 0, pkt = 0, pktCount = 0;
     lines.forEach(function (l) {
       var p = products[l.p];
       if (!p) return;
+      if (p.kind === 'pakket') { pktCount += l.q; pkt += l.q * linePrice(l, p); return; }
       count += l.q;
       list += l.q * p.price;
     });
     var sub = priceFor(count, staffel);
-    var ship = count === 0 ? 0 : (sub >= verzending.gratis_vanaf ? 0 : verzending.kost);
-    return { count: count, list: list, discount: list - sub, sub: sub, ship: ship, total: sub + ship };
+    // Gratis verzending op het hele bedrag, pakketten inbegrepen: zo rekent Shopify (getest 22/12, 1 dopje + Seats 50).
+    var ship = count === 0 ? 0 : (sub + pkt >= verzending.gratis_vanaf ? 0 : verzending.kost);
+    // count = Sjoepapkes (staffel, verzending); all = alles in het mandje (badge).
+    return { count: count, pktCount: pktCount, all: count + pktCount, list: list, discount: list - sub, sub: sub,
+             pkt: pkt, ship: ship, total: sub + ship + pkt };
   }
 
   // Volgende staffelstap: naar het volgende 5-tal, of bij één los dopje naar het volgende 2-tal.
@@ -47,7 +55,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep };
+    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep, linePrice: linePrice };
     return;
   }
 
@@ -84,7 +92,7 @@
     // Enkel geldige regels houden (een product of model kan intussen verdwenen zijn).
     return raw.filter(function (l) {
       var p = l && D.products[l.p];
-      return p && D.valves[l.v] && (!l.m || p.models[l.m]) && l.q > 0;
+      return p && (p.kind === 'pakket' ? !l.v : D.valves[l.v]) && (!l.m || p.models[l.m]) && l.q > 0;
     }).map(function (l) { return { p: l.p, v: l.v, m: l.m || '', q: Math.min(MAX_QTY, Math.floor(l.q)) }; });
   }
   function save(lines) {
@@ -116,9 +124,9 @@
 
   function render() {
     var s = totals(lines, D.products, D.staffel, D.verzending);
-    document.querySelectorAll('[data-cart-badge]').forEach(function (b) { b.textContent = s.count; });
-    openers.forEach(function (b) { b.setAttribute('aria-label', T.cart + ' (' + s.count + ')'); });
-    $('[data-cart-count]').textContent = s.count;
+    document.querySelectorAll('[data-cart-badge]').forEach(function (b) { b.textContent = s.all; });
+    openers.forEach(function (b) { b.setAttribute('aria-label', T.cart + ' (' + s.all + ')'); });
+    $('[data-cart-count]').textContent = s.all;
 
     var ul = $('[data-cart-lines]');
     ul.textContent = '';
@@ -134,11 +142,15 @@
       a.href = p.url;
       info.appendChild(a);
       var meta = el('span', 'cart-meta');
-      meta.appendChild(document.createTextNode(l.q + ' ' + unit(l.q) + ' · ' + (l.m ? p.models[l.m] + ' · ' : '')));
-      var tag = el('i', 'vtag');
-      tag.style.setProperty('--c', v.color);
-      meta.appendChild(tag);
-      meta.appendChild(document.createTextNode(v.name));
+      if (p.kind === 'pakket') {
+        meta.appendChild(document.createTextNode((l.q > 1 ? l.q + ' × ' : '') + (l.m ? p.models[l.m] : p.sub)));
+      } else {
+        meta.appendChild(document.createTextNode(l.q + ' ' + unit(l.q) + ' · ' + (l.m ? p.models[l.m] + ' · ' : '')));
+        var tag = el('i', 'vtag');
+        tag.style.setProperty('--c', v.color);
+        meta.appendChild(tag);
+        meta.appendChild(document.createTextNode(v.name));
+      }
       info.appendChild(meta);
 
       var ctl = el('div', 'cart-ctl');
@@ -163,17 +175,19 @@
       info.appendChild(ctl);
       li.appendChild(info);
 
-      li.appendChild(el('b', 'cart-price', money(l.q * p.price)));
+      li.appendChild(el('b', 'cart-price', money(l.q * linePrice(l, p))));
       ul.appendChild(li);
     });
 
-    var empty = s.count === 0;
+    var empty = s.all === 0;
     $('[data-cart-empty]').hidden = !empty;
     $('[data-cart-foot]').hidden = empty;
 
     var hint = $('[data-cart-hint]');
     var step = nextStep(s.count, D.staffel);
-    if (empty) hint.hidden = true;
+    $('[data-cart-pkt]').hidden = s.pktCount === 0;
+    $('[data-cart-ship-row]').hidden = s.count === 0;
+    if (s.count === 0) hint.hidden = true;
     else {
       hint.hidden = false;
       if (step) {
