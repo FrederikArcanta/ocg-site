@@ -38,7 +38,6 @@ def asset_version(name):
 # Productbestand van de shop: teksten, foto's, staffel. Prijzen en variant-id's komen uit Shopify (shopify.json).
 with open(os.path.join(ROOT, "_build", "products.json"), encoding="utf-8") as f:
     SHOP = json.load(f)
-PRODUCTS = SHOP["producten"]
 # Ambassadeurspakketten: digitaal (pakketcode per mail), geen verzending, niet in de staffel.
 PAKKETTEN = SHOP.get("pakketten", [])
 # Verkoop per onderdeel (products.json › verkoop). Dicht = te zien, met "binnenkort", zonder mandje of koopknop.
@@ -55,6 +54,54 @@ with open(os.path.join(ROOT, "_build", "shopify.json"), encoding="utf-8") as f:
 
 def _norm(x):
     return "".join(str(x).lower().split()).replace("\u202f", "")
+
+
+def img_src(f):
+    """Foto uit Shopify (volledige URL op cdn.shopify.com) of eigen foto in assets/img/."""
+    return f if f.startswith("https://") else "assets/img/" + f
+
+
+def catalog_products():
+    """Sjoepapkes = de producten in de Shopify-collectie (products.json › producten.collectie), in de volgorde
+    van die collectie (handmatig te slepen in Shopify). Alles komt uit Shopify: naam, korte tekst (productveld
+    'Korte tekst'), beschrijving, foto's, de optie Ventiel en één optie voor het model (kleur, model ...),
+    met per model de variantfoto. products.json voegt enkel site-dingen toe (kaart_pos) en de extra kaarten
+    zonder Shopify-product (op maat)."""
+    cfg = SHOP["producten"]
+    col = SHOPIFY["collections"].get(cfg["collectie"])
+    if not col:
+        raise SystemExit(f"Shopify heeft geen collectie '{cfg['collectie']}'")
+    out = []
+    for h in col["products"]:
+        c = SHOPIFY["catalog"].get(h)
+        if not c:
+            continue  # in de collectie, maar niet gepubliceerd op het kanaal van de site
+        if not c["images"]:
+            raise SystemExit(f"Shopify-product '{h}' heeft geen foto")
+        variants = SHOPIFY["products"][h]
+        opts = [o for o in c["options"] if o["name"]["nl"] != "Ventiel"]
+        if len(opts) == len(c["options"]):
+            raise SystemExit(f"Shopify-product '{h}' heeft geen optie 'Ventiel'")
+        if len(opts) > 1:
+            raise SystemExit(f"Shopify-product '{h}' heeft meer dan één optie naast Ventiel: {[o['name']['nl'] for o in opts]}")
+        by_id = {im["id"]: im["url"] for im in c["images"]}
+        p = {"id": h, "pagina": "shop-" + h, "collectie": cfg["collectie"],
+             "prijs": min(v["cents"] for v in variants),
+             "naam": c["title"], "kort": c["kort"], "lang": c["description"],
+             "fotos": [im["url"] for im in c["images"]], "modellen": []}
+        if opts:
+            o = opts[0]
+            p["model_label"] = o["name"]
+            for val in o["values"]:
+                foto = next((by_id[v["image"]] for v in variants
+                             if v["options"].get(o["name"]["nl"]) == val["nl"] and v.get("image") in by_id), None)
+                p["modellen"].append({"id": _norm(val["nl"]), "naam": val, "foto": foto or p["fotos"][0]})
+        p.update(cfg.get("site", {}).get(h, {}))
+        out.append(p)
+    if not out:
+        # Liever niets publiceren dan een shop zonder Sjoepapkes (bv. als Shopify even iets geks teruggeeft).
+        raise SystemExit(f"De collectie '{cfg['collectie']}' heeft geen producten op het kanaal van de site")
+    return out + cfg.get("extra", [])
 
 
 def shopify_link(p, with_valves):
@@ -103,6 +150,7 @@ def shopify_link(p, with_valves):
         v["available"] for v in variants if _norm(v["options"].get("Ventiel", "")) == vid)]
 
 
+PRODUCTS = catalog_products()
 for _p in PRODUCTS:
     if not _p.get("op_maat"):
         shopify_link(_p, True)
@@ -723,7 +771,7 @@ def shop_data(lang):
         "staffel": SHOP["staffel"],
         "verzending": SHOP["verzending"],
         "valves": {v["id"]: {"name": v["naam"][lang], "color": v["kleur"]} for v in VALVES},
-        "products": {p["id"]: {"name": p["naam"][lang], "img": "assets/img/" + p["fotos"][0], "url": page_file(p["pagina"], lang),
+        "products": {p["id"]: {"name": p["naam"][lang], "img": img_src(p["fotos"][0]), "url": page_file(p["pagina"], lang),
                                "price": p["prijs"], "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])}}
                      for p in PRODUCTS if not p.get("op_maat")},
         "t": {k: t[k] for k in keys},
@@ -1033,7 +1081,7 @@ def goodies(lang):
     for pr in PRODUCTS:
         name = pr["naam"][lang]
         pos = f' style="object-position:{pr["kaart_pos"]}"' if pr.get("kaart_pos") else ""
-        img = f'<img src="assets/img/{pr["fotos"][0]}" alt="" loading="lazy" width="1100" height="825"{pos}>'
+        img = f'<img src="{img_src(pr["fotos"][0])}" alt="" loading="lazy" width="1100" height="825"{pos}>'
         if pr.get("op_maat"):
             href = f'mailto:{MAIL}?subject={pr["mail_onderwerp"][lang].replace(" ", "%20")}'
             cards += (f'<article class="shop-card"><div class="img">{img}<span class="pill">{t["custom_pill"]}</span></div>'
@@ -1205,8 +1253,8 @@ def product(pr):
         shop = page_file("goodies", lang)
         fotos = pr["fotos"]
         thumbs = "".join(
-            f'<button type="button" class="thumb{" on" if k == 0 else ""}" data-src="assets/img/{f}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{t["photo_n"].format(k + 1)}">'
-            f'<img src="assets/img/{f}" alt="" loading="lazy" width="1100" height="825"></button>' for k, f in enumerate(fotos))
+            f'<button type="button" class="thumb{" on" if k == 0 else ""}" data-src="{img_src(f)}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{t["photo_n"].format(k + 1)}">'
+            f'<img src="{img_src(f)}" alt="" loading="lazy" width="1100" height="825"></button>' for k, f in enumerate(fotos))
         tiles = ""
         for k, (n, c) in enumerate(sorted(SHOP["staffel"])):
             sub = money(c, lang) if n == 1 else f'{money(c, lang, short=True)} · {money(c // n, lang, short=True)} {t["per_piece"]}'
@@ -1237,13 +1285,12 @@ def product(pr):
             sw = ""
             for k, m in enumerate(pr["modellen"]):
                 mname = m["naam"][lang]
-                inner = (f'<img src="assets/img/{m["foto"]}" alt="" width="1100" height="825">' if m.get("foto")
-                         else f'<span class="fill" style="--c:{m["kleur"]}"></span>')
-                src = f' data-src="assets/img/{m["foto"]}"' if m.get("foto") else ""
+                inner = f'<img src="{img_src(m["foto"])}" alt="" width="1100" height="825">'
+                src = f' data-src="{img_src(m["foto"])}"'
                 sw += (f'<label class="sw{" on" if k == 0 else ""}" title="{esc(mname)}"><input type="radio" name="model" value="{m["id"]}" data-name="{esc(mname)}"{src}{" checked" if k == 0 else ""}>'
                        f'{inner}<span class="sr-only">{mname}</span></label>')
-            # Gekozen naam naast het label enkel bij kleuren; bij foto-modellen zegt "Model: model 1" niets extra.
-            chosen = f': <span data-model-name>{pr["modellen"][0]["naam"][lang]}</span>' if pr["modellen"][0].get("kleur") else ""
+            colon = " : " if lang == "fr" else ": "
+            chosen = f'{colon}<span data-model-name>{pr["modellen"][0]["naam"][lang]}</span>'
             models = (f'<fieldset><legend class="lbl">{pr["model_label"][lang]}{chosen}</legend>'
                       f'<div class="swatches">{sw}</div></fieldset>')
         facts = "".join(f'<li><i aria-hidden="true">✓</i>{x}</li>' for x in t["facts"])
@@ -1253,7 +1300,7 @@ def product(pr):
   <nav class="crumbs" aria-label="{t['crumbs']}"><a href="{shop}">Shop</a> › <a href="{shop}#sjoepapkes">Sjoepapkes</a> › <span aria-current="page">{name}</span></nav>
   <div class="pdp">
     <div class="pdp-media">
-      <div class="main"><img data-pdp-main src="assets/img/{fotos[0]}" alt="{esc(name)}" width="1100" height="825"></div>
+      <div class="main"><img data-pdp-main src="{img_src(fotos[0])}" alt="{esc(name)}" width="1100" height="825"></div>
       <div class="thumbs" role="group" aria-label="{t['photos']}">{thumbs}</div>
     </div>
     <div class="pdp-info">

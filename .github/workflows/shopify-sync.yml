@@ -1,0 +1,45 @@
+# Elk uur: producten, prijzen en voorraad uit Shopify halen, de site opnieuw bouwen en, enkel als er iets
+# veranderd is, op main zetten (= live via Cloudflare). Afgesproken met Frederik op 23/12/2026.
+# - Enkel de gegenereerde bestanden (_build/shopify.json en de pagina's) gaan mee; code blijft via een branch + "merge".
+# - Faalt de sync of de build (bv. een Shopify-product zonder optie Ventiel), dan wordt er niets gepubliceerd
+#   en stuurt GitHub een mail over de mislukte run.
+# - Met de hand starten: tabblad Actions › Shopify-sync › Run workflow.
+name: Shopify-sync
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shopify-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Shopify ophalen
+        run: python3 _build/shopify_sync.py
+      - name: Site bouwen
+        run: python3 _build/build.py
+      - name: Publiceren als er iets veranderd is
+        run: |
+          git add _build/shopify.json -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Niets veranderd in Shopify."
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name "OCG Shopify-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(shop): sync met Shopify"
+          git push
