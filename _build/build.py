@@ -89,6 +89,9 @@ def catalog_products():
              "prijs": min(v["cents"] for v in variants),
              "naam": c["title"], "kort": c["kort"], "lang": c["description"],
              "fotos": [im["url"] for im in c["images"]], "modellen": []}
+        # Variantfoto's (per kleur/model) staan al als keuzevakje; de miniaturen tonen de eerste foto + de andere foto's.
+        vimg = {v.get("image") for v in variants}
+        p["thumbs"] = [im["url"] for k, im in enumerate(c["images"]) if k == 0 or im["id"] not in vimg]
         if opts:
             o = opts[0]
             p["model_label"] = o["name"]
@@ -1251,7 +1254,7 @@ def product(pr):
         t = T[lang]
         name = pr["naam"][lang]
         shop = page_file("goodies", lang)
-        fotos = pr["fotos"]
+        fotos = pr.get("thumbs") or pr["fotos"]
         thumbs = "".join(
             f'<button type="button" class="thumb{" on" if k == 0 else ""}" data-src="{img_src(f)}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{t["photo_n"].format(k + 1)}">'
             f'<img src="{img_src(f)}" alt="" loading="lazy" width="1100" height="825"></button>' for k, f in enumerate(fotos))
