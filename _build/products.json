@@ -20,13 +20,9 @@
       "lang": {"nl": "Een ventieldopje in de vorm van een koerstruitje in de Belgische kleuren.",
                "en": "A valve cap shaped like a cycling jersey in the Belgian colours.",
                "fr": "Un bouchon de valve en forme de maillot aux couleurs de la Belgique."},
-      "fotos": ["sjoepapkes-jersey.jpg", "sjoepapkes-jerseys.jpg", "sjoepapkes-op-fiets.jpg", "sjoepapkes-verpakt.jpg"],
-      "model_label": {"nl": "Model", "en": "Model", "fr": "Modèle"},
-      "_modellen": "De render toont twee modellen als foto, zonder naam. Namen hieronder zijn neutraal tot ze bevestigd zijn.",
-      "modellen": [
-        {"id": "m1", "foto": "sjoepapkes-jersey.jpg", "naam": {"nl": "model 1", "en": "model 1", "fr": "modèle 1"}},
-        {"id": "m2", "foto": "sjoepapkes-jerseys.jpg", "naam": {"nl": "model 2", "en": "model 2", "fr": "modèle 2"}}
-      ]
+      "kaart_pos": "0% 50%", "fotos": ["sjoepapkes-koerstruitje.jpg", "sjoepapkes-op-fiets.jpg", "sjoepapkes-verpakt.jpg"],
+      "_modellen": "Eén model (bevestigd door Frederik, 23/12).",
+      "modellen": []
     },
     {
       "id": "smileys", "pagina": "shop-smileys", "collectie": "sjoepapkes", "prijs": 750,
@@ -35,33 +31,37 @@
       "lang": {"nl": "Een ventieldopje met een pet en een eigen kop, in vijf kleuren.",
                "en": "A valve cap with a cap and a face of its own, in five colours.",
                "fr": "Un bouchon de valve avec une casquette et une tête bien à lui, en cinq couleurs."},
-      "fotos": ["sjoepapkes-koppen.jpg", "sjoepapkes-emoji.jpg", "sjoepapkes-verpakt.jpg"],
+      "kaart_pos": "0% 50%", "fotos": ["sjoepapkes-smileys.jpg", "sjoepapkes-koppen.jpg", "sjoepapkes-verpakt.jpg"],
       "model_label": {"nl": "Kleur", "en": "Colour", "fr": "Couleur"},
-      "_modellen": "Kleuren afgeleid van de foto sjoepapkes-koppen.jpg; enkel 'geel' staat letterlijk in de render. Te bevestigen.",
+      "_modellen": "Vijf kleuren, elk met een eigen foto (map sjoepapkes winkel, 23/12).",
       "modellen": [
-        {"id": "rood", "kleur": "#B3202A", "naam": {"nl": "rood", "en": "red", "fr": "rouge"}},
-        {"id": "lichtblauw", "kleur": "#A9CFEA", "naam": {"nl": "lichtblauw", "en": "light blue", "fr": "bleu clair"}},
-        {"id": "groen", "kleur": "#2E6B45", "naam": {"nl": "groen", "en": "green", "fr": "vert"}},
-        {"id": "geel", "kleur": "#F5D51E", "naam": {"nl": "geel", "en": "yellow", "fr": "jaune"}},
-        {"id": "donkerblauw", "kleur": "#2F4A7A", "naam": {"nl": "donkerblauw", "en": "dark blue", "fr": "bleu foncé"}}
+        {"id": "rood", "foto": "sjoepapkes-smiley-rood.jpg", "kleur": "#B3202A", "naam": {"nl": "rood", "en": "red", "fr": "rouge"}},
+        {"id": "lichtblauw", "foto": "sjoepapkes-smiley-lichtblauw.jpg", "kleur": "#A9CFEA", "naam": {"nl": "lichtblauw", "en": "light blue", "fr": "bleu clair"}},
+        {"id": "groen", "foto": "sjoepapkes-smiley-groen.jpg", "kleur": "#2E6B45", "naam": {"nl": "groen", "en": "green", "fr": "vert"}},
+        {"id": "geel", "foto": "sjoepapkes-smiley-geel.jpg", "kleur": "#F5D51E", "naam": {"nl": "geel", "en": "yellow", "fr": "jaune"}},
+        {"id": "donkerblauw", "foto": "sjoepapkes-smiley-donkerblauw.jpg", "kleur": "#2F4A7A", "naam": {"nl": "donkerblauw", "en": "dark blue", "fr": "bleu foncé"}}
       ]
     },
     {
       "id": "emoji", "pagina": "shop-emoji", "collectie": "sjoepapkes", "prijs": 750,
       "naam": {"nl": "Emoji", "en": "Emoji", "fr": "Emoji"},
-      "kort": {"nl": "Knipoog, tong en meer", "en": "Wink, tongue out and more", "fr": "Clin d'œil, langue tirée et plus encore"},
-      "lang": {"nl": "Een ventieldopje als emoji: knipoog, tong en meer.",
-               "en": "A valve cap shaped like an emoji: wink, tongue out and more.",
-               "fr": "Un bouchon de valve en forme d'emoji : clin d'œil, langue tirée et plus encore."},
-      "fotos": ["sjoepapkes-emoji.jpg", "sjoepapkes-jerseys.jpg", "sjoepapkes-verpakt.jpg"],
-      "_modellen": "Geen modelkeuze: de render en het plan noemen geen modellen voor Emoji.",
-      "modellen": []
+      "kort": {"nl": "Knipoog of tong uit", "en": "Winking or tongue out", "fr": "Clin d'œil ou langue tirée"},
+      "lang": {"nl": "Een ventieldopje als emoji: met een knipoog of met de tong uit.",
+               "en": "A valve cap shaped like an emoji: winking or with its tongue out.",
+               "fr": "Un bouchon de valve en forme d'emoji : avec un clin d'œil ou la langue tirée."},
+      "fotos": ["sjoepapkes-emoji-knipoog.jpg", "sjoepapkes-emoji-tong.jpg", "sjoepapkes-verpakt.jpg"],
+      "model_label": {"nl": "Model", "en": "Model", "fr": "Modèle"},
+      "_modellen": "Twee modellen, klant kiest (beslist 23/12). id = optiewaarde in Shopify zonder spaties.",
+      "modellen": [
+        {"id": "knipoog", "foto": "sjoepapkes-emoji-knipoog.jpg", "naam": {"nl": "knipoog", "en": "wink", "fr": "clin d'œil"}},
+        {"id": "tonguit", "foto": "sjoepapkes-emoji-tong.jpg", "naam": {"nl": "tong uit", "en": "tongue out", "fr": "langue tirée"}}
+      ]
     },
     {
       "id": "op-maat", "pagina": null, "collectie": "sjoepapkes", "prijs": null, "op_maat": true,
       "naam": {"nl": "Jouw club of logo", "en": "Your club or logo", "fr": "Votre club ou logo"},
       "kort": {"nl": "Voor clubs, teams en bedrijven", "en": "For clubs, teams and companies", "fr": "Pour les clubs, équipes et entreprises"},
-      "fotos": ["sjoepapkes-verpakt.jpg"],
+      "fotos": ["sjoepapkes-op-maat.jpg"],
       "mail_onderwerp": {"nl": "Sjoepapkes op maat", "en": "Custom Sjoepapkes", "fr": "Sjoepapkes sur mesure"}
     }
   ],

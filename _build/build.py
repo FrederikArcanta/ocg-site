@@ -1020,7 +1020,8 @@ def goodies(lang):
     cards = ""
     for pr in PRODUCTS:
         name = pr["naam"][lang]
-        img = f'<img src="assets/img/{pr["fotos"][0]}" alt="" loading="lazy" width="1100" height="825">'
+        pos = f' style="object-position:{pr["kaart_pos"]}"' if pr.get("kaart_pos") else ""
+        img = f'<img src="assets/img/{pr["fotos"][0]}" alt="" loading="lazy" width="1100" height="825"{pos}>'
         if pr.get("op_maat"):
             href = f'mailto:{MAIL}?subject={pr["mail_onderwerp"][lang].replace(" ", "%20")}'
             cards += (f'<article class="shop-card"><div class="img">{img}<span class="pill">{t["custom_pill"]}</span></div>'
