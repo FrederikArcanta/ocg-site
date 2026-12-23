@@ -411,6 +411,7 @@ html.cart-open { overflow: hidden; }
 .biz-vat input { font: inherit; font-size: 1rem; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; letter-spacing: .02em; }
 .biz-vat input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--navy); }
 .drawer .btn { justify-content: center; padding: 14px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.ship-eu { margin: -2px 0 4px; font-size: .8rem; color: var(--muted); }
 .checkout-msg { text-align: center; color: var(--navy); font-weight: 700; font-size: .9rem; }
 .checkout-msg:empty { display: none; }
 .pay { text-align: center; color: var(--muted); font-size: .8rem; }

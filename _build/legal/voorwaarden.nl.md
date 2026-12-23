@@ -102,9 +102,9 @@ Bestel je als bedrijf of club, voor je activiteit, dan geldt het wettelijke herr
 
 ## D. Verzending
 
-- We verzenden voorlopig alleen naar adressen in België.
-- Verzending kost €6. Vanaf €20 is ze gratis.
-- Levering binnen 2–4 werkdagen na de betaling.
+- We verzenden naar adressen in België en in de andere landen van de Europese Unie.
+- België: verzending kost €6, vanaf €20 is ze gratis. Levering binnen 2–4 werkdagen na de betaling.
+- Andere EU-landen: verzending kost €10, vanaf €40 is ze gratis. De leveringstermijn hangt af van het land.
 - Pakketcodes worden niet verzonden: je krijgt ze per mail (zie Algemene voorwaarden, punt 4).
 - Is je pakje beschadigd of komt het niet aan, mail dan info@opencyclinggroup.com met je bestelnummer.
 

@@ -103,9 +103,9 @@ s'applique pas.
 
 ## D. Livraison
 
-- Pour l'instant, nous livrons uniquement à des adresses en Belgique.
-- L'envoi coûte 6 €. À partir de 20 €, il est gratuit.
-- Livraison dans les 2 à 4 jours ouvrables après le paiement.
+- Nous livrons à des adresses en Belgique et dans les autres pays de l'Union européenne.
+- Belgique : l'envoi coûte 6 €, gratuit dès 20 €. Livraison dans les 2 à 4 jours ouvrables après le paiement.
+- Autres pays de l'UE : l'envoi coûte 10 €, gratuit dès 40 €. Le délai de livraison dépend du pays.
 - Les codes de forfait ne sont pas envoyés par la poste : vous les recevez par e-mail (voir Conditions
   générales de vente, point 4).
 - Si votre colis est endommagé ou n'arrive pas, écrivez à info@opencyclinggroup.com avec votre numéro de

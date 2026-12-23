@@ -204,6 +204,7 @@
     $('[data-cart-pkt]').hidden = s.pktCount === 0;
     $('[data-cart-consent-row]').hidden = s.pktCount === 0;
     $('[data-cart-ship-row]').hidden = s.count === 0;
+    $('[data-cart-ship-eu]').hidden = s.count === 0;
     if (s.count === 0) hint.hidden = true;
     else {
       hint.hidden = false;
