@@ -6,4 +6,3 @@ _build
 wrangler.jsonc
 .assetsignore
 *.md
-.github
