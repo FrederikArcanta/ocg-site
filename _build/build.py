@@ -15,6 +15,7 @@ import hashlib
 import html
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIL = "info@opencyclinggroup.com"
@@ -592,6 +593,72 @@ ANCHOR_PLANS = {"nl": "abonnementen", "en": "subscriptions", "fr": "abonnements"
 
 
 # ------------------------------------------------------------------ BOUWSTENEN
+# Verkoopvoorwaarden (bron: _build/legal/voorwaarden.<lang>.md) en het akkoord voor pakketcodes in het mandje.
+TERMS_TXT = {
+    "nl": dict(tv_nav="Verkoopvoorwaarden", tv_title="OCG — Verkoopvoorwaarden",
+               tv_desc="Verkoopvoorwaarden, herroeping en verzending van de OCG Shop.",
+               tv_h1="Verkoopvoorwaarden", tv_lead="Voor bestellingen in de OCG Shop · laatst bijgewerkt op 23 december 2026",
+               tv_priv="privacybeleid",
+               consent='Ik vraag om de pakketcodes meteen na de betaling te ontvangen en weet dat ik daardoor mijn herroepingsrecht voor de codes verlies.',
+               consent_err="Vink eerst aan dat je de pakketcodes meteen wil ontvangen.",
+               terms_note='Door af te rekenen aanvaard je de <a href="{url}">verkoopvoorwaarden</a>.'),
+    "en": dict(tv_nav="Terms of sale", tv_title="OCG — Terms of sale",
+               tv_desc="Terms of sale, withdrawal and shipping of the OCG Shop.",
+               tv_h1="Terms of sale", tv_lead="For orders in the OCG Shop · last updated 23 December 2026",
+               tv_priv="privacy policy",
+               consent="I ask to receive the package codes right after payment and understand that I thereby lose my right of withdrawal for the codes.",
+               consent_err="First tick that you want to receive the package codes right away.",
+               terms_note='By checking out you accept the <a href="{url}">terms of sale</a>.'),
+    "fr": dict(tv_nav="Conditions de vente", tv_title="OCG — Conditions de vente",
+               tv_desc="Conditions de vente, rétractation et livraison de l'OCG Shop.",
+               tv_h1="Conditions de vente", tv_lead="Pour les commandes dans l'OCG Shop · dernière mise à jour le 23 décembre 2026",
+               tv_priv="politique de confidentialité",
+               consent="Je demande à recevoir les codes de forfait juste après le paiement et je sais que je perds ainsi mon droit de rétractation pour ces codes.",
+               consent_err="Cochez d'abord que vous voulez recevoir les codes de forfait tout de suite.",
+               terms_note='En passant commande, vous acceptez les <a href="{url}">conditions de vente</a>.'),
+}
+for _l, _d in TERMS_TXT.items():
+    T[_l].update(_d)
+
+
+def md_html(src, lang):
+    """Kleine markdown-omzetting voor de voorwaarden: ##, ###, lijsten met '- ', alinea's, **vet**, e-mail als link.
+    Een alinea met enkel korte regels (adresblok) houdt zijn regeleinden."""
+    import html as _h
+    def inline(s):
+        s = _h.escape(s, quote=False)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+        s = s.replace(MAIL, f'<a href="mailto:{MAIL}">{MAIL}</a>')
+        priv = T[lang]["tv_priv"]
+        return s.replace(f" {priv}.", f' <a href="{PRIVACY[lang]}">{priv}</a>.')
+    out, para, items = [], [], []
+    def flush():
+        nonlocal para, items
+        if para:
+            sep = "<br>" if max(len(x) for x in para) < 60 and len(para) > 1 else " "
+            out.append("<p>" + sep.join(inline(x) for x in para) + "</p>"); para = []
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>"); items = []
+    for raw in src.splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            flush(); continue
+        if line.startswith("### "):
+            flush(); out.append(f"<h3>{inline(line[4:])}</h3>")
+        elif line.startswith("## "):
+            flush(); out.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.startswith("- "):
+            if para: flush()
+            items.append(line[2:].strip())
+        elif line.startswith("  ") and items:
+            items[-1] += " " + line.strip()
+        else:
+            if items: flush()
+            para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+
 def head(t, title, desc, page, lang):
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_file(page, l)}">' for l in LANGS)
     return f'''<!DOCTYPE html>
@@ -641,7 +708,7 @@ def shop_data(lang):
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
-            "checkout_busy", "checkout_err", "vat_err"]
+            "checkout_busy", "checkout_err", "vat_err", "consent_err"]
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
@@ -685,9 +752,11 @@ def cart_drawer(t, lang):
     <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
     <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
     <div class="biz-vat" data-cart-vat-row hidden><label for="cart-vat-{lang}">{t['vat_lbl']}</label><input id="cart-vat-{lang}" data-cart-vat type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="BE0123456789"></div>
+    <label class="biz consent" data-cart-consent-row hidden><input type="checkbox" data-cart-consent><span class="box" aria-hidden="true"></span><span>{t['consent']}</span></label>
     <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
     <p class="checkout-msg" data-cart-msg role="status"></p>
     <p class="pay">{t['pay']}</p>
+    <p class="pay terms-note">{t['terms_note'].format(url=page_file('voorwaarden', lang))}</p>
   </div>
 </aside>
 '''
@@ -719,6 +788,7 @@ def footer(t, lang):
         <li><a href="{page_file('support', lang)}">{t['nav_support']}</a></li>
         <li><a href="{page_file('nieuw', lang)}">{t['rel_nav']}</a></li>
         <li><a href="{PRIVACY[lang]}">{t['f_privacy']}</a></li>
+        <li><a href="{page_file('voorwaarden', lang)}">{t['tv_nav']}</a></li>
         {"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)}
       </ul>
     </div>
@@ -1272,9 +1342,31 @@ def nieuw(lang):
 ''' + footer(t, lang)
 
 
+def voorwaarden(lang):
+    t = T[lang]
+    with open(os.path.join(ROOT, "_build", "legal", f"voorwaarden.{lang}.md"), encoding="utf-8") as fh:
+        body = md_html(fh.read(), lang)
+    return head(t, t["tv_title"], t["tv_desc"], "voorwaarden", lang) + nav(t, "voorwaarden", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{t['tv_h1']}</h1>
+    <p class="lead">{t['tv_lead']}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap doc terms">
+    {body}
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
 if __name__ == "__main__":
     for lang in LANGS:
-        pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw)]
+        pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw), ("voorwaarden", voorwaarden)]
         pages += [(p["pagina"], product(p)) for p in PRODUCTS if not p.get("op_maat")]
         pages += [(p["pagina"], pakket(p)) for p in PAKKETTEN]
         for name, fn in pages:

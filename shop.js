@@ -202,6 +202,7 @@
     var hint = $('[data-cart-hint]');
     var step = nextStep(s.count, D.staffel);
     $('[data-cart-pkt]').hidden = s.pktCount === 0;
+    $('[data-cart-consent-row]').hidden = s.pktCount === 0;
     $('[data-cart-ship-row]').hidden = s.count === 0;
     if (s.count === 0) hint.hidden = true;
     else {
@@ -288,7 +289,15 @@
       var attrs = p.modelAttr && l.m ? [{ key: 'Model', value: p.models[l.m] }] : [];
       out.push({ merchandiseId: 'gid://shopify/ProductVariant/' + id, quantity: l.q, attributes: attrs });
     });
-    var biz = $('[data-cart-biz]'), attrs = [];
+    var attrs = [];
+    // Pakketcodes: geen herroeping na levering, dus eerst een uitdrukkelijk akkoord (zie voorwaarden, deel C).
+    var hasPkt = lines.some(function (l) { return D.products[l.p].kind === 'pakket'; });
+    if (hasPkt) {
+      if (!$('[data-cart-consent]').checked) throw new Error('consent');
+      attrs.push({ key: 'Akkoord onmiddellijke levering pakketcodes',
+                   value: 'ja, afstand van herroepingsrecht · ' + new Date().toISOString() });
+    }
+    var biz = $('[data-cart-biz]');
     if (biz && biz.checked) {
       attrs.push({ key: 'Bestelling als bedrijf of club', value: 'ja' });
       var vat = $('[data-cart-vat]').value.trim();
@@ -307,8 +316,9 @@
     if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
     var input;
     try { input = cartInput(); } catch (e) {
-      msg.textContent = e.message === 'vat' ? T.vat_err : T.checkout_err;
+      msg.textContent = e.message === 'vat' ? T.vat_err : e.message === 'consent' ? T.consent_err : T.checkout_err;
       if (e.message === 'vat') $('[data-cart-vat]').focus();
+      if (e.message === 'consent') $('[data-cart-consent]').focus();
       return;
     }
     btn.disabled = true;
@@ -327,6 +337,9 @@
   $('[data-cart-biz]').addEventListener('change', function () {
     $('[data-cart-vat-row]').hidden = !this.checked;
     if (this.checked) $('[data-cart-vat]').focus();
+  });
+  $('[data-cart-consent]').addEventListener('change', function () {
+    if (this.checked && $('[data-cart-msg]').textContent === T.consent_err) $('[data-cart-msg]').textContent = '';
   });
   $('[data-cart-vat]').addEventListener('blur', function () {
     var ok = normVat(this.value);

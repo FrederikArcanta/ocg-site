@@ -397,6 +397,15 @@ html.cart-open { overflow: hidden; }
 .biz input:checked + .box::after { content: "✓"; color: #fff; font-size: .72rem; font-weight: 900; }
 .biz input:focus-visible + .box { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .biz b { color: var(--navy); }
+.consent { margin-top: 10px; }
+.consent span:last-child { color: var(--navy); }
+.pay.terms-note a { color: inherit; text-decoration: underline; }
+.terms h2 { margin-top: 36px; }
+.terms h3 { margin-top: 22px; font-size: 1.05rem; }
+.terms p { margin: 8px 0 12px; }
+.terms ul { padding-left: 1.25em; margin: 8px 0 14px; }
+.terms li { margin: 4px 0; }
+.terms a { color: var(--navy); text-decoration: underline; }
 .biz-vat { margin-top: 10px; display: grid; gap: 6px; font-size: .86rem; }
 .biz-vat label { font-weight: 700; color: var(--navy); }
 .biz-vat input { font: inherit; font-size: 1rem; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; letter-spacing: .02em; }
