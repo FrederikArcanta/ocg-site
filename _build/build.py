@@ -289,7 +289,20 @@ T = {
     rel_nav="Wat is er nieuw", rel_title="OCG — Wat is er nieuw", rel_desc="Wat er nieuw is in elke versie van de OCG-app.",
     rel_h1="Wat is er nieuw", rel_lead="Per versie wat er voor jou veranderd is in de app.",
     # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
-    rel=[("1.4.0", "december 2026", "iOS en Android", [
+    rel=[("1.5.0", "december 2026", "iOS en Android", [
+            "<strong>Soort rit:</strong> kies Wieler, Gravel, MTB of Andere. Filter de Kalender op soort, afstand en organisatie, en kies hoe ver rond je adres je zoekt.",
+            "<strong>Een rit aanmaken gaat sneller:</strong> afstand, snelheid en deelnemers staan als kaarten naast elkaar, bijstellen doe je met de pijltjes.",
+            "<strong>Gebruik mijn locatie:</strong> vul het vertrekpunt, je adres of de vertrekplaats van je club in met je huidige plek en verschuif de pin waar nodig. OCG volgt je locatie niet.",
+            "<strong>Je adres</strong> in je profiel zoek en kies je uit een lijst, zodat het altijd op de juiste plek op de kaart staat.",
+            "<strong>Je startlocatie</strong> toon of verberg je op de kaart van een rit, ook bij bondsritten.",
+            "<strong>Loopt je welkomstperiode of geschenk af,</strong> dan zie je op Home tot wanneer en hoe je verder kan.",
+            "<strong>Juistere statistieken:</strong> geannuleerde ritten tellen niet meer mee.",
+            "<strong>Niveaus:</strong> met Free Rider rijd je mee in alle ritten; zelf ritten plannen en routes downloaden kan vanaf Rider.",
+            "<strong>Je eigen club met Rider+:</strong> altijd vindbaar, open of op uitnodiging met een persoonlijke code die je zelf deelt.",
+            "<strong>Clubs:</strong> de eigenaar duidt beheerders aan en zij plannen de clubritten, elk met een begeleider. Teams zijn er voor ambassadeursclubs.",
+            "<strong>Route uit RouteYou:</strong> deel een route in de RouteYou-app naar OCG, tik op Downloaden › GPX en de rit wordt voor je ingevuld.",
+            "<strong>OCG werkt nu ook op de iPad.</strong>"]),
+         ("1.4.0", "december 2026", "iOS en Android", [
             "<strong>Route uit Strava:</strong> deel een route in Strava naar OCG, of plak de link bij een nieuwe rit. Meld je één keer aan bij Strava, tik op \"GPX exporteren\" en de rit wordt voor je ingevuld. Een GPX-bestand van Garmin of Komoot kiezen kan nog altijd.",
             "<strong>Hoogtemeters</strong> op de ritkaart en in het ritdetail; met Rider+ ook het hoogteprofiel van de route.",
             "<strong>Op de ritkaart</strong> zie je hoe ver en in welke richting het vertrek ligt vanaf je adres.",
@@ -448,7 +461,20 @@ T = {
     cl_more='Creating or managing a club? Read <a href="{clubs}">the guide to clubs</a>.',
     rel_nav="What's new", rel_title="OCG — What's new", rel_desc="What's new in each version of the OCG app.",
     rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
-    rel=[("1.4.0", "December 2026", "iOS and Android", [
+    rel=[("1.5.0", "December 2026", "iOS and Android", [
+            "<strong>Ride type:</strong> choose Road, Gravel, MTB or Other. Filter the calendar by type, distance and organisation, and choose how far around your address to look.",
+            "<strong>Creating a ride is quicker:</strong> distance, speed and participants sit side by side as cards, adjust them with the arrows.",
+            "<strong>Use my location:</strong> fill in the start, your address or your club's meeting point with your current position and move the pin where needed. OCG does not track your location.",
+            "<strong>Your address</strong> in your profile: search for it and pick it from a list, so it always lands in the right spot on the map.",
+            "<strong>Your start location:</strong> show or hide it on a ride's map, also for federation rides.",
+            "<strong>When your welcome period or gift is ending,</strong> Home shows until when and how to continue.",
+            "<strong>More accurate statistics:</strong> cancelled rides no longer count.",
+            "<strong>Tiers:</strong> with Free Rider you join every ride; planning your own rides and downloading routes starts at Rider.",
+            "<strong>Your own club with Rider+:</strong> always findable, open or by invitation with a personal code you share yourself.",
+            "<strong>Clubs:</strong> the owner appoints admins, who plan the club rides, each with a guide. Teams are for ambassador clubs.",
+            "<strong>Routes from RouteYou:</strong> share a route in the RouteYou app to OCG, tap Download › GPX and the ride is filled in for you.",
+            "<strong>OCG now also runs on iPad.</strong>"]),
+         ("1.4.0", "December 2026", "iOS and Android", [
             "<strong>Routes from Strava:</strong> share a route in Strava to OCG, or paste the link when creating a ride. Sign in to Strava once, tap \"Export GPX\" and the ride is filled in for you. You can still pick a GPX file from Garmin or Komoot.",
             "<strong>Elevation gain</strong> on the ride card and in the ride details; with Rider+ also the route's elevation profile.",
             "<strong>The ride card</strong> shows how far and in which direction the start is from your address.",
@@ -607,7 +633,20 @@ T = {
     cl_more='Vous créez ou gérez un club ? Lisez <a href="{clubs}">le guide des clubs</a>.',
     rel_nav="Nouveautés", rel_title="OCG — Nouveautés", rel_desc="Les nouveautés de chaque version de l'app OCG.",
     rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
-    rel=[("1.4.0", "décembre 2026", "iOS et Android", [
+    rel=[("1.5.0", "décembre 2026", "iOS et Android", [
+            "<strong>Type de sortie :</strong> choisissez route, gravel, VTT ou autre. Filtrez le calendrier par type, distance et organisation, et choisissez jusqu'où chercher autour de votre adresse.",
+            "<strong>Créer une sortie va plus vite :</strong> la distance, la vitesse et les participants sont des cartes côte à côte, réglables avec les flèches.",
+            "<strong>Utiliser ma position :</strong> remplissez le départ, votre adresse ou le lieu de départ de votre club avec votre position actuelle et déplacez l'épingle si nécessaire. OCG ne suit pas votre position.",
+            "<strong>Votre adresse</strong> dans votre profil se cherche et se choisit dans une liste, pour qu'elle soit toujours au bon endroit sur la carte.",
+            "<strong>Votre point de départ</strong> s'affiche ou se masque sur la carte d'une sortie, aussi pour les sorties fédérales.",
+            "<strong>Votre période de bienvenue ou votre cadeau se termine ?</strong> L'accueil indique jusqu'à quand et comment continuer.",
+            "<strong>Statistiques plus justes :</strong> les sorties annulées ne comptent plus.",
+            "<strong>Niveaux :</strong> avec Free Rider, vous participez à toutes les sorties ; planifier vos propres sorties et télécharger des parcours se fait à partir de Rider.",
+            "<strong>Votre propre club avec Rider+ :</strong> toujours trouvable, ouvert ou sur invitation avec un code personnel que vous partagez vous-même.",
+            "<strong>Clubs :</strong> le propriétaire désigne des administrateurs, qui planifient les sorties du club, chacune avec un accompagnateur. Les équipes sont réservées aux clubs ambassadeur.",
+            "<strong>Parcours depuis RouteYou :</strong> partagez un parcours de l'app RouteYou vers OCG, téléchargez-le en GPX et la sortie est remplie pour vous.",
+            "<strong>OCG fonctionne désormais aussi sur iPad.</strong>"]),
+         ("1.4.0", "décembre 2026", "iOS et Android", [
             "<strong>Parcours depuis Strava :</strong> partagez un parcours de Strava vers OCG, ou collez le lien en créant une sortie. Connectez-vous une fois à Strava, touchez « Exporter GPX » et la sortie est remplie pour vous. Vous pouvez toujours choisir un fichier GPX de Garmin ou Komoot.",
             "<strong>Dénivelé</strong> sur la carte de sortie et dans le détail ; avec Rider+, aussi le profil d'altitude du parcours.",
             "<strong>Sur la carte de sortie,</strong> vous voyez à quelle distance et dans quelle direction se trouve le départ depuis votre adresse.",
