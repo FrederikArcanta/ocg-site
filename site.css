@@ -346,6 +346,8 @@ section.shop { padding-top: 44px; }
 .valve-tiles .tile { display: flex; align-items: center; gap: 12px; }
 .tile.off { opacity: .45; cursor: not-allowed; background: #f6f7fa; }
 .vt.off { opacity: .45; text-decoration: line-through; }
+.notify { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
+.notify a { color: var(--navy); font-weight: 700; }
 .valve-tiles .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
 .valve-tiles .tile > span:last-child { font-size: 1rem; color: inherit; }
 .valve-tiles .tile span span { display: block; font-size: .84rem; color: var(--muted); }

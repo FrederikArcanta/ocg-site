@@ -16,6 +16,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIL = "info@opencyclinggroup.com"
@@ -208,7 +209,7 @@ T = {
     soon_tag='Binnenkort',
     soon_h='De OCG Shop opent binnenkort',
     soon_p='Je kan alles al bekijken; bestellen kan zodra de shop open is. Vragen? Mail naar info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes zijn binnenkort te koop.', valve_off='Nu niet beschikbaar',
+    soon_sj='Sjoepapkes zijn binnenkort te koop.', valve_off='Nog niet beschikbaar', notify_txt='{v} is er nog niet.', notify_go='Laat me weten wanneer het er is', notify_subj='Laat me weten: {p} voor {v}', notify_body='Laat me weten wanneer {p} voor {v}-ventielen er zijn.',
     soon_pk='Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.',
     soon_btn='Binnenkort te koop',
     gt_p_soon='Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG Shop; OCG-merchandise volgt later.',
@@ -359,7 +360,7 @@ T = {
     soon_tag='Coming soon',
     soon_h='The OCG Shop opens soon',
     soon_p='You can already browse everything; ordering opens when the shop does. Questions? Email info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes will be on sale soon.', valve_off='Currently unavailable',
+    soon_sj='Sjoepapkes will be on sale soon.', valve_off='Not yet available', notify_txt='{v} is not available yet.', notify_go='Notify me when it is ready', notify_subj='Let me know: {p} for {v}', notify_body='Please let me know when {p} for {v} valves are available.',
     soon_pk='Ambassador packages go on sale once the new version of the OCG app is out.',
     soon_btn='Coming soon',
     gt_p_soon='3D-printed valve caps: jerseys in Belgian colours, smileys and more. Coming soon to the OCG Shop; OCG merchandise will follow later.',
@@ -506,7 +507,7 @@ T = {
     soon_tag='Bientôt',
     soon_h='La boutique OCG ouvre bientôt',
     soon_p='Vous pouvez déjà tout consulter ; les commandes ouvriront avec la boutique. Des questions ? Écrivez à info@opencyclinggroup.com.',
-    soon_sj='Les Sjoepapkes seront bientôt en vente.', valve_off='Indisponible pour le moment',
+    soon_sj='Les Sjoepapkes seront bientôt en vente.', valve_off='Pas encore disponible', notify_txt='{v} n\'est pas encore disponible.', notify_go='Prévenez-moi quand ce sera prêt', notify_subj='Prévenez-moi : {p} pour {v}', notify_body='Prévenez-moi quand {p} pour valves {v} sera disponible.',
     soon_pk="Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.",
     soon_btn='Bientôt en vente',
     gt_p_soon='Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.',
@@ -1220,6 +1221,17 @@ def product(pr):
             f'<span class="dot" style="--c:{v["kleur"]}"></span><span><b>{v["naam"][lang]}</b>'
             f'<span>{t["valve_off"] if v["id"] in off else v["sub"][lang]}</span></span></label>'
             for v in shown)
+        # Bevroren ventiel: geen pre-bestelling, wel een mail "laat me weten" naar info@ (geen formulier, geen opslag).
+        notify = ""
+        for v in shown:
+            if v["id"] in off:
+                vn = v["naam"][lang]
+                body = t["notify_body"].format(p=name, v=vn)
+                if pr.get("model_label"):
+                    body += "\n\n" + pr["model_label"][lang] + ": "
+                href = (f'mailto:{MAIL}?subject={urllib.parse.quote(t["notify_subj"].format(p=name, v=vn))}'
+                        f'&body={urllib.parse.quote(body)}')
+                notify += f'<p class="notify">{t["notify_txt"].format(v=vn)} <a href="{esc(href)}">{t["notify_go"]}</a></p>'
         models = ""
         if pr.get("modellen"):
             sw = ""
@@ -1251,7 +1263,7 @@ def product(pr):
       <p class="big">{money(pr['prijs'], lang)}</p>
       <form class="buy-form" data-product="{pr['id']}"{"" if OPEN_SJ else " data-closed"}>
         <fieldset><legend class="lbl">{t['qty_lbl']}</legend><div class="tiles">{tiles}</div></fieldset>
-        <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div></fieldset>
+        <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div>{notify}</fieldset>
         {models}
         {buy_block(OPEN_SJ, t, t['soon_sj'])}
       </form>
