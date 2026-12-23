@@ -108,7 +108,7 @@
     // Enkel geldige regels houden (een product of model kan intussen verdwenen zijn).
     return raw.filter(function (l) {
       var p = l && D.products[l.p];
-      return p && (p.kind === 'pakket' ? !l.v : D.valves[l.v]) && (!l.m || p.models[l.m]) && l.q > 0;
+      return p && (p.kind === 'pakket' ? !l.v : D.valves[l.v] && p.variants[l.v + '|' + (l.m || '')] && (p.valvesOff || []).indexOf(l.v) < 0) && (!l.m || p.models[l.m]) && l.q > 0;
     }).map(function (l) { return { p: l.p, v: l.v, m: l.m || '', q: Math.min(MAX_QTY, Math.floor(l.q)) }; });
   }
   function save(lines) {

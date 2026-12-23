@@ -1,6 +1,6 @@
 {
  "_uitleg": "Gegenereerd door _build/shopify_sync.py; niet met de hand aanpassen.",
- "opgehaald": "2026-12-23T17:30:48Z",
+ "opgehaald": "2026-12-23T21:15:04Z",
  "storefront": {
   "url": "https://ik50vk-n0.myshopify.com/api/2026-10/graphql.json",
   "token": "03fbca6ed0ad27887179c635e82f6b3c"
@@ -13,14 +13,6 @@
     "available": true,
     "options": {
      "Ventiel": "Presta"
-    }
-   },
-   {
-    "id": "68684557615435",
-    "cents": 750,
-    "available": true,
-    "options": {
-     "Ventiel": "Schrader"
     }
    }
   ],
@@ -73,7 +65,7 @@
    {
     "id": "68684559057227",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Kleur": "rood"
@@ -82,7 +74,7 @@
    {
     "id": "68684559089995",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Kleur": "lichtblauw"
@@ -91,7 +83,7 @@
    {
     "id": "68684559122763",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Kleur": "groen"
@@ -100,7 +92,7 @@
    {
     "id": "68684559155531",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Kleur": "geel"
@@ -109,7 +101,7 @@
    {
     "id": "68684559188299",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Kleur": "donkerblauw"
@@ -129,7 +121,7 @@
    {
     "id": "68684560728395",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Model": "knipoog"
@@ -147,7 +139,7 @@
    {
     "id": "68740818534731",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Schrader",
      "Model": "tong uit"

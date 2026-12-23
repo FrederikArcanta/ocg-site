@@ -66,7 +66,10 @@ def shopify_link(p, with_valves):
     variants = SHOPIFY["products"].get(p["id"])
     if not variants:
         raise SystemExit(f"Shopify heeft geen product met handle '{p['id']}'")
-    valves = [v["id"] for v in VALVES] if with_valves else [""]
+    # Enkel de ventielen die het product in Shopify heeft (koerstruitje: enkel Presta).
+    valves = [v["id"] for v in VALVES if any(_norm(x["options"].get("Ventiel", "")) == v["id"] for x in variants)] if with_valves else [""]
+    if with_valves and not valves:
+        raise SystemExit(f"Shopify-product '{p['id']}' heeft geen ventiel-varianten")
     models = p.get("modellen", [])
     opt_names = {n for v in variants for n in v["options"]}
     model_opts = opt_names - {"Ventiel", "Pakket", "Title"}
@@ -92,6 +95,11 @@ def shopify_link(p, with_valves):
                 p["prijs"] = cents
     p["_variants"] = link
     p["_model_attr"] = model_attr
+    p["_valves"] = [v for v in valves if v]
+    # Ventiel "bevroren": geen enkele variant met dat ventiel is te koop in Shopify (niet op voorraad, verkoop stopt).
+    # Weer te koop zetten in Shopify + shopify_sync.py + build maakt de knop opnieuw actief.
+    p["_valves_off"] = [vid for vid in valves if vid and not any(
+        v["available"] for v in variants if _norm(v["options"].get("Ventiel", "")) == vid)]
 
 
 for _p in PRODUCTS:
@@ -200,7 +208,7 @@ T = {
     soon_tag='Binnenkort',
     soon_h='De OCG Shop opent binnenkort',
     soon_p='Je kan alles al bekijken; bestellen kan zodra de shop open is. Vragen? Mail naar info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes zijn binnenkort te koop.',
+    soon_sj='Sjoepapkes zijn binnenkort te koop.', valve_off='Nu niet beschikbaar',
     soon_pk='Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.',
     soon_btn='Binnenkort te koop',
     gt_p_soon='Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG Shop; OCG-merchandise volgt later.',
@@ -351,7 +359,7 @@ T = {
     soon_tag='Coming soon',
     soon_h='The OCG Shop opens soon',
     soon_p='You can already browse everything; ordering opens when the shop does. Questions? Email info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes will be on sale soon.',
+    soon_sj='Sjoepapkes will be on sale soon.', valve_off='Currently unavailable',
     soon_pk='Ambassador packages go on sale once the new version of the OCG app is out.',
     soon_btn='Coming soon',
     gt_p_soon='3D-printed valve caps: jerseys in Belgian colours, smileys and more. Coming soon to the OCG Shop; OCG merchandise will follow later.',
@@ -498,7 +506,7 @@ T = {
     soon_tag='Bientôt',
     soon_h='La boutique OCG ouvre bientôt',
     soon_p='Vous pouvez déjà tout consulter ; les commandes ouvriront avec la boutique. Des questions ? Écrivez à info@opencyclinggroup.com.',
-    soon_sj='Les Sjoepapkes seront bientôt en vente.',
+    soon_sj='Les Sjoepapkes seront bientôt en vente.', valve_off='Indisponible pour le moment',
     soon_pk="Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.",
     soon_btn='Bientôt en vente',
     gt_p_soon='Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.',
@@ -723,7 +731,7 @@ def shop_data(lang):
     }
     for p in PRODUCTS:
         if not p.get("op_maat"):
-            data["products"][p["id"]].update(variants=p["_variants"], modelAttr=p["_model_attr"])
+            data["products"][p["id"]].update(variants=p["_variants"], modelAttr=p["_model_attr"], valvesOff=p["_valves_off"])
     for p in PAKKETTEN:
         data["products"][p["id"]] = {
             "kind": "pakket", "name": p["kaart_naam"][lang], "sub": p["kort"][lang], "img": "assets/img/pakket.svg",
@@ -1000,9 +1008,12 @@ def esc(x):
     return html.escape(x, quote=True)
 
 
-def valve_chips(lang):
+def valve_chips(lang, on, off=()):
+    t = T[lang]
     return '<div class="valves">' + "".join(
-        f'<span class="vt" style="--c:{v["kleur"]}">{v["naam"][lang]}</span>' for v in VALVES) + "</div>"
+        f'<span class="vt off" style="--c:{v["kleur"]}" title="{esc(t["valve_off"])}">{v["naam"][lang]}'
+        f'<span class="sr-only"> ({t["valve_off"]})</span></span>' if v["id"] in off else
+        f'<span class="vt" style="--c:{v["kleur"]}">{v["naam"][lang]}</span>' for v in VALVES if v["id"] in on) + "</div>"
 
 
 def unit(t, n):
@@ -1032,7 +1043,7 @@ def goodies(lang):
             href = page_file(pr["pagina"], lang)
             cards += (f'<article class="shop-card"><div class="img">{img}</div>'
                       f'<div class="body"><h3><a class="stretch" href="{href}">{name}</a></h3>'
-                      f'<p class="sub">{pr["kort"][lang]}</p>{valve_chips(lang)}'
+                      f'<p class="sub">{pr["kort"][lang]}</p>{valve_chips(lang, pr["_valves"], pr["_valves_off"])}'
                       f'<div class="row"><span class="price">{money(pr["prijs"], lang)} <small>{t["per_unit"]}</small></span>'
                       f'{add_or_soon(OPEN_SJ, t)}</div></div></article>')
     merch_mail = f'mailto:{MAIL}?subject={t["shop_subject"].replace(" ", "%20")}'
@@ -1200,10 +1211,15 @@ def product(pr):
             sub = money(c, lang) if n == 1 else f'{money(c, lang, short=True)} · {money(c // n, lang, short=True)} {t["per_piece"]}'
             tiles += (f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="pack" value="{n}"{" checked" if k == 0 else ""}>'
                       f'<b>{n} {unit(t, n)}</b><span>{sub}</span></label>')
+        off = pr["_valves_off"]
+        shown = [v for v in VALVES if v["id"] in pr["_valves"]]
+        first = next((v["id"] for v in shown if v["id"] not in off), None)
         valves = "".join(
-            f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="valve" value="{v["id"]}"{" checked" if k == 0 else ""}>'
-            f'<span class="dot" style="--c:{v["kleur"]}"></span><span><b>{v["naam"][lang]}</b><span>{v["sub"][lang]}</span></span></label>'
-            for k, v in enumerate(VALVES))
+            f'<label class="tile{" on" if v["id"] == first else ""}{" off" if v["id"] in off else ""}">'
+            f'<input type="radio" name="valve" value="{v["id"]}"{" checked" if v["id"] == first else ""}{" disabled" if v["id"] in off else ""}>'
+            f'<span class="dot" style="--c:{v["kleur"]}"></span><span><b>{v["naam"][lang]}</b>'
+            f'<span>{t["valve_off"] if v["id"] in off else v["sub"][lang]}</span></span></label>'
+            for v in shown)
         models = ""
         if pr.get("modellen"):
             sw = ""
