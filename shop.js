@@ -100,6 +100,32 @@
     return e;
   }
 
+  // ---------------------------------------------------------------- voorraad
+  // AV[variant-id] = { a: te koop, q: aantal op voorraad (null = onbekend of niet bijgehouden) }.
+  // Eerst de stand van de build; liveStock() vraagt bij het laden de actuele stand aan Shopify.
+  var AV = {};
+  Object.keys(D.products).forEach(function (k) {
+    var av = D.products[k].avail || {};
+    Object.keys(av).forEach(function (id) { AV[id] = { a: av[id], q: null }; });
+  });
+  function vid(p, v, m) { return p && p.variants ? p.variants[(v || '') + '|' + (m || '')] : null; }
+  function isOn(p, v, m) {
+    var id = vid(p, v, m);
+    if (!id) return false;
+    var a = AV[id];
+    return !a || a.a !== false;
+  }
+  // Is er van dit ventiel minstens één model te koop?
+  function valveOn(p, v) {
+    var ms = Object.keys(p.models || {});
+    return ms.length ? ms.some(function (m) { return isOn(p, v, m); }) : isOn(p, v, '');
+  }
+  // Hoeveel mag er maximaal in het mandje: de voorraad als Shopify die bijhoudt, anders MAX_QTY.
+  function maxFor(p, v, m) {
+    var a = AV[vid(p, v, m)];
+    return a && a.q != null && a.q > 0 ? Math.min(MAX_QTY, a.q) : MAX_QTY;
+  }
+
   // ---------------------------------------------------------------- opslag
   function load() {
     var raw;
@@ -108,7 +134,7 @@
     // Enkel geldige regels houden (een product of model kan intussen verdwenen zijn).
     return raw.filter(function (l) {
       var p = l && D.products[l.p];
-      return p && (p.kind === 'pakket' ? !l.v : D.valves[l.v] && p.variants[l.v + '|' + (l.m || '')] && (p.valvesOff || []).indexOf(l.v) < 0) && (!l.m || p.models[l.m]) && l.q > 0;
+      return p && (p.kind === 'pakket' ? !l.v : D.valves[l.v] && p.variants[l.v + '|' + (l.m || '')]) && (!l.m || p.models[l.m]) && l.q > 0;
     }).map(function (l) { return { p: l.p, v: l.v, m: l.m || '', q: Math.min(MAX_QTY, Math.floor(l.q)) }; });
   }
   function save(lines) {
@@ -119,14 +145,15 @@
 
   function add(p, v, m, q) {
     var hit = lines.filter(function (l) { return l.p === p && l.v === v && l.m === m; })[0];
-    if (hit) hit.q = Math.min(MAX_QTY, hit.q + q);
-    else lines.push({ p: p, v: v, m: m, q: Math.min(MAX_QTY, q) });
+    var max = maxFor(D.products[p], v, m);
+    if (hit) hit.q = Math.min(max, hit.q + q);
+    else lines.push({ p: p, v: v, m: m, q: Math.min(max, q) });
     save(lines);
     render();
   }
   function setQty(i, q) {
     if (q <= 0) lines.splice(i, 1);
-    else lines[i].q = Math.min(MAX_QTY, q);
+    else lines[i].q = Math.min(maxFor(D.products[lines[i].p], lines[i].v, lines[i].m), q);
     save(lines);
     render();
   }
@@ -240,7 +267,8 @@
   function open() {
     if (!drawer.hidden) return;
     lastFocus = document.activeElement;
-    $('[data-cart-msg]').textContent = '';
+    $('[data-cart-msg]').textContent = stockNote;  // melding van de voorraadcheck blijft staan tot het mandje open was
+    stockNote = '';
     drawer.hidden = false;
     shade.hidden = false;
     document.documentElement.classList.add('cart-open');
@@ -272,6 +300,46 @@
       else if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
     }
   });
+  // ---------------------------------------------------------------- live voorraad uit Shopify
+  var onStock = [];
+  var stockNote = '';  // pagina's haken hier in (productpagina, shopkaarten)
+  // Regels die niet (meer) te koop zijn eruit, te grote aantallen terug naar de voorraad. Geeft de melding terug.
+  function prune() {
+    var notes = [];
+    lines = lines.filter(function (l) {
+      var p = D.products[l.p];
+      var name = p.name + (l.m && p.models[l.m] ? ' ' + p.models[l.m] : '');
+      if (!isOn(p, l.v, l.m)) { notes.push(fill(T.cart_gone, { p: name })); return false; }
+      var max = maxFor(p, l.v, l.m);
+      if (l.q > max) { l.q = max; notes.push(fill(T.stock_max, { p: name, n: max })); }
+      return true;
+    });
+    save(lines);
+    render();
+    return notes.join(' ');
+  }
+  function liveStock() {
+    var ids = Object.keys(AV);
+    if (!D.sf || !ids.length) return Promise.resolve(false);
+    var q = 'query($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id availableForSale quantityAvailable } } }';
+    var parts = [];
+    for (var i = 0; i < ids.length; i += 100) {
+      parts.push(sf(q, { ids: ids.slice(i, i + 100).map(function (id) { return 'gid://shopify/ProductVariant/' + id; }) }));
+    }
+    return Promise.all(parts).then(function (res) {
+      res.forEach(function (r) {
+        ((r && r.data && r.data.nodes) || []).forEach(function (n) {
+          if (!n || !n.id) return;
+          AV[n.id.split('/').pop()] = { a: !!n.availableForSale, q: typeof n.quantityAvailable === 'number' ? n.quantityAvailable : null };
+        });
+      });
+      var note = prune();
+      if (note) { stockNote = note; $('[data-cart-msg]').textContent = note; }
+      onStock.forEach(function (f) { f(); });
+      return true;
+    }).catch(function () { return false; /* geen verbinding: de stand van de build blijft gelden */ });
+  }
+
   // ---------------------------------------------------------------- afrekenen via Shopify
   var SF_KEY = 'ocg-cart-sf';
   function sf(query, variables) {
@@ -311,7 +379,7 @@
     return { lines: out, buyerIdentity: { countryCode: 'BE' }, attributes: attrs };
   }
   var CART_CREATE = 'mutation($input: CartInput!, $lang: LanguageCode!) @inContext(country: BE, language: $lang) ' +
-    '{ cartCreate(input: $input) { cart { id checkoutUrl } userErrors { field message } } }';
+    '{ cartCreate(input: $input) { cart { id checkoutUrl totalQuantity } userErrors { field message } warnings { code } } }';
   $('[data-cart-checkout]').addEventListener('click', function () {
     var btn = this, msg = $('[data-cart-msg]');
     if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
@@ -327,6 +395,14 @@
     sf(CART_CREATE, { input: input, lang: D.lang.toUpperCase() }).then(function (res) {
       var c = res && res.data && res.data.cartCreate;
       if (!c || !c.cart || (c.userErrors && c.userErrors.length)) throw new Error('cartCreate');
+      var want = input.lines.reduce(function (n, l) { return n + l.quantity; }, 0);
+      if (c.cart.totalQuantity !== want || (c.warnings && c.warnings.length)) {
+        // Voorraad veranderd sinds het laden: stand ophalen, mandje bijwerken, klant laten kijken.
+        return liveStock().then(function () {
+          btn.disabled = false;
+          if (!msg.textContent || msg.textContent === T.checkout_busy) msg.textContent = T.checkout_err;
+        });
+      }
       try { localStorage.setItem(SF_KEY, c.cart.id); } catch (e) { /* privévenster */ }
       window.location.href = c.cart.checkoutUrl;
     }).catch(function () {
@@ -374,7 +450,57 @@
     var main = document.querySelector('[data-pdp-main]');
     var modelName = form.querySelector('[data-model-name]');
 
-    function clampQty(n) { n = parseInt(n, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(MAX_QTY, n)); }
+    var P = D.products[form.getAttribute('data-product')];
+    var curMax = MAX_QTY;
+    function clampQty(n) { n = parseInt(n, 10); return isNaN(n) ? 1 : Math.max(1, Math.min(curMax, n)); }
+    // Voorraad op de pagina tonen: ventielen en modellen zonder voorraad grijs, koopknop uit,
+    // en een "laat me weten"-mail voor wat er (nog) niet is. Draait bij het laden, na de live check en bij elke keuze.
+    function refreshPdp() {
+      if (!P || form.hasAttribute('data-closed')) return;
+      var vRadios = [].slice.call(form.querySelectorAll('input[name="valve"]'));
+      vRadios.forEach(function (r) {
+        var on = valveOn(P, r.value), sub = r.parentNode.querySelector('[data-sub]');
+        r.disabled = !on;
+        r.parentNode.classList.toggle('off', !on);
+        if (sub) sub.textContent = on ? sub.getAttribute('data-sub') : T.valve_off;
+      });
+      var vSel = form.querySelector('input[name="valve"]:checked');
+      if ((!vSel || vSel.disabled) && vRadios.length) {
+        var first = vRadios.filter(function (r) { return !r.disabled; })[0];
+        vRadios.forEach(function (r) { r.checked = r === first; });
+        vSel = first || null;
+        syncOn('valve');
+      }
+      var v = vSel ? vSel.value : (vRadios[0] ? vRadios[0].value : '');
+      form.querySelectorAll('input[name="model"]').forEach(function (r) {
+        // Enkel per model doorstrepen als het ventiel zelf te koop is; anders zegt het ventiel het al.
+        r.parentNode.classList.toggle('off', valveOn(P, v) && !isOn(P, v, r.value));
+      });
+      var mSel = form.querySelector('input[name="model"]:checked');
+      var m = mSel ? mSel.value : '';
+      var ok = (!vRadios.length || !!vSel) && isOn(P, v, m);
+      var btn = form.querySelector('[data-add]');
+      if (btn) btn.disabled = !ok;
+      curMax = ok ? maxFor(P, v, m) : MAX_QTY;
+      if (qty) { qty.max = curMax; if (parseInt(qty.value, 10) > curMax) { qty.value = curMax; syncPack(); } }
+      var box = form.querySelector('[data-notify]');
+      if (!box) return;
+      box.textContent = '';
+      if (ok) return;
+      var vName = (D.valves[v] || {}).name || '';
+      var mName = m && P.models[m] ? P.models[m] : '';
+      var mCap = mName ? mName.charAt(0).toUpperCase() + mName.slice(1) : '';
+      var modelLevel = valveOn(P, v) && mName;
+      var pName = form.getAttribute('data-name') || P.name;
+      var who = modelLevel ? pName + ' ' + mName : pName;
+      var body = fill(T.notify_body, { p: who, v: vName }) + (P.label ? '\n\n' + P.label + ': ' + (modelLevel ? mName : '') : '');
+      var a = el('a', '', T.notify_go);
+      a.href = 'mailto:' + D.mail + '?subject=' + encodeURIComponent(fill(T.notify_subj, { p: who, v: vName })) + '&body=' + encodeURIComponent(body);
+      var para = el('p', 'notify', (modelLevel ? fill(T.notify_model, { m: mCap }) : fill(T.notify_txt, { v: vName })) + ' ');
+      para.appendChild(a);
+      box.appendChild(para);
+    }
+    onStock.push(refreshPdp);
     // .on volgt de gekozen radio (voor browsers zonder :has()).
     function syncOn(name) {
       form.querySelectorAll('input[name="' + name + '"]').forEach(function (r) { r.parentNode.classList.toggle('on', r.checked); });
@@ -397,11 +523,12 @@
     form.addEventListener('change', function (e) {
       var t = e.target;
       if (t.name === 'pack') { qty.value = t.value; syncOn('pack'); }
-      if (t.name === 'valve') syncOn('valve');
+      if (t.name === 'valve') { syncOn('valve'); refreshPdp(); }
       if (t.name === 'model') {
         syncOn('model');
         if (modelName) modelName.textContent = t.getAttribute('data-name');
         showPhoto(t.getAttribute('data-src'));
+        refreshPdp();
       }
       if (t.name === 'qty') { qty.value = clampQty(qty.value); syncPack(); }
     });
@@ -419,6 +546,8 @@
       e.preventDefault();
       var v = form.querySelector('input[name="valve"]:checked');
       var m = form.querySelector('input[name="model"]:checked');
+      var b = form.querySelector('[data-add]');
+      if (b && b.disabled) return;
       add(form.getAttribute('data-product'), v ? v.value : '', m ? m.value : '', clampQty(qty.value));
       open();
     });
@@ -438,5 +567,29 @@
     });
   });
 
+  // ---------------------------------------------------------------- shopkaarten: ventielen en "niet beschikbaar" volgen de voorraad
+  function refreshCards() {
+    document.querySelectorAll('[data-card]').forEach(function (card) {
+      var P = D.products[card.getAttribute('data-card')];
+      if (!P) return;
+      var any = false;
+      card.querySelectorAll('.vt[data-v]').forEach(function (c) {
+        var on = valveOn(P, c.getAttribute('data-v'));
+        any = any || on;
+        c.classList.toggle('off', !on);
+        var sr = c.querySelector('.sr-only');
+        if (on) { c.removeAttribute('title'); if (sr) sr.remove(); }
+        else if (!sr) { c.title = T.valve_off; c.appendChild(el('span', 'sr-only', ' (' + T.valve_off + ')')); }
+      });
+      var tag = card.querySelector('[data-none]');
+      if (tag) tag.hidden = any;
+      var plus = card.querySelector('.add');
+      if (plus && tag) plus.hidden = !any;
+    });
+  }
+  onStock.push(refreshCards);
+
   render();
+  onStock.forEach(function (f) { f(); });
+  liveStock();
 })();

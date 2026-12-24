@@ -146,6 +146,8 @@ def shopify_link(p, with_valves):
                 print(f"  prijs uit Shopify: {p['id']}: {p.get('prijs')} -> {cents}")
                 p["prijs"] = cents
     p["_variants"] = link
+    # Beschikbaarheid bij de build: enkel terugval. shop.js vraagt bij het laden de actuele stand aan Shopify.
+    p["_avail"] = {str(v["id"]): bool(v["available"]) for v in variants if v["id"] in link.values()}
     p["_model_attr"] = model_attr
     p["_valves"] = [v for v in valves if v]
     # Ventiel "bevroren": geen enkele variant met dat ventiel is te koop in Shopify (niet op voorraad, verkoop stopt).
@@ -261,7 +263,7 @@ T = {
     soon_tag='Binnenkort',
     soon_h='De OCG Shop opent binnenkort',
     soon_p='Je kan alles al bekijken; bestellen kan zodra de shop open is. Vragen? Mail naar info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes zijn binnenkort te koop.', valve_off='Nog niet beschikbaar', notify_txt='{v} is er nog niet.', notify_go='Laat me weten wanneer het er is', notify_subj='Laat me weten: {p} voor {v}', notify_body='Laat me weten wanneer {p} voor {v}-ventielen er zijn.',
+    soon_sj='Sjoepapkes zijn binnenkort te koop.', valve_off='Nog niet beschikbaar', notify_txt='{v} is er nog niet.', notify_model='{m} is er nog niet.', cart_gone='{p} is niet beschikbaar en is uit je mandje gehaald.', stock_max='{p}: nog {n} op voorraad.', notify_go='Laat me weten wanneer het er is', notify_subj='Laat me weten: {p} voor {v}', notify_body='Laat me weten wanneer {p} voor {v}-ventielen er zijn.',
     soon_pk='Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.',
     soon_btn='Binnenkort te koop',
     gt_p_soon='Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Binnenkort te koop in de OCG Shop; OCG-merchandise volgt later.',
@@ -412,7 +414,7 @@ T = {
     soon_tag='Coming soon',
     soon_h='The OCG Shop opens soon',
     soon_p='You can already browse everything; ordering opens when the shop does. Questions? Email info@opencyclinggroup.com.',
-    soon_sj='Sjoepapkes will be on sale soon.', valve_off='Not yet available', notify_txt='{v} is not available yet.', notify_go='Notify me when it is ready', notify_subj='Let me know: {p} for {v}', notify_body='Please let me know when {p} for {v} valves are available.',
+    soon_sj='Sjoepapkes will be on sale soon.', valve_off='Not yet available', notify_txt='{v} is not available yet.', notify_model='{m} is not available yet.', cart_gone='{p} is not available and was removed from your basket.', stock_max='{p}: only {n} left.', notify_go='Notify me when it is ready', notify_subj='Let me know: {p} for {v}', notify_body='Please let me know when {p} for {v} valves are available.',
     soon_pk='Ambassador packages go on sale once the new version of the OCG app is out.',
     soon_btn='Coming soon',
     gt_p_soon='3D-printed valve caps: jerseys in Belgian colours, smileys and more. Coming soon to the OCG Shop; OCG merchandise will follow later.',
@@ -559,7 +561,7 @@ T = {
     soon_tag='Bientôt',
     soon_h='La boutique OCG ouvre bientôt',
     soon_p='Vous pouvez déjà tout consulter ; les commandes ouvriront avec la boutique. Des questions ? Écrivez à info@opencyclinggroup.com.',
-    soon_sj='Les Sjoepapkes seront bientôt en vente.', valve_off='Pas encore disponible', notify_txt='{v} n\'est pas encore disponible.', notify_go='Prévenez-moi quand ce sera prêt', notify_subj='Prévenez-moi : {p} pour {v}', notify_body='Prévenez-moi quand {p} pour valves {v} sera disponible.',
+    soon_sj='Les Sjoepapkes seront bientôt en vente.', valve_off='Pas encore disponible', notify_txt='{v} n\'est pas encore disponible.', notify_model='{m} n\'est pas encore disponible.', cart_gone="{p} n'est pas disponible et a été retiré de votre panier.", stock_max='{p} : plus que {n} en stock.', notify_go='Prévenez-moi quand ce sera prêt', notify_subj='Prévenez-moi : {p} pour {v}', notify_body='Prévenez-moi quand {p} pour valves {v} sera disponible.',
     soon_pk="Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.",
     soon_btn='Bientôt en vente',
     gt_p_soon='Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Bientôt en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.',
@@ -769,7 +771,8 @@ def shop_data(lang):
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
-            "checkout_busy", "checkout_err", "vat_err", "consent_err"]
+            "checkout_busy", "checkout_err", "vat_err", "consent_err",
+            "valve_off", "notify_txt", "notify_model", "notify_go", "notify_subj", "notify_body", "cart_gone", "stock_max"]
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
@@ -781,17 +784,19 @@ def shop_data(lang):
         "t": {k: t[k] for k in keys},
         # Shopify Storefront API (publiek token): shop.js maakt er bij "Afrekenen" een cart mee aan.
         "sf": SHOPIFY["storefront"],
+        "mail": MAIL,
     }
     for p in PRODUCTS:
         if not p.get("op_maat"):
-            data["products"][p["id"]].update(variants=p["_variants"], modelAttr=p["_model_attr"], valvesOff=p["_valves_off"])
+            data["products"][p["id"]].update(variants=p["_variants"], modelAttr=p["_model_attr"], valvesOff=p["_valves_off"],
+                                             avail=p["_avail"], label=(p.get("model_label") or {}).get(lang, ""))
     for p in PAKKETTEN:
         data["products"][p["id"]] = {
             "kind": "pakket", "name": p["kaart_naam"][lang], "sub": p["kort"][lang], "img": "assets/img/pakket.svg",
             "url": page_file(p["pagina"], lang), "price": p["prijs"],
             "models": {m["id"]: m["naam"][lang] for m in p.get("modellen", [])},
             "prices": {m["id"]: m["prijs"] for m in p.get("modellen", [])},
-            "variants": p["_variants"], "modelAttr": p["_model_attr"]}
+            "variants": p["_variants"], "modelAttr": p["_model_attr"], "avail": p["_avail"]}
     # Niet-uitvoerbare JSON-blok (geen inline script); "</" ontsnappen zodat de blok niet vroegtijdig sluit.
     return '<script type="application/json" id="shop-data">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -1121,9 +1126,9 @@ def esc(x):
 def valve_chips(lang, on, off=()):
     t = T[lang]
     return '<div class="valves">' + "".join(
-        f'<span class="vt off" style="--c:{v["kleur"]}" title="{esc(t["valve_off"])}">{v["naam"][lang]}'
+        f'<span class="vt off" data-v="{v["id"]}" style="--c:{v["kleur"]}" title="{esc(t["valve_off"])}">{v["naam"][lang]}'
         f'<span class="sr-only"> ({t["valve_off"]})</span></span>' if v["id"] in off else
-        f'<span class="vt" style="--c:{v["kleur"]}">{v["naam"][lang]}</span>' for v in VALVES if v["id"] in on) + "</div>"
+        f'<span class="vt" data-v="{v["id"]}" style="--c:{v["kleur"]}">{v["naam"][lang]}</span>' for v in VALVES if v["id"] in on) + "</div>"
 
 
 def unit(t, n):
@@ -1151,11 +1156,13 @@ def goodies(lang):
                       f'<div class="row"><span class="price"><small>{t["on_request"]}</small></span><span class="add" aria-hidden="true">{ICON["arrow"]}</span></div></div></article>')
         else:
             href = page_file(pr["pagina"], lang)
-            cards += (f'<article class="shop-card"><div class="img">{img}</div>'
+            none = OPEN_SJ and set(pr["_valves"]) <= set(pr["_valves_off"])
+            tag = (f'<span class="soon-tag" data-none{"" if none else " hidden"}>{t["valve_off"]}</span>' if OPEN_SJ else "")
+            cards += (f'<article class="shop-card" data-card="{pr["id"]}"><div class="img">{img}</div>'
                       f'<div class="body"><h3><a class="stretch" href="{href}">{name}</a></h3>'
                       f'<p class="sub">{pr["kort"][lang]}</p>{valve_chips(lang, pr["_valves"], pr["_valves_off"])}'
                       f'<div class="row"><span class="price">{money(pr["prijs"], lang)} <small>{t["per_unit"]}</small></span>'
-                      f'{add_or_soon(OPEN_SJ, t)}</div></div></article>')
+                      f'{tag}{add_or_soon(OPEN_SJ, t).replace(" aria-hidden", " hidden aria-hidden", 1) if none else add_or_soon(OPEN_SJ, t)}</div></div></article>')
     merch_mail = f'mailto:{MAIL}?subject={t["shop_subject"].replace(" ", "%20")}'
     return head(t, t["g_title"], t["g_desc"], "goodies", lang) + nav(t, "goodies", lang) + f'''
 <main>
@@ -1165,7 +1172,7 @@ def goodies(lang):
     <h1>{t['g_h1']}</h1>
     <p class="lead">{t['g_lead']}</p>
     <div class="perks">{perks}</div>
-    {"" if OPEN_SJ and OPEN_PK else f'<div class="soon-banner"><strong>{t["soon_h"]}</strong><span>{t["soon_p"]}</span></div>'}
+    {"" if OPEN_ANY else f'<div class="soon-banner"><strong>{t["soon_h"]}</strong><span>{t["soon_p"]}</span></div>'}
   </div>
 </section>
 
@@ -1223,7 +1230,7 @@ def buy_block(is_open, t, note):
     if is_open:
         return f'''<div class="buy">
           <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
-          <button type="submit" class="btn btn-yellow">{ICON['bag']}{t['add_btn']}</button>
+          <button type="submit" class="btn btn-yellow" data-add>{ICON['bag']}{t['add_btn']}</button>
         </div>'''
     return f'''<input type="hidden" name="qty" value="1">
         <div class="buy"><button type="button" class="btn btn-soon" disabled>{t['soon_btn']}</button></div>
@@ -1328,7 +1335,7 @@ def product(pr):
             f'<label class="tile{" on" if v["id"] == first else ""}{" off" if v["id"] in off else ""}">'
             f'<input type="radio" name="valve" value="{v["id"]}"{" checked" if v["id"] == first else ""}{" disabled" if v["id"] in off else ""}>'
             f'<span class="dot" style="--c:{v["kleur"]}"></span><span><b>{v["naam"][lang]}</b>'
-            f'<span>{t["valve_off"] if v["id"] in off else v["sub"][lang]}</span></span></label>'
+            f'<span data-sub="{esc(v["sub"][lang])}">{t["valve_off"] if v["id"] in off else v["sub"][lang]}</span></span></label>'
             for v in shown)
         # Bevroren ventiel: geen pre-bestelling, wel een mail "laat me weten" naar info@ (geen formulier, geen opslag).
         notify = ""
@@ -1369,9 +1376,9 @@ def product(pr):
       <h1>{name}</h1>
       <p class="lead">{pr['lang'][lang]}</p>
       <p class="big">{money(pr['prijs'], lang)}</p>
-      <form class="buy-form" data-product="{pr['id']}"{"" if OPEN_SJ else " data-closed"}>
+      <form class="buy-form" data-product="{pr['id']}" data-name="{esc(name)}"{"" if OPEN_SJ else " data-closed"}>
         <fieldset><legend class="lbl">{t['qty_lbl']}</legend><div class="tiles">{tiles}</div></fieldset>
-        <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div>{notify}</fieldset>
+        <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div><div data-notify aria-live="polite">{notify}</div></fieldset>
         {models}
         {buy_block(OPEN_SJ, t, t['soon_sj'])}
       </form>

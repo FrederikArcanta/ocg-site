@@ -1,6 +1,6 @@
 {
  "_uitleg": "Gegenereerd door _build/shopify_sync.py; niet met de hand aanpassen.",
- "opgehaald": "2026-12-24T12:37:18Z",
+ "opgehaald": "2026-12-24T12:52:51Z",
  "storefront": {
   "url": "https://ik50vk-n0.myshopify.com/api/2026-10/graphql.json",
   "token": "03fbca6ed0ad27887179c635e82f6b3c"
@@ -10,7 +10,7 @@
    {
     "id": "68684557582667",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta"
     },
@@ -21,7 +21,7 @@
    {
     "id": "68684558893387",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Kleur": "rood"
@@ -31,7 +31,7 @@
    {
     "id": "68684558926155",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Kleur": "lichtblauw"
@@ -41,7 +41,7 @@
    {
     "id": "68684558958923",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Kleur": "groen"
@@ -51,7 +51,7 @@
    {
     "id": "68684558991691",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Kleur": "geel"
@@ -61,7 +61,7 @@
    {
     "id": "68684559024459",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Kleur": "donkerblauw"
@@ -123,7 +123,7 @@
    {
     "id": "68684560695627",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Model": "knipoog"
@@ -143,7 +143,7 @@
    {
     "id": "68740818501963",
     "cents": 750,
-    "available": true,
+    "available": false,
     "options": {
      "Ventiel": "Presta",
      "Model": "tong uit"

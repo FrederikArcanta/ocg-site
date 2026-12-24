@@ -363,6 +363,10 @@ section.shop { padding-top: 44px; }
 .valve-tiles .tile { display: flex; align-items: center; gap: 12px; }
 .tile.off { opacity: .45; cursor: not-allowed; background: #f6f7fa; }
 .vt.off { opacity: .45; text-decoration: line-through; }
+.sw.off img { opacity: .4; filter: grayscale(1); }
+.sw.off { position: relative; }
+.sw.off::after { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; border-top: 2px solid var(--muted); transform: rotate(-35deg); }
+.buy .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
 .notify { margin: 8px 0 0; font-size: .86rem; color: var(--muted); }
 .notify a { color: var(--navy); font-weight: 700; }
 .valve-tiles .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
@@ -472,3 +476,5 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12)
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+.shop-card .add[hidden], .shop-card .soon-tag[hidden] { display: none; }
