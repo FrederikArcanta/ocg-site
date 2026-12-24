@@ -182,11 +182,16 @@ def tier_price(n):
     return n * unit_price(n)
 
 
+# Klantaccount bij Shopify (nieuwe klantaccounts): stuurt door naar shopify.com/…/account in de taal van de bezoeker.
+ACCOUNT_URL = "https://shop.opencyclinggroup.com/account"
+
+
 def page_file(page, lang):
     return f"{page}{SUFFIX[lang]}.html"
 
 
 ICON = {
+    "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     "key": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
     "route": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
@@ -258,7 +263,7 @@ T = {
     per_unit="/ stuk", on_request="Prijs op aanvraag", custom_pill="Op maat", card_go="Bekijk {}", custom_go="Vraag een prijs voor {}",
     merch_eyebrow="Merchandise", merch_h2="OCG-merchandise", merch_lead="Een kleine lijn met het OCG-logo. We laten het weten zodra ze er is.",
     merch_card_h="Binnenkort", merch_card_p="Wil je als eerste weten wanneer ze er is?", shop_btn="Hou me op de hoogte", shop_subject="OCG-merchandise",
-    b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vink bij het afrekenen \"Bestellen als bedrijf\" aan en vul je btw- of ondernemingsnummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
+    b2b_h="Bestellen voor een club of bedrijf?", b2b_p="Vul bij het afrekenen de naam van je bedrijf of club en je btw-nummer in. Je krijgt een factuur op naam van je organisatie.", b2b_btn="Meer over clubs",
     # ambassadeurspakketten (22/12)
     # binnenkort-stand (22/12)
     soon_tag='Binnenkort',
@@ -279,7 +284,7 @@ T = {
     facts=["Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Inbegrepen",
-    total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.",
+    total="Totaal (incl. btw)", biz_note="Bestel je als bedrijf of club? Vul bij het afrekenen de naam en je btw-nummer in.", account="Mijn account",
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} per dopje", hint_ship="", hint_best="{p} per dopje, de laagste prijs.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
@@ -409,7 +414,7 @@ T = {
     per_unit="/ each", on_request="Price on request", custom_pill="Custom", card_go="View {}", custom_go="Ask for a price for {}",
     merch_eyebrow="Merchandise", merch_h2="OCG merchandise", merch_lead="A small line with the OCG logo. We'll let you know as soon as it's ready.",
     merch_card_h="Coming soon", merch_card_p="Want to be the first to know when it's ready?", shop_btn="Keep me posted", shop_subject="OCG merchandise",
-    b2b_h="Ordering for a club or company?", b2b_p="At checkout, tick \"Order as a business\" and enter your VAT or company number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
+    b2b_h="Ordering for a club or company?", b2b_p="At checkout, enter the name of your business or club and your VAT number. You'll get an invoice in your organisation's name.", b2b_btn="More about clubs",
     # ambassadeurspakketten (22/12)
     # binnenkort-stand (22/12)
     soon_tag='Coming soon',
@@ -428,7 +433,7 @@ T = {
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Included",
-    total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.",
+    total="Total (incl. VAT)", biz_note="Ordering as a business or club? Enter its name and your VAT number at checkout.", account="My account",
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} per cap", hint_ship="", hint_best="{p} per cap, our lowest price.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
@@ -556,7 +561,7 @@ T = {
     per_unit="/ pièce", on_request="Prix sur demande", custom_pill="Sur mesure", card_go="Voir {}", custom_go="Demander un prix pour {}",
     merch_eyebrow="Merchandising", merch_h2="Merchandising OCG", merch_lead="Une petite collection avec le logo OCG. Nous vous préviendrons dès qu'elle sera disponible.",
     merch_card_h="Bientôt", merch_card_p="Envie d'être le premier informé ?", shop_btn="Tenez-moi au courant", shop_subject="Merchandising OCG",
-    b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, cochez « Commander en tant qu'entreprise » et indiquez votre numéro de TVA ou d'entreprise. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
+    b2b_h="Vous commandez pour un club ou une entreprise ?", b2b_p="Au moment de payer, indiquez le nom de votre entreprise ou club et votre numéro de TVA. Vous recevrez une facture au nom de votre organisation.", b2b_btn="En savoir plus sur les clubs",
     # ambassadeurspakketten (22/12)
     # binnenkort-stand (22/12)
     soon_tag='Bientôt',
@@ -575,7 +580,7 @@ T = {
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Incluse",
-    total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.",
+    total="Total (TVA comprise)", biz_note="Vous commandez pour une entreprise ou un club ? Indiquez son nom et votre numéro de TVA au moment de payer.", account="Mon compte",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} par bouchon", hint_ship="", hint_best="{p} par bouchon, notre prix le plus bas.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
@@ -753,6 +758,8 @@ def nav(t, page, lang):
         a(page_file("support", lang), t["nav_support"], "active" if page == "support" else ""),
     ]
     langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
+    # Klantaccount van Shopify (bestellingen, adressen; inloggen met een code per mail). Enkel als de shop open is.
+    acct = "" if not OPEN_ANY else f'<a class="acct-btn" href="{ACCOUNT_URL}" aria-label="{t["account"]}" title="{t["account"]}">{ICON["user"]}</a>'
     # Winkelmandje-knop op elke pagina; shop.js vult de teller en opent de lade.
     cart = "" if not OPEN_ANY else (f'<button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="{t["cart"]}">'
             f'{ICON["bag"]}<b data-cart-badge aria-hidden="true">0</b></button>')
@@ -761,7 +768,7 @@ def nav(t, page, lang):
     <a class="nav-logo" href="{home}"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links">{"".join(links)}</nav>
     <div class="lang">{langs}</div>
-    {cart}
+    {acct}{cart}
   </div>
 </header>
 '''
@@ -772,7 +779,7 @@ def shop_data(lang):
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
-            "checkout_busy", "checkout_err", "vat_err", "consent_err",
+            "checkout_busy", "checkout_err", "consent_err",
             "big_order", "valve_off", "notify_txt", "notify_model", "notify_go", "notify_subj", "notify_body", "cart_gone", "stock_max"]
     data = {
         "lang": lang,
@@ -819,8 +826,7 @@ def cart_drawer(t, lang):
     <div class="sum" data-cart-ship-row><span>{t['ship']}</span><span data-cart-ship></span></div>
     <p class="ship-eu" data-cart-ship-eu>{t['ship_eu']}</p>
     <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
-    <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
-    <div class="biz-vat" data-cart-vat-row hidden><label for="cart-vat-{lang}">{t['vat_lbl']}</label><input id="cart-vat-{lang}" data-cart-vat type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="BE0123456789"></div>
+    <p class="biz-note">{t['biz_note']}</p>
     <label class="biz consent" data-cart-consent-row hidden><input type="checkbox" data-cart-consent><span class="box" aria-hidden="true"></span><span>{t['consent']}</span></label>
     <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
     <p class="checkout-msg" data-cart-msg role="status"></p>
@@ -854,6 +860,7 @@ def footer(t, lang):
       <h4>{t['f_more']}</h4>
       <ul>
         <li><a href="{page_file('goodies', lang)}">{t['nav_goodies']}</a></li>
+        {f'<li><a href="{ACCOUNT_URL}">{t["account"]}</a></li>' if OPEN_ANY else ""}
         <li><a href="{page_file('support', lang)}">{t['nav_support']}</a></li>
         <li><a href="{page_file('nieuw', lang)}">{t['rel_nav']}</a></li>
         <li><a href="{PRIVACY[lang]}">{t['f_privacy']}</a></li>
