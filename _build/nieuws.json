@@ -3,49 +3,67 @@
   "max": 3,
   "items": [
     {
-      "id": "ipad",
-      "soort": "nieuws",
-      "vanaf": "2026-12-29",
-      "link": "appstore",
-      "nl": {"titel": "OCG op de iPad", "tekst": "OCG werkt nu ook op de iPad. Je vindt het in de App Store.", "knop": "Naar de App Store"},
-      "en": {"titel": "OCG on iPad", "tekst": "OCG now also runs on iPad. You'll find it in the App Store.", "knop": "Go to the App Store"},
-      "fr": {"titel": "OCG sur iPad", "tekst": "OCG fonctionne désormais aussi sur iPad. Vous le trouvez dans l'App Store.", "knop": "Vers l'App Store"}
-    },
-    {
-      "id": "release-1-5",
-      "soort": "nieuws",
-      "vanaf": "2026-12-26",
-      "link": "nieuw",
-      "nl": {"titel": "OCG 1.5 is er", "tekst": "Kies de soort rit, filter de Kalender rond je adres en maak sneller een rit aan.", "knop": "Wat is er nieuw"},
-      "en": {"titel": "OCG 1.5 is here", "tekst": "Choose the ride type, filter the calendar around your address and create a ride more quickly.", "knop": "What's new"},
-      "fr": {"titel": "OCG 1.5 est là", "tekst": "Choisissez le type de sortie, filtrez le calendrier autour de votre adresse et créez une sortie plus vite.", "knop": "Nouveautés"}
-    },
-    {
       "id": "tip-strava",
       "soort": "tip",
       "vanaf": "2026-12-24",
       "link": "nieuw",
-      "nl": {"titel": "Route uit Strava", "tekst": "Deel een route in Strava naar OCG en je rit wordt voor je ingevuld.", "knop": "Zo werkt het"},
-      "en": {"titel": "Routes from Strava", "tekst": "Share a route in Strava to OCG and your ride is filled in for you.", "knop": "How it works"},
-      "fr": {"titel": "Parcours depuis Strava", "tekst": "Partagez un parcours de Strava vers OCG et votre sortie est remplie pour vous.", "knop": "Comment ça marche"}
+      "nl": {
+        "titel": "Route uit Strava",
+        "tekst": "Deel een route in Strava naar OCG en je rit wordt voor je ingevuld.",
+        "knop": "Zo werkt het"
+      },
+      "en": {
+        "titel": "Routes from Strava",
+        "tekst": "Share a route in Strava to OCG and your ride is filled in for you.",
+        "knop": "How it works"
+      },
+      "fr": {
+        "titel": "Parcours depuis Strava",
+        "tekst": "Partagez un parcours de Strava vers OCG et votre sortie est remplie pour vous.",
+        "knop": "Comment ça marche"
+      }
     },
     {
       "id": "tip-vertrek",
       "soort": "tip",
       "vanaf": "2026-12-24",
       "link": "support#handleiding",
-      "nl": {"titel": "Hoe ver is het vertrek?", "tekst": "Op de ritkaart zie je hoe ver en in welke richting het vertrek ligt vanaf je adres.", "knop": "Naar de handleiding"},
-      "en": {"titel": "How far is the start?", "tekst": "The ride map shows how far away the start is from your address, and in which direction.", "knop": "Read the guide"},
-      "fr": {"titel": "À quelle distance est le départ ?", "tekst": "La carte de la sortie montre à quelle distance et dans quelle direction se trouve le départ depuis votre adresse.", "knop": "Voir le mode d'emploi"}
+      "nl": {
+        "titel": "Hoe ver is het vertrek?",
+        "tekst": "Op de ritkaart zie je hoe ver en in welke richting het vertrek ligt vanaf je adres.",
+        "knop": "Naar de handleiding"
+      },
+      "en": {
+        "titel": "How far is the start?",
+        "tekst": "The ride map shows how far away the start is from your address, and in which direction.",
+        "knop": "Read the guide"
+      },
+      "fr": {
+        "titel": "À quelle distance est le départ ?",
+        "tekst": "La carte de la sortie montre à quelle distance et dans quelle direction se trouve le départ depuis votre adresse.",
+        "knop": "Voir le mode d'emploi"
+      }
     },
     {
       "id": "tip-weer",
       "soort": "tip",
       "vanaf": "2026-12-24",
       "link": "support#handleiding",
-      "nl": {"titel": "Het weer bij vertrek", "tekst": "Bij elke rit zie je de temperatuur, de wind en de neerslag bij vertrek.", "knop": "Naar de handleiding"},
-      "en": {"titel": "Weather at the start", "tekst": "Every ride shows the temperature, wind and rain at the start.", "knop": "Read the guide"},
-      "fr": {"titel": "La météo au départ", "tekst": "Chaque sortie affiche la température, le vent et les précipitations au départ.", "knop": "Voir le mode d'emploi"}
+      "nl": {
+        "titel": "Het weer bij vertrek",
+        "tekst": "Bij elke rit zie je de temperatuur, de wind en de neerslag bij vertrek.",
+        "knop": "Naar de handleiding"
+      },
+      "en": {
+        "titel": "Weather at the start",
+        "tekst": "Every ride shows the temperature, wind and rain at the start.",
+        "knop": "Read the guide"
+      },
+      "fr": {
+        "titel": "La météo au départ",
+        "tekst": "Chaque sortie affiche la température, le vent et les précipitations au départ.",
+        "knop": "Voir le mode d'emploi"
+      }
     }
   ]
 }
