@@ -11,6 +11,7 @@ Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
 - Teksten pas je hieronder aan in T (per taal), daarna opnieuw draaien.
 - Shop: producten, prijzen en staffel staan in _build/products.json; het winkelmandje is shop.js (extern script).
 """
+import datetime
 import hashlib
 import html
 import json
@@ -918,6 +919,63 @@ def phone(src, alt, cls=""):
 
 
 # ------------------------------------------------------------------ PAGINA'S
+# Nieuwsstrook op de home (bron: _build/nieuws.json). Enkel items die op de builddatum gelden; nieuws vóór tips.
+# NIEUWS_DATUM=JJJJ-MM-DD om te zien hoe de strook er op een andere dag uitziet.
+with open(os.path.join(ROOT, "_build", "nieuws.json"), encoding="utf-8") as f:
+    NIEUWS = json.load(f)
+NIEUWS_LABEL = {"nl": ("Nieuws en tips", "Nieuw", "Tip"),
+                "en": ("News and tips", "New", "Tip"),
+                "fr": ("Nouveautés et astuces", "Nouveau", "Astuce")}
+
+
+def nieuws_items(dag=None):
+    dag = dag or os.environ.get("NIEUWS_DATUM") or datetime.date.today().isoformat()
+    geldig = [i for i in NIEUWS["items"] if i["vanaf"] <= dag and (not i.get("tot") or dag <= i["tot"])]
+    for i in geldig:
+        if i.get("soort") not in ("nieuws", "tip"):
+            raise SystemExit(f"nieuws.json: onbekende soort bij {i['id']}")
+        for lang in LANGS:
+            if not all(i.get(lang, {}).get(k) for k in ("titel", "tekst", "knop")):
+                raise SystemExit(f"nieuws.json: {i['id']} mist titel, tekst of knop in {lang}")
+    nieuws = sorted((i for i in geldig if i["soort"] == "nieuws"), key=lambda i: i["vanaf"], reverse=True)
+    tips = [i for i in geldig if i["soort"] == "tip"]
+    return (nieuws + tips)[:NIEUWS.get("max", 3)]
+
+
+def nieuws_link(link, lang):
+    if link in ("appstore", "playstore"):
+        return STORE_URL["ios" if link == "appstore" else "android"], True
+    if link.startswith("https://"):
+        return link, True
+    page, _, anchor = link.partition("#")
+    return page_file(page, lang) + (f"#{anchor}" if anchor else ""), False
+
+
+def nieuws_strip(lang):
+    items = nieuws_items()
+    if not items:
+        return ""
+    kop, lbl_new, lbl_tip = NIEUWS_LABEL[lang]
+    cards = ""
+    for i in items:
+        txt = i[lang]
+        href, extern = nieuws_link(i["link"], lang)
+        rel = ' target="_blank" rel="noopener"' if extern else ""
+        soort = "new" if i["soort"] == "nieuws" else "tip"
+        cards += (f'<a class="news-card {soort} reveal" href="{html.escape(href)}"{rel}>'
+                  f'<span class="news-tag">{lbl_new if soort == "new" else lbl_tip}</span>'
+                  f'<h3>{html.escape(txt["titel"])}</h3><p>{html.escape(txt["tekst"])}</p>'
+                  f'<span class="news-go">{html.escape(txt["knop"])}{ICON["arrow"]}</span></a>')
+    return f'''
+<section class="news-wrap" aria-labelledby="news-h-{lang}">
+  <div class="wrap">
+    <p class="eyebrow" id="news-h-{lang}">{kop}</p>
+    <div class="news-grid">{cards}</div>
+  </div>
+</section>
+'''
+
+
 def home(lang):
     t = T[lang]
     support = page_file("support", lang)
@@ -967,7 +1025,7 @@ def home(lang):
     </div>
   </div>
 </section>
-
+{nieuws_strip(lang)}
 <section class="shop-strip-wrap" aria-label="{t['ss_eyebrow']}">
   <div class="wrap">
     <a class="shop-strip reveal" href="{page_file('goodies', lang)}">
