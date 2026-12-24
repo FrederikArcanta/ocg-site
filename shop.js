@@ -20,8 +20,11 @@
   var MAX_QTY = 99;
 
   // ---------------------------------------------------------------- rekenregels (zonder DOM, ook in Node te testen)
-  function priceFor(n, staffel) {
-    var total = 0;
+  // Boven cap (staffelMax, 20) de gewone prijs per stuk: zo staan de kortingen in Shopify.
+  function priceFor(n, staffel, cap) {
+    var rest = cap && n > cap ? n - cap : 0, single = staffel[staffel.length - 1][1];
+    n -= rest;
+    var total = rest * single;
     for (var i = 0; i < staffel.length; i++) {
       var size = staffel[i][0], price = staffel[i][1];
       total += Math.floor(n / size) * price;
@@ -32,7 +35,7 @@
 
   function linePrice(l, p) { return p.prices && l.m && p.prices[l.m] != null ? p.prices[l.m] : p.price; }
 
-  function totals(lines, products, staffel, verzending) {
+  function totals(lines, products, staffel, verzending, cap) {
     var count = 0, list = 0, pkt = 0, pktCount = 0;
     lines.forEach(function (l) {
       var p = products[l.p];
@@ -41,7 +44,7 @@
       count += l.q;
       list += l.q * p.price;
     });
-    var sub = priceFor(count, staffel);
+    var sub = priceFor(count, staffel, cap);
     // Gratis verzending op het hele bedrag, pakketten inbegrepen: zo rekent Shopify (getest 22/12, 1 dopje + Seats 50).
     var ship = count === 0 ? 0 : (sub + pkt >= verzending.gratis_vanaf ? 0 : verzending.kost);
     // count = Sjoepapkes (staffel, verzending); all = alles in het mandje (badge).
@@ -50,11 +53,11 @@
   }
 
   // Volgende staffelstap: naar het volgende 5-tal, of bij één los dopje naar het volgende 2-tal.
-  function nextStep(count, staffel) {
+  function nextStep(count, staffel, cap) {
     var r = count % 5;
-    if (count === 0 || r === 0) return null;
+    if (count === 0 || r === 0 || (cap && count >= cap)) return null;
     var k = r === 1 ? 1 : 5 - r;
-    return { k: k, n: count + k, price: priceFor(count + k, staffel) };
+    return { k: k, n: count + k, price: priceFor(count + k, staffel, cap) };
   }
 
   // Btw-nummer: Belgisch met controle (mod 97), anders een EU-vorm (landcode + 2 tot 12 tekens).
@@ -120,11 +123,9 @@
     var ms = Object.keys(p.models || {});
     return ms.length ? ms.some(function (m) { return isOn(p, v, m); }) : isOn(p, v, '');
   }
-  // Hoeveel mag er maximaal in het mandje: de voorraad als Shopify die bijhoudt, anders MAX_QTY.
-  function maxFor(p, v, m) {
-    var a = AV[vid(p, v, m)];
-    return a && a.q != null && a.q > 0 ? Math.min(MAX_QTY, a.q) : MAX_QTY;
-  }
+  // Geen eigen bovengrens op de voorraad: wat op bestelling geprint wordt, mag in Shopify verder verkocht worden
+  // (ook met een kleine voorraad). Is een variant echt beperkt, dan kort Shopify de regel in bij het afrekenen
+  // en neemt het mandje dat aantal over (zie afrekenen).
 
   // ---------------------------------------------------------------- opslag
   function load() {
@@ -145,15 +146,14 @@
 
   function add(p, v, m, q) {
     var hit = lines.filter(function (l) { return l.p === p && l.v === v && l.m === m; })[0];
-    var max = maxFor(D.products[p], v, m);
-    if (hit) hit.q = Math.min(max, hit.q + q);
-    else lines.push({ p: p, v: v, m: m, q: Math.min(max, q) });
+    if (hit) hit.q = Math.min(MAX_QTY, hit.q + q);
+    else lines.push({ p: p, v: v, m: m, q: Math.min(MAX_QTY, q) });
     save(lines);
     render();
   }
   function setQty(i, q) {
     if (q <= 0) lines.splice(i, 1);
-    else lines[i].q = Math.min(maxFor(D.products[lines[i].p], lines[i].v, lines[i].m), q);
+    else lines[i].q = Math.min(MAX_QTY, q);
     save(lines);
     render();
   }
@@ -166,7 +166,7 @@
   var lastFocus = null;
 
   function render() {
-    var s = totals(lines, D.products, D.staffel, D.verzending);
+    var s = totals(lines, D.products, D.staffel, D.verzending, D.staffelMax);
     document.querySelectorAll('[data-cart-badge]').forEach(function (b) { b.textContent = s.all; });
     openers.forEach(function (b) { b.setAttribute('aria-label', T.cart + ' (' + s.all + ')'); });
     $('[data-cart-count]').textContent = s.all;
@@ -227,7 +227,7 @@
     $('[data-cart-foot]').hidden = empty;
 
     var hint = $('[data-cart-hint]');
-    var step = nextStep(s.count, D.staffel);
+    var step = nextStep(s.count, D.staffel, D.staffelMax);
     $('[data-cart-pkt]').hidden = s.pktCount === 0;
     $('[data-cart-consent-row]').hidden = s.pktCount === 0;
     $('[data-cart-ship-row]').hidden = s.count === 0;
@@ -240,7 +240,8 @@
         if (s.ship > 0 && step.price >= D.verzending.gratis_vanaf) txt += T.hint_ship;
         hint.textContent = txt + '.';
       } else {
-        hint.textContent = fill(T.hint_best, { p: moneyShort(priceFor(5, D.staffel) / 5) });
+        hint.textContent = D.staffelMax && s.count > D.staffelMax ? fill(T.big_order, { n: D.staffelMax })
+          : fill(T.hint_best, { p: moneyShort(priceFor(5, D.staffel) / 5) });
       }
     }
 
@@ -303,22 +304,23 @@
   // ---------------------------------------------------------------- live voorraad uit Shopify
   var onStock = [];
   var stockNote = '';  // pagina's haken hier in (productpagina, shopkaarten)
-  // Regels die niet (meer) te koop zijn eruit, te grote aantallen terug naar de voorraad. Geeft de melding terug.
-  function prune() {
+  // Regels die niet (meer) te koop zijn eruit; accepted (variant-id → aantal, van Shopify bij het afrekenen)
+  // zet te grote aantallen terug op wat Shopify aanvaardt. Geeft de melding terug.
+  function prune(accepted) {
     var notes = [];
     lines = lines.filter(function (l) {
       var p = D.products[l.p];
       var name = p.name + (l.m && p.models[l.m] ? ' ' + p.models[l.m] : '');
-      if (!isOn(p, l.v, l.m)) { notes.push(fill(T.cart_gone, { p: name })); return false; }
-      var max = maxFor(p, l.v, l.m);
-      if (l.q > max) { l.q = max; notes.push(fill(T.stock_max, { p: name, n: max })); }
+      var id = vid(p, l.v, l.m), ok = accepted ? accepted[id] || 0 : null;
+      if (!isOn(p, l.v, l.m) || ok === 0) { notes.push(fill(T.cart_gone, { p: name })); return false; }
+      if (ok != null && ok < l.q) { l.q = ok; notes.push(fill(T.stock_max, { p: name, n: ok })); }
       return true;
     });
     save(lines);
     render();
     return notes.join(' ');
   }
-  function liveStock() {
+  function liveStock(accepted) {
     var ids = Object.keys(AV);
     if (!D.sf || !ids.length) return Promise.resolve(false);
     var q = 'query($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id availableForSale quantityAvailable } } }';
@@ -333,7 +335,7 @@
           AV[n.id.split('/').pop()] = { a: !!n.availableForSale, q: typeof n.quantityAvailable === 'number' ? n.quantityAvailable : null };
         });
       });
-      var note = prune();
+      var note = prune(accepted);
       if (note) { stockNote = note; $('[data-cart-msg]').textContent = note; }
       onStock.forEach(function (f) { f(); });
       return true;
@@ -379,7 +381,7 @@
     return { lines: out, buyerIdentity: { countryCode: 'BE' }, attributes: attrs };
   }
   var CART_CREATE = 'mutation($input: CartInput!, $lang: LanguageCode!) @inContext(country: BE, language: $lang) ' +
-    '{ cartCreate(input: $input) { cart { id checkoutUrl totalQuantity } userErrors { field message } warnings { code } } }';
+    '{ cartCreate(input: $input) { cart { id checkoutUrl totalQuantity lines(first: 100) { nodes { quantity merchandise { ... on ProductVariant { id } } } } } userErrors { field message } warnings { code } } }';
   $('[data-cart-checkout]').addEventListener('click', function () {
     var btn = this, msg = $('[data-cart-msg]');
     if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
@@ -397,8 +399,13 @@
       if (!c || !c.cart || (c.userErrors && c.userErrors.length)) throw new Error('cartCreate');
       var want = input.lines.reduce(function (n, l) { return n + l.quantity; }, 0);
       if (c.cart.totalQuantity !== want || (c.warnings && c.warnings.length)) {
-        // Voorraad veranderd sinds het laden: stand ophalen, mandje bijwerken, klant laten kijken.
-        return liveStock().then(function () {
+        // Shopify heeft regels ingekort of geschrapt (voorraad): die aantallen overnemen, klant laten kijken.
+        var accepted = {};
+        ((c.cart.lines && c.cart.lines.nodes) || []).forEach(function (n) {
+          var id = n.merchandise && n.merchandise.id ? n.merchandise.id.split('/').pop() : null;
+          if (id) accepted[id] = (accepted[id] || 0) + n.quantity;
+        });
+        return liveStock(accepted).then(function () {
           btn.disabled = false;
           if (!msg.textContent || msg.textContent === T.checkout_busy) msg.textContent = T.checkout_err;
         });
@@ -481,8 +488,7 @@
       var ok = (!vRadios.length || !!vSel) && isOn(P, v, m);
       var btn = form.querySelector('[data-add]');
       if (btn) btn.disabled = !ok;
-      curMax = ok ? maxFor(P, v, m) : MAX_QTY;
-      if (qty) { qty.max = curMax; if (parseInt(qty.value, 10) > curMax) { qty.value = curMax; syncPack(); } }
+      curMax = MAX_QTY;
       var box = form.querySelector('[data-notify]');
       if (!box) return;
       box.textContent = '';

@@ -173,12 +173,15 @@ def money(cents, lang, short=False):
 
 def tier_price(n):
     """Staffelprijs (eurocent) voor n Sjoepapkes, gulzig: eerst 5-tallen, dan 2-tallen, rest per stuk.
-    Moet gelijk lopen met priceFor() in shop.js."""
+    Boven staffel_max (20) de gewone prijs per stuk, zoals de kortingen in Shopify. Moet gelijk lopen met priceFor() in shop.js."""
+    cap = SHOP.get("staffel_max")
+    rest = max(0, n - cap) if cap else 0
+    n -= rest
     total = 0
     for size, price in SHOP["staffel"]:
         total += (n // size) * price
         n %= size
-    return total
+    return total + rest * min(SHOP["staffel"])[1]
 
 
 def page_file(page, lang):
@@ -280,7 +283,7 @@ T = {
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Gratis",
     total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.",
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
-    hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.",
+    hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
     s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
     s_h1="Support", s_lead="Handleiding, abonnementen en contact.",
@@ -429,7 +432,7 @@ T = {
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Free",
     total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.",
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
-    hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.",
+    hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
     s_h1="Support", s_lead="Guide, subscriptions and contact.",
     cl_title="OCG — Clubs and teams", cl_desc="How to set up a club in OCG, invite members and work with teams.",
@@ -576,7 +579,7 @@ T = {
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Gratuite",
     total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
-    hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.",
+    hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
     s_h1="Support", s_lead="Guide, abonnements et contact.",
     cl_title="OCG — Clubs et équipes", cl_desc="Comment créer un club dans OCG, inviter des membres et travailler avec des équipes.",
@@ -772,10 +775,11 @@ def shop_data(lang):
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
             "checkout_busy", "checkout_err", "vat_err", "consent_err",
-            "valve_off", "notify_txt", "notify_model", "notify_go", "notify_subj", "notify_body", "cart_gone", "stock_max"]
+            "big_order", "valve_off", "notify_txt", "notify_model", "notify_go", "notify_subj", "notify_body", "cart_gone", "stock_max"]
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
+        "staffelMax": SHOP.get("staffel_max"),
         "verzending": SHOP["verzending"],
         "valves": {v["id"]: {"name": v["naam"][lang], "color": v["kleur"]} for v in VALVES},
         "products": {p["id"]: {"name": p["naam"][lang], "img": img_src(p["fotos"][0]), "url": page_file(p["pagina"], lang),
