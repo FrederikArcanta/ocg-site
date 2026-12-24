@@ -483,3 +483,16 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12)
 /* Mandje: bedrijf of club → gegevens in de Shopify-checkout (24/12) */
 .biz-note { font-size: .84rem; color: var(--muted); margin: 4px 0 0; }
 .qty-total { margin: 10px 0 0; font-size: .92rem; font-weight: 700; color: var(--navy); }
+
+/* Mijn account (24/12): uitleg, daarna door naar de klantaccount van Shopify */
+.acct { max-width: 720px; }
+.acct-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+.acct-list li { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 18px; display: grid; gap: 2px; }
+.acct-list b { color: var(--navy); }
+.acct-list span { color: var(--muted); font-size: .95rem; }
+.acct-go { text-align: center; margin: 8px 0 26px; }
+.acct-go .btn svg { width: 18px; height: 18px; }
+.acct-go p { color: var(--muted); font-size: .9rem; margin: 10px 0 0; }
+.acct-note { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--yellow); padding-left: 12px; }
+.acct-note.small { font-size: .84rem; border-left-color: var(--border); }
+.acct-btn.active { border-color: var(--navy); }

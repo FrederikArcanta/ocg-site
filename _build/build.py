@@ -186,6 +186,11 @@ def tier_price(n):
 ACCOUNT_URL = "https://shop.opencyclinggroup.com/account"
 
 
+def account_url(lang):
+    """Shopify-klantaccount in de taal van de pagina (/fr/account, /en/account; nl is de standaardtaal van de winkel)."""
+    return ACCOUNT_URL if lang == "nl" else ACCOUNT_URL.replace("/account", f"/{lang}/account")
+
+
 def page_file(page, lang):
     return f"{page}{SUFFIX[lang]}.html"
 
@@ -284,7 +289,7 @@ T = {
     facts=["Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Inbegrepen",
-    total="Totaal (incl. btw)", qty_total="{n} {unit}: {p} · {u} per stuk", qty_cart="Met de {c} in je mandje: {n} dopjes voor {p}.", biz_note="Bestel je als bedrijf of club? Vul bij het afrekenen de naam en je btw-nummer in.", account="Mijn account",
+    total="Totaal (incl. btw)", qty_total="{n} {unit}: {p} · {u} per stuk", qty_cart="Met de {c} in je mandje: {n} dopjes voor {p}.", biz_note="Bestel je als bedrijf of club? Vul bij het afrekenen de naam en je btw-nummer in.", account="Mijn account", ac_title='Mijn account — OCG Shop', ac_desc='Je account in de OCG Shop: je bestellingen en je gegevens op één plek.', ac_h1='Mijn account', ac_lead='Je account in de OCG Shop: je bestellingen en je gegevens op één plek.', ac_items=[('Je bestellingen', 'Bekijk wat je besteld hebt en hoe ver je bestelling staat.'), ('Je adressen', 'Bewaar je adres, dan gaat afrekenen de volgende keer sneller.'), ('Geen wachtwoord', 'Je logt in met je e-mailadres en een code die je per mail krijgt.')], ac_btn='Inloggen of account aanmaken', ac_mail='Gebruik het e-mailadres van je bestelling.', ac_app='Je account in de OCG Shop staat los van je account in de OCG-app. Pakketcodes krijg je per mail; je geeft ze in de app in.', ac_shopify='Inloggen gebeurt op de beveiligde pagina van Shopify, het platform achter de OCG Shop.',
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} per dopje", hint_ship="", hint_best="{p} per dopje, de laagste prijs.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
@@ -433,7 +438,7 @@ T = {
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Included",
-    total="Total (incl. VAT)", qty_total="{n} {unit}: {p} · {u} per cap", qty_cart="With the {c} in your basket: {n} caps for {p}.", biz_note="Ordering as a business or club? Enter its name and your VAT number at checkout.", account="My account",
+    total="Total (incl. VAT)", qty_total="{n} {unit}: {p} · {u} per cap", qty_cart="With the {c} in your basket: {n} caps for {p}.", biz_note="Ordering as a business or club? Enter its name and your VAT number at checkout.", account="My account", ac_title='My account — OCG Shop', ac_desc='Your OCG Shop account: your orders and details in one place.', ac_h1='My account', ac_lead='Your OCG Shop account: your orders and details in one place.', ac_items=[('Your orders', 'See what you ordered and where your order stands.'), ('Your addresses', 'Save your address so checkout is quicker next time.'), ('No password', 'You sign in with your email address and a code we send you by email.')], ac_btn='Sign in or create an account', ac_mail='Use the email address of your order.', ac_app='Your OCG Shop account is separate from your account in the OCG app. Package codes come by email; you enter them in the app.', ac_shopify='You sign in on the secure page of Shopify, the platform behind the OCG Shop.',
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} per cap", hint_ship="", hint_best="{p} per cap, our lowest price.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
@@ -580,7 +585,7 @@ T = {
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Incluse",
-    total="Total (TVA comprise)", qty_total="{n} {unit} : {p} · {u} la pièce", qty_cart="Avec les {c} de votre panier : {n} bouchons pour {p}.", biz_note="Vous commandez pour une entreprise ou un club ? Indiquez son nom et votre numéro de TVA au moment de payer.", account="Mon compte",
+    total="Total (TVA comprise)", qty_total="{n} {unit} : {p} · {u} la pièce", qty_cart="Avec les {c} de votre panier : {n} bouchons pour {p}.", biz_note="Vous commandez pour une entreprise ou un club ? Indiquez son nom et votre numéro de TVA au moment de payer.", account="Mon compte", ac_title='Mon compte — OCG Shop', ac_desc='Votre compte OCG Shop : vos commandes et vos données au même endroit.', ac_h1='Mon compte', ac_lead='Votre compte OCG Shop : vos commandes et vos données au même endroit.', ac_items=[('Vos commandes', 'Voyez ce que vous avez commandé et où en est votre commande.'), ('Vos adresses', 'Enregistrez votre adresse : le paiement sera plus rapide la prochaine fois.'), ('Pas de mot de passe', 'Vous vous connectez avec votre adresse e-mail et un code reçu par e-mail.')], ac_btn='Se connecter ou créer un compte', ac_mail="Utilisez l'adresse e-mail de votre commande.", ac_app="Votre compte OCG Shop est distinct de votre compte dans l'app OCG. Les codes de forfait arrivent par e-mail ; vous les saisissez dans l'app.", ac_shopify="La connexion se fait sur la page sécurisée de Shopify, la plateforme derrière l'OCG Shop.",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} par bouchon", hint_ship="", hint_best="{p} par bouchon, notre prix le plus bas.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
@@ -759,7 +764,7 @@ def nav(t, page, lang):
     ]
     langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
     # Klantaccount van Shopify (bestellingen, adressen; inloggen met een code per mail). Enkel als de shop open is.
-    acct = "" if not OPEN_ANY else f'<a class="acct-btn" href="{ACCOUNT_URL}" aria-label="{t["account"]}" title="{t["account"]}">{ICON["user"]}</a>'
+    acct = "" if not OPEN_ANY else f'<a class="acct-btn{" active" if page == "account" else ""}" href="{page_file("account", lang)}" aria-label="{t["account"]}" title="{t["account"]}">{ICON["user"]}</a>'
     # Winkelmandje-knop op elke pagina; shop.js vult de teller en opent de lade.
     cart = "" if not OPEN_ANY else (f'<button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="{t["cart"]}">'
             f'{ICON["bag"]}<b data-cart-badge aria-hidden="true">0</b></button>')
@@ -860,7 +865,7 @@ def footer(t, lang):
       <h4>{t['f_more']}</h4>
       <ul>
         <li><a href="{page_file('goodies', lang)}">{t['nav_goodies']}</a></li>
-        {f'<li><a href="{ACCOUNT_URL}">{t["account"]}</a></li>' if OPEN_ANY else ""}
+        {f'<li><a href="{page_file("account", lang)}">{t["account"]}</a></li>' if OPEN_ANY else ""}
         <li><a href="{page_file('support', lang)}">{t['nav_support']}</a></li>
         <li><a href="{page_file('nieuw', lang)}">{t['rel_nav']}</a></li>
         <li><a href="{PRIVACY[lang]}">{t['f_privacy']}</a></li>
@@ -1521,9 +1526,39 @@ def voorwaarden(lang):
 ''' + footer(t, lang)
 
 
+def account(lang):
+    """Mijn account: uitleg over het shopaccount, daarna door naar de klantaccount van Shopify (24/12)."""
+    t = T[lang]
+    items = "".join(f'<li><b>{h}</b><span>{p}</span></li>' for h, p in t["ac_items"])
+    return head(t, t["ac_title"], t["ac_desc"], "account", lang) + nav(t, "account", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{t['ac_h1']}</h1>
+    <p class="lead">{t['ac_lead']}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap acct">
+    <ul class="acct-list">{items}</ul>
+    <div class="acct-go">
+      <a class="btn btn-primary" href="{account_url(lang)}">{ICON['user']}{t['ac_btn']}</a>
+      <p>{t['ac_mail']}</p>
+    </div>
+    <p class="acct-note">{t['ac_app']}</p>
+    <p class="acct-note small">{t['ac_shopify']}</p>
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
 if __name__ == "__main__":
     for lang in LANGS:
         pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw), ("voorwaarden", voorwaarden)]
+        if OPEN_ANY:
+            pages.append(("account", account))
         pages += [(p["pagina"], product(p)) for p in PRODUCTS if not p.get("op_maat")]
         pages += [(p["pagina"], pakket(p)) for p in PAKKETTEN]
         for name, fn in pages:
