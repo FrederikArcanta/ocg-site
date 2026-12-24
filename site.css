@@ -496,3 +496,16 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12)
 .acct-note { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--yellow); padding-left: 12px; }
 .acct-note.small { font-size: .84rem; border-left-color: var(--border); }
 .acct-btn.active { border-color: var(--navy); }
+/* Mijn account: shop of beheer (F1, 24/12) */
+.acct.acct-wide { max-width: 980px; }
+.acct-two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 24px; }
+.acct-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 26px 26px 24px; display: grid; gap: 8px; align-content: start; }
+.acct-card .pill { justify-self: start; }
+.acct-card b { color: var(--navy); font-size: 1.25rem; margin-top: 4px; }
+.acct-card > span:not(.pill) { color: var(--muted); font-size: .95rem; }
+.acct-card .btn { justify-self: start; margin-top: 12px; }
+.acct-card .btn svg { width: 18px; height: 18px; }
+.acct-card small { color: var(--muted); font-size: .85rem; }
+.acct-card-beheer { border-color: var(--navy); }
+@media (max-width: 760px) { .acct-two { grid-template-columns: 1fr; } }
+.acct-note + .acct-note { margin-top: 10px; }
