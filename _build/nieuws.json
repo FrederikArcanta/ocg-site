@@ -3,6 +3,48 @@
   "max": 3,
   "items": [
     {
+      "id": "ipad",
+      "soort": "nieuws",
+      "vanaf": "2026-12-29",
+      "link": "appstore",
+      "nl": {
+        "titel": "OCG op de iPad",
+        "tekst": "OCG werkt nu ook op de iPad. Je vindt het in de App Store.",
+        "knop": "Naar de App Store"
+      },
+      "en": {
+        "titel": "OCG on iPad",
+        "tekst": "OCG now also runs on iPad. You'll find it in the App Store.",
+        "knop": "Go to the App Store"
+      },
+      "fr": {
+        "titel": "OCG sur iPad",
+        "tekst": "OCG fonctionne désormais aussi sur iPad. Vous le trouvez dans l'App Store.",
+        "knop": "Vers l'App Store"
+      }
+    },
+    {
+      "id": "release-1-5",
+      "soort": "nieuws",
+      "vanaf": "2026-12-26",
+      "link": "nieuw",
+      "nl": {
+        "titel": "OCG 1.5 is er",
+        "tekst": "Kies de soort rit, filter de Kalender rond je adres en maak sneller een rit aan.",
+        "knop": "Wat is er nieuw"
+      },
+      "en": {
+        "titel": "OCG 1.5 is here",
+        "tekst": "Choose the ride type, filter the calendar around your address and create a ride more quickly.",
+        "knop": "What's new"
+      },
+      "fr": {
+        "titel": "OCG 1.5 est là",
+        "tekst": "Choisissez le type de sortie, filtrez le calendrier autour de votre adresse et créez une sortie plus vite.",
+        "knop": "Nouveautés"
+      }
+    },
+    {
       "id": "tip-strava",
       "soort": "tip",
       "vanaf": "2026-12-24",
