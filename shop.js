@@ -488,6 +488,7 @@
       var txt = fill(T.qty_total, { n: n, unit: unit(n), p: money(priceFor(n, D.staffel)), u: moneyShort(unitFor(n, D.staffel)) });
       var c = totals(lines, D.products, D.staffel, D.verzending).count;
       if (c > 0) txt += ' ' + fill(T.qty_cart, { c: c, n: c + n, p: money(priceFor(c + n, D.staffel)) });
+      if (D.bigOrder && c + n > D.bigOrder) txt += ' ' + fill(T.big_order, { n: D.bigOrder });
       totEl.textContent = txt;
     }
     onStock.push(showTotal);
