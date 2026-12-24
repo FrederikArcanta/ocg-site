@@ -1,6 +1,6 @@
 {
  "_uitleg": "Gegenereerd door _build/shopify_sync.py; niet met de hand aanpassen.",
- "opgehaald": "2026-12-23T22:31:52Z",
+ "opgehaald": "2026-12-24T12:37:18Z",
  "storefront": {
   "url": "https://ik50vk-n0.myshopify.com/api/2026-10/graphql.json",
   "token": "03fbca6ed0ad27887179c635e82f6b3c"
@@ -165,7 +165,7 @@
    {
     "id": "68686653129035",
     "cents": 9680,
-    "available": true,
+    "available": false,
     "options": {
      "Title": "Default Title"
     },
@@ -176,7 +176,7 @@
    {
     "id": "68686653751627",
     "cents": 7260,
-    "available": true,
+    "available": false,
     "options": {
      "Aantal": "50"
     },
@@ -185,7 +185,7 @@
    {
     "id": "68686653784395",
     "cents": 12100,
-    "available": true,
+    "available": false,
     "options": {
      "Aantal": "100"
     },
@@ -194,7 +194,7 @@
    {
     "id": "68686653817163",
     "cents": 21780,
-    "available": true,
+    "available": false,
     "options": {
      "Aantal": "200"
     },
@@ -203,7 +203,7 @@
    {
     "id": "68686653849931",
     "cents": 48400,
-    "available": true,
+    "available": false,
     "options": {
      "Aantal": "500"
     },
@@ -212,7 +212,7 @@
    {
     "id": "68686653882699",
     "cents": 90750,
-    "available": true,
+    "available": false,
     "options": {
      "Aantal": "1 000"
     },
@@ -223,7 +223,7 @@
    {
     "id": "68686654406987",
     "cents": 6050,
-    "available": true,
+    "available": false,
     "options": {
      "Title": "Default Title"
     },
@@ -234,7 +234,7 @@
    {
     "id": "68686655029579",
     "cents": 1210,
-    "available": true,
+    "available": false,
     "options": {
      "Title": "Default Title"
     },

@@ -18,7 +18,7 @@
     <a class="nav-logo" href="index-en.html"><img src="brand/ocg-logo-horizontal.svg" alt="OCG — Open Cycling Group" width="112" height="34"></a>
     <nav class="nav-links"><a href="goodies-en.html" class="active">Shop</a><a href="index-en.html#hoe" class="hide-sm">How it works</a><a href="index-en.html#organisatoren" class="hide-sm">Organisers</a><a href="index-en.html#subscriptions" class="hide-sm">Subscriptions</a><a href="support-en.html" class="">Support</a></nav>
     <div class="lang"><a href="shop-emoji.html" class="" hreflang="nl">NL</a><a href="shop-emoji-en.html" class="active" hreflang="en">EN</a><a href="shop-emoji-fr.html" class="" hreflang="fr">FR</a></div>
-    
+    <button type="button" class="cart-btn" data-cart-open aria-controls="cart" aria-expanded="false" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-badge aria-hidden="true">0</b></button>
   </div>
 </header>
 
@@ -35,13 +35,14 @@
       <h1>Emoji</h1>
       <p class="lead">A valve cap shaped like an emoji: winking or with its tongue out.</p>
       <p class="big">€7.50</p>
-      <form class="buy-form" data-product="emoji" data-closed>
+      <form class="buy-form" data-product="emoji">
         <fieldset><legend class="lbl">Quantity</legend><div class="tiles"><label class="tile on"><input type="radio" name="pack" value="1" checked><b>1 cap</b><span>€7.50</span></label><label class="tile"><input type="radio" name="pack" value="2"><b>2 caps</b><span>€10 · €5 each</span></label><label class="tile"><input type="radio" name="pack" value="5"><b>5 caps</b><span>€20 · €4 each</span></label></div></fieldset>
         <fieldset><legend class="lbl">Valve</legend><div class="valve-tiles"><label class="tile on"><input type="radio" name="valve" value="presta" checked><span class="dot" style="--c:#4FA88F"></span><span><b>Presta</b><span>French valve</span></span></label><label class="tile off"><input type="radio" name="valve" value="schrader" disabled><span class="dot" style="--c:#2F6FD6"></span><span><b>Schrader</b><span>Not yet available</span></span></label></div><p class="notify">Schrader is not available yet. <a href="mailto:info@opencyclinggroup.com?subject=Let%20me%20know%3A%20Emoji%20for%20Schrader&amp;body=Please%20let%20me%20know%20when%20Emoji%20for%20Schrader%20valves%20are%20available.%0A%0AModel%3A%20">Notify me when it is ready</a></p></fieldset>
         <fieldset><legend class="lbl">Model: <span data-model-name>wink</span></legend><div class="swatches"><label class="sw on" title="wink"><input type="radio" name="model" value="knipoog" data-name="wink" data-src="https://cdn.shopify.com/s/files/1/1116/4273/9019/files/sjoepapkes-emoji-knipoog-shopify_1100x.jpg?v=1798047010" checked><img src="https://cdn.shopify.com/s/files/1/1116/4273/9019/files/sjoepapkes-emoji-knipoog-shopify_1100x.jpg?v=1798047010" alt="" width="1100" height="825"><span class="sr-only">wink</span></label><label class="sw" title="tongue out"><input type="radio" name="model" value="tonguit" data-name="tongue out" data-src="https://cdn.shopify.com/s/files/1/1116/4273/9019/files/sjoepapkes-emoji-tong-shopify_1100x.jpg?v=1798047010"><img src="https://cdn.shopify.com/s/files/1/1116/4273/9019/files/sjoepapkes-emoji-tong-shopify_1100x.jpg?v=1798047010" alt="" width="1100" height="825"><span class="sr-only">tongue out</span></label></div></fieldset>
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Coming soon</button></div>
-        <p class="soon-note">Sjoepapkes will be on sale soon.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="More">+</button></div>
+          <button type="submit" class="btn btn-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to basket</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Free shipping from €20 in Belgium, from €40 elsewhere in the EU</li><li><i aria-hidden="true">✓</i>Printed to order, in Belgium with you in 2–4 days</li><li><i aria-hidden="true">✓</i>Mix as you like: the discount applies to your whole basket</li></ul>
     </div>
