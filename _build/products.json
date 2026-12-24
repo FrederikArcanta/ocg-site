@@ -3,7 +3,7 @@
   "_verkoop": "Schakelaars per onderdeel. false = te zien, maar 'binnenkort': geen mandje, geen koopknop. Ambassadeur pas op true als app 1.5 uit is (beslist 22/12).",
   "verkoop": {"sjoepapkes": true, "pakketten": false},
   "staffel": [[5, 2000], [2, 1000], [1, 750]],
-  "_staffel_max": "Staffel geldt tot en met zoveel dopjes per bestelling (zo staan de kortingen in Shopify: laatste trap 20+ = −€70). Daarboven de gewone prijs per stuk. Beslist 24/12: geen extra korting boven 20; melding om contact op te nemen voor grote bestellingen.",
+  "_staffel_max": "Vanaf zoveel dopjes geldt voor elk dopje de stukprijs van die trap (20 voor €80 = €4 per stuk); zo staat het in Shopify: 20+ = €3,50 korting per stuk. Beslist 24/12: geen extra korting boven 20, wel een melding om contact op te nemen voor grote bestellingen.",
   "staffel_max": 20,
   "verzending": {"land": "BE", "kost": 600, "gratis_vanaf": 2000},
   "ventielen": [

@@ -1,0 +1,65 @@
+# Haalt elke 10 minuten de producten uit Shopify en zet wijzigingen meteen live (beslist 24/12).
+# Een nieuw product in de Shopify-collectie "Sjoepapkes" verschijnt zo vanzelf in de shop.
+# Bouwt ook elke keer de site: een nieuwsitem met een 'vanaf'-datum in _build/nieuws.json komt op die dag vanzelf op de site.
+# Enkel als er echt iets veranderd is, volgt een commit op main; Cloudflare publiceert die push.
+# Lukt de sync of de build niet (Shopify onbereikbaar, product zonder Ventiel-optie of foto), dan blijft de site zoals hij is.
+name: Shopify-sync
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shopify-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Brussels
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Producten uit Shopify
+        run: python3 _build/shopify_sync.py
+
+      - name: Controle
+        # Lege Sjoepapkes-collectie = waarschijnlijk een vergissing in Shopify: niet publiceren.
+        run: |
+          python3 -c "
+          import json, sys
+          d = json.load(open('_build/shopify.json'))
+          p = json.load(open('_build/products.json'))
+          col = d['collections'].get(p['producten']['collectie'], {}).get('products', [])
+          if not col:
+              sys.exit('Collectie ' + p['producten']['collectie'] + ' is leeg of onbekend: niets gepubliceerd.')
+          print('collectie:', ', '.join(col))
+          "
+
+      - name: Site bouwen
+        run: python3 _build/build.py
+
+      - name: Publiceren
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Geen wijzigingen."
+            exit 0
+          fi
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "shop: automatisch bijgewerkt uit Shopify"
+          git push origin HEAD:main

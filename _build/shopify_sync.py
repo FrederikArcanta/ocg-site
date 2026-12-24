@@ -8,7 +8,8 @@ Gebruik:  python3 _build/shopify_sync.py && python3 _build/build.py   (vanuit de
 - Het Storefront-token is publiek (alleen lezen en een cart aanmaken); het staat ook in de pagina's voor shop.js.
 - Producthandle in Shopify = product-id op de site. Sjoepapkes komen volledig uit Shopify (catalog: titel, beschrijving,
   korte tekst = productveld custom.korte_tekst, opties, foto's, in nl/en/fr); pakketten houden hun teksten in products.json.
-- Draait met de hand, na een wijziging in Shopify (beslist 23/12: geen automatische sync). Daarna build + merge.
+- Draait automatisch elke 10 minuten via .github/workflows/shopify-sync.yml (beslist 24/12): sync + build, en bij een
+  wijziging een commit op main, dus meteen live. Met de hand kan ook: sync + build, daarna commit.
 """
 import datetime
 import json

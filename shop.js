@@ -22,9 +22,9 @@
   // ---------------------------------------------------------------- rekenregels (zonder DOM, ook in Node te testen)
   // Boven cap (staffelMax, 20) de gewone prijs per stuk: zo staan de kortingen in Shopify.
   function priceFor(n, staffel, cap) {
-    var rest = cap && n > cap ? n - cap : 0, single = staffel[staffel.length - 1][1];
-    n -= rest;
-    var total = rest * single;
+    // Vanaf cap (20) de stukprijs van die trap voor elk dopje (€4), zoals de korting in Shopify. Zelfde als tier_price() in build.py.
+    if (cap && n > cap) return Math.round(n * priceFor(cap, staffel) / cap);
+    var total = 0;
     for (var i = 0; i < staffel.length; i++) {
       var size = staffel[i][0], price = staffel[i][1];
       total += Math.floor(n / size) * price;

@@ -173,15 +173,16 @@ def money(cents, lang, short=False):
 
 def tier_price(n):
     """Staffelprijs (eurocent) voor n Sjoepapkes, gulzig: eerst 5-tallen, dan 2-tallen, rest per stuk.
-    Boven staffel_max (20) de gewone prijs per stuk, zoals de kortingen in Shopify. Moet gelijk lopen met priceFor() in shop.js."""
+    Vanaf staffel_max (20) de stukprijs van die laatste trap (€80/20 = €4) voor elk dopje, zoals de korting in Shopify
+    (20+ = €3,50 korting per stuk, beslist 24/12). Moet gelijk lopen met priceFor() in shop.js."""
     cap = SHOP.get("staffel_max")
-    rest = max(0, n - cap) if cap else 0
-    n -= rest
+    if cap and n > cap:
+        return round(n * tier_price(cap) / cap)
     total = 0
     for size, price in SHOP["staffel"]:
         total += (n // size) * price
         n %= size
-    return total + rest * min(SHOP["staffel"])[1]
+    return total
 
 
 def page_file(page, lang):
