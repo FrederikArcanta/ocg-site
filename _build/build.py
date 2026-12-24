@@ -284,7 +284,7 @@ T = {
     facts=["Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Inbegrepen",
-    total="Totaal (incl. btw)", biz_note="Bestel je als bedrijf of club? Vul bij het afrekenen de naam en je btw-nummer in.", account="Mijn account",
+    total="Totaal (incl. btw)", qty_total="{n} {unit}: {p} · {u} per stuk", qty_cart="Met de {c} in je mandje: {n} dopjes voor {p}.", biz_note="Bestel je als bedrijf of club? Vul bij het afrekenen de naam en je btw-nummer in.", account="Mijn account",
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} per dopje", hint_ship="", hint_best="{p} per dopje, de laagste prijs.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
@@ -433,7 +433,7 @@ T = {
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Included",
-    total="Total (incl. VAT)", biz_note="Ordering as a business or club? Enter its name and your VAT number at checkout.", account="My account",
+    total="Total (incl. VAT)", qty_total="{n} {unit}: {p} · {u} per cap", qty_cart="With the {c} in your basket: {n} caps for {p}.", biz_note="Ordering as a business or club? Enter its name and your VAT number at checkout.", account="My account",
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} per cap", hint_ship="", hint_best="{p} per cap, our lowest price.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
@@ -580,7 +580,7 @@ T = {
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Incluse",
-    total="Total (TVA comprise)", biz_note="Vous commandez pour une entreprise ou un club ? Indiquez son nom et votre numéro de TVA au moment de payer.", account="Mon compte",
+    total="Total (TVA comprise)", qty_total="{n} {unit} : {p} · {u} la pièce", qty_cart="Avec les {c} de votre panier : {n} bouchons pour {p}.", biz_note="Vous commandez pour une entreprise ou un club ? Indiquez son nom et votre numéro de TVA au moment de payer.", account="Mon compte",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} par bouchon", hint_ship="", hint_best="{p} par bouchon, notre prix le plus bas.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
@@ -779,7 +779,7 @@ def shop_data(lang):
     model, aantal), zodat het over pagina's en talen heen werkt; namen komen telkens uit deze blok."""
     t = T[lang]
     keys = ["cart", "empty", "remove", "less", "more", "unit1", "unitN", "free", "hint", "hint_ship", "hint_best", "checkout_soon",
-            "checkout_busy", "checkout_err", "consent_err",
+            "checkout_busy", "checkout_err", "consent_err", "qty_total", "qty_cart",
             "big_order", "valve_off", "notify_txt", "notify_model", "notify_go", "notify_subj", "notify_body", "cart_gone", "stock_max"]
     data = {
         "lang": lang,
@@ -1234,13 +1234,15 @@ def add_or_soon(is_open, t):
     return f'<span class="soon-tag">{t["soon_tag"]}</span>'
 
 
-def buy_block(is_open, t, note):
-    """Aantal + koopknop, of een uitgeschakelde knop met uitleg als het onderdeel dicht is."""
+def buy_block(is_open, t, note, total=False):
+    """Aantal + koopknop, of een uitgeschakelde knop met uitleg als het onderdeel dicht is.
+    total: regel met de prijs voor het gekozen aantal (shop.js vult ze; Sjoepapkes, staffel over het hele mandje)."""
     if is_open:
+        tot = '\n        <p class="qty-total" data-qty-total aria-live="polite"></p>' if total else ""
         return f'''<div class="buy">
           <div class="qty"><button type="button" data-step="-1" aria-label="{t['less']}">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="{t['qty_lbl']}"><button type="button" data-step="1" aria-label="{t['more']}">+</button></div>
           <button type="submit" class="btn btn-yellow" data-add>{ICON['bag']}{t['add_btn']}</button>
-        </div>'''
+        </div>{tot}'''
     return f'''<input type="hidden" name="qty" value="1">
         <div class="buy"><button type="button" class="btn btn-soon" disabled>{t['soon_btn']}</button></div>
         <p class="soon-note">{note}</p>'''
@@ -1390,7 +1392,7 @@ def product(pr):
         <fieldset><legend class="lbl">{t['qty_lbl']}</legend><div class="tiles">{tiles}</div></fieldset>
         <fieldset><legend class="lbl">{t['valve_lbl']}</legend><div class="valve-tiles">{valves}</div><div data-notify aria-live="polite">{notify}</div></fieldset>
         {models}
-        {buy_block(OPEN_SJ, t, t['soon_sj'])}
+        {buy_block(OPEN_SJ, t, t['soon_sj'], total=True)}
       </form>
       <ul class="facts">{facts}</ul>
     </div>

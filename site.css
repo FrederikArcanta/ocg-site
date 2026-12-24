@@ -482,3 +482,4 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12)
 
 /* Mandje: bedrijf of club → gegevens in de Shopify-checkout (24/12) */
 .biz-note { font-size: .84rem; color: var(--muted); margin: 4px 0 0; }
+.qty-total { margin: 10px 0 0; font-size: .92rem; font-weight: 700; color: var(--navy); }

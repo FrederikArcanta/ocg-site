@@ -478,7 +478,19 @@
       var n = clampQty(qty.value);
       form.querySelectorAll('input[name="pack"]').forEach(function (r) { r.checked = parseInt(r.value, 10) === n; });
       syncOn('pack');
+      showTotal();
     }
+    // Prijs voor het gekozen aantal; zitten er al Sjoepapkes in het mandje, dan ook het totaal samen (staffel telt gemengd).
+    var totEl = form.querySelector('[data-qty-total]');
+    function showTotal() {
+      if (!totEl || !P || P.kind === 'pakket') return;
+      var n = clampQty(qty.value);
+      var txt = fill(T.qty_total, { n: n, unit: unit(n), p: money(priceFor(n, D.staffel)), u: moneyShort(unitFor(n, D.staffel)) });
+      var c = totals(lines, D.products, D.staffel, D.verzending).count;
+      if (c > 0) txt += ' ' + fill(T.qty_cart, { c: c, n: c + n, p: money(priceFor(c + n, D.staffel)) });
+      totEl.textContent = txt;
+    }
+    onStock.push(showTotal);
     function showPhoto(src) {
       if (!src || !main) return;
       main.src = src;
@@ -491,7 +503,7 @@
 
     form.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.name === 'pack') { qty.value = t.value; syncOn('pack'); }
+      if (t.name === 'pack') { qty.value = t.value; syncOn('pack'); showTotal(); }
       if (t.name === 'valve') { syncOn('valve'); refreshPdp(); }
       if (t.name === 'model') {
         syncOn('model');
@@ -501,6 +513,7 @@
       }
       if (t.name === 'qty') { qty.value = clampQty(qty.value); syncPack(); }
     });
+    qty.addEventListener('input', showTotal);
     form.querySelectorAll('[data-step]').forEach(function (b) {
       b.addEventListener('click', function () {
         qty.value = clampQty(clampQty(qty.value) + parseInt(b.getAttribute('data-step'), 10));
@@ -518,6 +531,7 @@
       var b = form.querySelector('[data-add]');
       if (b && b.disabled) return;
       add(form.getAttribute('data-product'), v ? v.value : '', m ? m.value : '', clampQty(qty.value));
+      showTotal();
       open();
     });
   }
