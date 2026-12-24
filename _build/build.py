@@ -171,18 +171,15 @@ def money(cents, lang, short=False):
     return f"{num}\u00a0€" if lang == "fr" else f"€{num}"
 
 
+def unit_price(n):
+    """Stukprijs (eurocent) bij n Sjoepapkes: de hoogste trap uit staffel die n haalt. Gelijk aan unitFor() in shop.js."""
+    return max((q, c) for q, c in SHOP["staffel"] if q <= max(n, 1))[1]
+
+
 def tier_price(n):
-    """Staffelprijs (eurocent) voor n Sjoepapkes, gulzig: eerst 5-tallen, dan 2-tallen, rest per stuk.
-    Vanaf staffel_max (20) de stukprijs van die laatste trap (€80/20 = €4) voor elk dopje, zoals de korting in Shopify
-    (20+ = €3,50 korting per stuk, beslist 24/12). Moet gelijk lopen met priceFor() in shop.js."""
-    cap = SHOP.get("staffel_max")
-    if cap and n > cap:
-        return round(n * tier_price(cap) / cap)
-    total = 0
-    for size, price in SHOP["staffel"]:
-        total += (n // size) * price
-        n %= size
-    return total
+    """Prijs (eurocent) voor n Sjoepapkes, gemengd: n × stukprijs van de trap. Zo rekent Shopify (bedrag per stuk, 24/12).
+    Moet gelijk lopen met priceFor() in shop.js."""
+    return n * unit_price(n)
 
 
 def page_file(page, lang):
@@ -246,15 +243,15 @@ T = {
     gt_p="Ventieldopjes uit de 3D-printer: koerstruitjes in Belgische kleuren, smileys en meer. Nu te koop in de OCG Shop; OCG-merchandise volgt later.",
     gt_btn="Naar de shop",
     ss_eyebrow="Nieuw: OCG Shop", ss_h="Sjoepapkes — ventieldopjes met karakter",
-    ss_p="Koerstruitjes, smileys en emoji voor je ventiel. 1 voor €7,50 · 5 voor €20 · gratis verzending in België vanaf €20.",
+    ss_p="Koerstruitjes, smileys en emoji voor je ventiel. 1 voor €7,50 · 4 voor €20 · 8 voor €32 · verzending in België inbegrepen.",
     ss_btn="Naar de shop",
     f_tag="Samen fietsen, zonder gedoe.", f_app="De app", f_more="Meer", f_privacy="Privacy",
     f_legal="OCG is een app van Triple Solutions BV · ondernemingsnummer 0788.708.285",
     # shop (bestandsnaam blijft goodies.html: externe domeinen verwijzen naar /goodies)
-    g_title="OCG Shop — Sjoepapkes en OCG-merchandise", g_desc="Sjoepapkes: ventieldopjes uit de 3D-printer voor Presta- en Schrader-ventielen. Gratis verzending in België vanaf €20, in de rest van de EU vanaf €40.",
+    g_title="OCG Shop — Sjoepapkes en OCG-merchandise", g_desc="Sjoepapkes: ventieldopjes uit de 3D-printer voor Presta- en Schrader-ventielen. Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40.",
     g_pill="Shop", g_h1="OCG Shop",
     g_lead="Kleine dingen voor wie graag fietst: Sjoepapkes-ventieldopjes, en binnenkort OCG-merchandise.",
-    perks=["Gratis verzending in België vanaf €20", "3D-geprint in België", "Ook naar de rest van de EU", "Betalen met Bancontact"],
+    perks=["Verzending in België inbegrepen", "3D-geprint in België", "Ook naar de rest van de EU", "Betalen met Bancontact"],
     chips=["Alles", "Sjoepapkes", "Merchandise"], chips_label="Toon",
     sj_lead="Ventieldopjes uit de 3D-printer, voor Presta- en Schrader-ventielen. Geef je fiets een eigen gezicht.",
     deal="Hoe meer, hoe voordeliger — mix gerust", tier_tpl="{n} voor {p}",
@@ -279,12 +276,12 @@ T = {
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
     less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
-    facts=["Gratis verzending vanaf €20 in België, vanaf €40 in de rest van de EU", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
+    facts=["Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
-    cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Gratis",
+    cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Inbegrepen",
     total="Totaal (incl. btw)", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.",
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
-    hint="Nog {k} {unit} en je betaalt {p} voor {n}", hint_ship=" — én gratis verzending", hint_best="{p} per dopje en gratis verzending.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
+    hint="Nog {k} {unit} en je betaalt {p} per dopje", hint_ship="", hint_best="{p} per dopje, de laagste prijs.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
     s_title="OCG — Support en handleiding", s_desc="Handleiding, abonnementen en contact voor de app OCG.",
     s_h1="Support", s_lead="Handleiding, abonnementen en contact.",
@@ -398,14 +395,14 @@ T = {
     gt_p="3D-printed valve caps: jerseys in Belgian colours, smileys and more. Now available in the OCG Shop; OCG merchandise will follow later.",
     gt_btn="Visit the shop",
     ss_eyebrow="New: OCG Shop", ss_h="Sjoepapkes — valve caps with character",
-    ss_p="Jerseys, smileys and emoji for your valve. 1 for €7.50 · 5 for €20 · free shipping in Belgium from €20.",
+    ss_p="Jerseys, smileys and emoji for your valve. 1 for €7.50 · 4 for €20 · 8 for €32 · shipping in Belgium included.",
     ss_btn="Visit the shop",
     f_tag="Ride together, without the hassle.", f_app="The app", f_more="More", f_privacy="Privacy",
     f_legal="OCG is an app by Triple Solutions BV · company number 0788.708.285",
-    g_title="OCG Shop — Sjoepapkes and OCG merchandise", g_desc="Sjoepapkes: 3D-printed valve caps for Presta and Schrader valves. Free shipping in Belgium from €20, elsewhere in the EU from €40.",
+    g_title="OCG Shop — Sjoepapkes and OCG merchandise", g_desc="Sjoepapkes: 3D-printed valve caps for Presta and Schrader valves. Shipping in Belgium included, free elsewhere in the EU from €40.",
     g_pill="Shop", g_h1="OCG Shop",
     g_lead="Little things for people who love to ride: Sjoepapkes valve caps, and OCG merchandise soon.",
-    perks=["Free shipping in Belgium from €20", "3D-printed in Belgium", "We also ship across the EU", "Pay with Bancontact"],
+    perks=["Shipping in Belgium included", "3D-printed in Belgium", "We also ship across the EU", "Pay with Bancontact"],
     chips=["All", "Sjoepapkes", "Merchandise"], chips_label="Show",
     sj_lead="3D-printed valve caps for Presta and Schrader valves. Give your bike a face of its own.",
     deal="The more you buy, the more you save — mix as you like", tier_tpl="{n} for {p}",
@@ -429,11 +426,11 @@ T = {
     pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
-    facts=["Free shipping from €20 in Belgium, from €40 elsewhere in the EU", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
-    cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Free",
+    facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
+    cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Included",
     total="Total (incl. VAT)", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.",
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
-    hint="{k} more {unit} and you pay {p} for {n}", hint_ship=" — and shipping is free", hint_best="{p} per cap and free shipping.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
+    hint="{k} more {unit} and you pay {p} per cap", hint_ship="", hint_best="{p} per cap, our lowest price.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
     s_h1="Support", s_lead="Guide, subscriptions and contact.",
     cl_title="OCG — Clubs and teams", cl_desc="How to set up a club in OCG, invite members and work with teams.",
@@ -545,14 +542,14 @@ T = {
     gt_p="Des bouchons de valve imprimés en 3D : maillots aux couleurs belges, smileys et plus encore. Désormais en vente dans la boutique OCG ; le merchandising OCG suivra plus tard.",
     gt_btn="Voir la boutique",
     ss_eyebrow="Nouveau : la boutique OCG", ss_h="Sjoepapkes — des bouchons de valve qui ont du caractère",
-    ss_p="Maillots, smileys et emoji pour votre valve. 1 pour 7,50 € · 5 pour 20 € · livraison gratuite en Belgique dès 20 €.",
+    ss_p="Maillots, smileys et emoji pour votre valve. 1 pour 7,50 € · 4 pour 20 € · 8 pour 32 € · livraison en Belgique incluse.",
     ss_btn="Voir la boutique",
     f_tag="Rouler ensemble, sans prise de tête.", f_app="L'app", f_more="Plus", f_privacy="Confidentialité",
     f_legal="OCG est une app de Triple Solutions BV · numéro d'entreprise 0788.708.285",
-    g_title="OCG Shop — Sjoepapkes et merchandising OCG", g_desc="Sjoepapkes : des bouchons de valve imprimés en 3D pour valves Presta et Schrader. Livraison gratuite en Belgique dès 20 €, ailleurs dans l'UE dès 40 €.",
+    g_title="OCG Shop — Sjoepapkes et merchandising OCG", g_desc="Sjoepapkes : des bouchons de valve imprimés en 3D pour valves Presta et Schrader. Livraison incluse en Belgique, gratuite ailleurs dans l'UE dès 40 €.",
     g_pill="Shop", g_h1="OCG Shop",
     g_lead="De petites choses pour ceux qui aiment rouler : les bouchons de valve Sjoepapkes, et bientôt le merchandising OCG.",
-    perks=["Livraison gratuite en Belgique dès 20 €", "Imprimé en 3D en Belgique", "Livraison aussi dans toute l'UE", "Paiement par Bancontact"],
+    perks=["Livraison incluse en Belgique", "Imprimé en 3D en Belgique", "Livraison aussi dans toute l'UE", "Paiement par Bancontact"],
     chips=["Tout", "Sjoepapkes", "Merchandising"], chips_label="Afficher",
     sj_lead="Des bouchons de valve imprimés en 3D, pour valves Presta et Schrader. Donnez à votre vélo un visage bien à lui.",
     deal="Plus vous en prenez, moins c'est cher — mélangez à votre guise", tier_tpl="{n} pour {p}",
@@ -576,11 +573,11 @@ T = {
     pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
-    facts=["Livraison gratuite dès 20 € en Belgique, dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
-    cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Gratuite",
+    facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
+    cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Incluse",
     total="Total (TVA comprise)", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
-    hint="Encore {k} {unit} et vous payez {p} pour {n}", hint_ship=" — et la livraison est gratuite", hint_best="{p} par bouchon et livraison gratuite.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
+    hint="Encore {k} {unit} et vous payez {p} par bouchon", hint_ship="", hint_best="{p} par bouchon, notre prix le plus bas.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
     s_h1="Support", s_lead="Guide, abonnements et contact.",
     cl_title="OCG — Clubs et équipes", cl_desc="Comment créer un club dans OCG, inviter des membres et travailler avec des équipes.",
@@ -780,7 +777,7 @@ def shop_data(lang):
     data = {
         "lang": lang,
         "staffel": SHOP["staffel"],
-        "staffelMax": SHOP.get("staffel_max"),
+        "bigOrder": SHOP.get("groot_vanaf"),
         "verzending": SHOP["verzending"],
         "valves": {v["id"]: {"name": v["naam"][lang], "color": v["kleur"]} for v in VALVES},
         "products": {p["id"]: {"name": p["naam"][lang], "img": img_src(p["fotos"][0]), "url": page_file(p["pagina"], lang),
@@ -1147,7 +1144,7 @@ def goodies(lang):
     chips = "".join(
         f'<button type="button" class="chip{" on" if k == 0 else ""}" data-filter="{cat}" aria-pressed="{"true" if k == 0 else "false"}">{label}</button>'
         for k, (cat, label) in enumerate(zip(("all", "sjoepapkes", "pakketten", "merch"), t["chips"][:2] + [t["pk_chip"]] + t["chips"][2:])))
-    tiers = "".join(f'<span>{t["tier_tpl"].format(n=n, p=money(c, lang, short=True))}</span>' for n, c in sorted(SHOP["staffel"]))
+    tiers = "".join(f'<span>{t["tier_tpl"].format(n=n, p=money(tier_price(n), lang, short=True))}</span>' for n in SHOP["tegels"])
     cards = ""
     for pr in PRODUCTS:
         name = pr["naam"][lang]
@@ -1329,8 +1326,9 @@ def product(pr):
             f'<button type="button" class="thumb{" on" if k == 0 else ""}" data-src="{img_src(f)}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{t["photo_n"].format(k + 1)}">'
             f'<img src="{img_src(f)}" alt="" loading="lazy" width="1100" height="825"></button>' for k, f in enumerate(fotos))
         tiles = ""
-        for k, (n, c) in enumerate(sorted(SHOP["staffel"])):
-            sub = money(c, lang) if n == 1 else f'{money(c, lang, short=True)} · {money(c // n, lang, short=True)} {t["per_piece"]}'
+        for k, n in enumerate(SHOP["tegels"]):
+            c = tier_price(n)
+            sub = money(c, lang) if n == 1 else f'{money(c, lang, short=True)} · {money(unit_price(n), lang, short=True)} {t["per_piece"]}'
             tiles += (f'<label class="tile{" on" if k == 0 else ""}"><input type="radio" name="pack" value="{n}"{" checked" if k == 0 else ""}>'
                       f'<b>{n} {unit(t, n)}</b><span>{sub}</span></label>')
         off = pr["_valves_off"]

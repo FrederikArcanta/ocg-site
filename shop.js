@@ -3,8 +3,9 @@
  * - Het mandje staat in localStorage ("ocg-cart-v1") als lijst van regels {p: product, v: ventiel, m: model, q: aantal}.
  *   Enkel id's: namen, foto's en prijzen komen uit de blok #shop-data van de pagina (in de taal van de pagina),
  *   zodat het mandje over pagina's en talen heen werkt.
- * - Staffel over ALLE Sjoepapkes in het mandje, gemengd, gulzig: zoveel mogelijk 5-tallen, dan 2-tallen, rest per stuk.
- * - Verzending België: kost onder de grens, gratis vanaf de grens (op het bedrag na de staffel).
+ * - Staffel over ALLE Sjoepapkes in het mandje, gemengd: stukprijs volgens de hoogste trap die het aantal haalt
+ *   (staffel = [vanaf, prijs per stuk]); elk dopje kost die stukprijs. Zo rekent Shopify (bedrag per stuk, 24/12).
+ * - Verzending België: inbegrepen (kost 0 sinds 24/12); de regel kost/gratis_vanaf blijft bruikbaar.
  * - Afrekenen (fase 3): maakt via de Storefront API een Shopify-cart aan met de variant-id's uit #shop-data
  *   (sleutel "ventiel|model") en stuurt door naar de Shopify-checkout. Staffel, verzending en btw rekent Shopify zelf.
  *   Het cart-id blijft bewaard ("ocg-cart-sf"): is die cart bij een volgend bezoek weg (bestelling afgerond of
@@ -20,22 +21,19 @@
   var MAX_QTY = 99;
 
   // ---------------------------------------------------------------- rekenregels (zonder DOM, ook in Node te testen)
-  // Boven cap (staffelMax, 20) de gewone prijs per stuk: zo staan de kortingen in Shopify.
-  function priceFor(n, staffel, cap) {
-    // Vanaf cap (20) de stukprijs van die trap voor elk dopje (€4), zoals de korting in Shopify. Zelfde als tier_price() in build.py.
-    if (cap && n > cap) return Math.round(n * priceFor(cap, staffel) / cap);
-    var total = 0;
-    for (var i = 0; i < staffel.length; i++) {
-      var size = staffel[i][0], price = staffel[i][1];
-      total += Math.floor(n / size) * price;
-      n = n % size;
-    }
-    return total;
+  // Stukprijs bij n dopjes: de hoogste trap die n haalt. Zelfde als unit_price() in build.py.
+  function unitFor(n, staffel) {
+    var best = staffel[0];
+    for (var i = 0; i < staffel.length; i++) if (staffel[i][0] <= Math.max(n, 1) && staffel[i][0] >= best[0]) best = staffel[i];
+    return best[1];
   }
+
+  // Prijs voor n dopjes: n × stukprijs. Zelfde als tier_price() in build.py.
+  function priceFor(n, staffel) { return n * unitFor(n, staffel); }
 
   function linePrice(l, p) { return p.prices && l.m && p.prices[l.m] != null ? p.prices[l.m] : p.price; }
 
-  function totals(lines, products, staffel, verzending, cap) {
+  function totals(lines, products, staffel, verzending) {
     var count = 0, list = 0, pkt = 0, pktCount = 0;
     lines.forEach(function (l) {
       var p = products[l.p];
@@ -44,7 +42,7 @@
       count += l.q;
       list += l.q * p.price;
     });
-    var sub = priceFor(count, staffel, cap);
+    var sub = priceFor(count, staffel);
     // Gratis verzending op het hele bedrag, pakketten inbegrepen: zo rekent Shopify (getest 22/12, 1 dopje + Seats 50).
     var ship = count === 0 ? 0 : (sub + pkt >= verzending.gratis_vanaf ? 0 : verzending.kost);
     // count = Sjoepapkes (staffel, verzending); all = alles in het mandje (badge).
@@ -52,12 +50,12 @@
              pkt: pkt, ship: ship, total: sub + ship + pkt };
   }
 
-  // Volgende staffelstap: naar het volgende 5-tal, of bij één los dopje naar het volgende 2-tal.
-  function nextStep(count, staffel, cap) {
-    var r = count % 5;
-    if (count === 0 || r === 0 || (cap && count >= cap)) return null;
-    var k = r === 1 ? 1 : 5 - r;
-    return { k: k, n: count + k, price: priceFor(count + k, staffel, cap) };
+  // Volgende staffelstap: de eerstvolgende trap boven het huidige aantal (null als de laagste stukprijs al geldt).
+  function nextStep(count, staffel) {
+    if (count === 0) return null;
+    var next = null;
+    for (var i = 0; i < staffel.length; i++) if (staffel[i][0] > count && (!next || staffel[i][0] < next[0])) next = staffel[i];
+    return next ? { k: next[0] - count, n: next[0], unit: next[1] } : null;
   }
 
   // Btw-nummer: Belgisch met controle (mod 97), anders een EU-vorm (landcode + 2 tot 12 tekens).
@@ -74,7 +72,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { priceFor: priceFor, totals: totals, nextStep: nextStep, linePrice: linePrice, normVat: normVat };
+    module.exports = { priceFor: priceFor, unitFor: unitFor, totals: totals, nextStep: nextStep, linePrice: linePrice, normVat: normVat };
     return;
   }
 
@@ -166,7 +164,7 @@
   var lastFocus = null;
 
   function render() {
-    var s = totals(lines, D.products, D.staffel, D.verzending, D.staffelMax);
+    var s = totals(lines, D.products, D.staffel, D.verzending);
     document.querySelectorAll('[data-cart-badge]').forEach(function (b) { b.textContent = s.all; });
     openers.forEach(function (b) { b.setAttribute('aria-label', T.cart + ' (' + s.all + ')'); });
     $('[data-cart-count]').textContent = s.all;
@@ -227,7 +225,7 @@
     $('[data-cart-foot]').hidden = empty;
 
     var hint = $('[data-cart-hint]');
-    var step = nextStep(s.count, D.staffel, D.staffelMax);
+    var step = nextStep(s.count, D.staffel);
     $('[data-cart-pkt]').hidden = s.pktCount === 0;
     $('[data-cart-consent-row]').hidden = s.pktCount === 0;
     $('[data-cart-ship-row]').hidden = s.count === 0;
@@ -236,12 +234,10 @@
     else {
       hint.hidden = false;
       if (step) {
-        var txt = fill(T.hint, { k: step.k, unit: unit(step.k), p: moneyShort(step.price), n: step.n });
-        if (s.ship > 0 && step.price >= D.verzending.gratis_vanaf) txt += T.hint_ship;
-        hint.textContent = txt + '.';
+        hint.textContent = fill(T.hint, { k: step.k, unit: unit(step.k), p: moneyShort(step.unit), n: step.n }) + '.';
       } else {
-        hint.textContent = D.staffelMax && s.count > D.staffelMax ? fill(T.big_order, { n: D.staffelMax })
-          : fill(T.hint_best, { p: moneyShort(priceFor(5, D.staffel) / 5) });
+        hint.textContent = D.bigOrder && s.count > D.bigOrder ? fill(T.big_order, { n: D.bigOrder })
+          : fill(T.hint_best, { p: moneyShort(unitFor(s.count, D.staffel)) });
       }
     }
 

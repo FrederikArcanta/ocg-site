@@ -95,7 +95,7 @@ If you order as a business or club, for your activity, the statutory right of wi
 ## D. Shipping
 
 - We ship to addresses in Belgium and in the other countries of the European Union.
-- Belgium: shipping costs €6, free from €20. Delivery within 2–4 working days after payment.
+- Belgium: shipping is included in the price. Delivery within 2–4 working days after payment.
 - Other EU countries: shipping costs €10, free from €40. Delivery time depends on the country.
 - Package codes are not shipped: you receive them by email (see Terms of sale, point 4).
 - If your parcel is damaged or does not arrive, email info@opencyclinggroup.com with your order number.

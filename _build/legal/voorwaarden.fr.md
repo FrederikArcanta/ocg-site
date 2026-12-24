@@ -104,7 +104,7 @@ s'applique pas.
 ## D. Livraison
 
 - Nous livrons à des adresses en Belgique et dans les autres pays de l'Union européenne.
-- Belgique : l'envoi coûte 6 €, gratuit dès 20 €. Livraison dans les 2 à 4 jours ouvrables après le paiement.
+- Belgique : l'envoi est inclus dans le prix. Livraison dans les 2 à 4 jours ouvrables après le paiement.
 - Autres pays de l'UE : l'envoi coûte 10 €, gratuit dès 40 €. Le délai de livraison dépend du pays.
 - Les codes de forfait ne sont pas envoyés par la poste : vous les recevez par e-mail (voir Conditions
   générales de vente, point 4).
