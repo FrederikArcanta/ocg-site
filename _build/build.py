@@ -282,14 +282,14 @@ T = {
     org_card_p_soon='Ambassadeurspakketten koop je binnenkort in de OCG Shop. Wil je nu al starten? Neem contact met ons op.',
     org_btn_soon='Neem contact op',
     org_link_soon='Bekijk de pakketten',
-    pk_chip="Ambassadeur", pk_eyebrow="Voor clubs en organisatoren", pk_h2="Ambassadeur", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail en geeft die in de app in.", pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeur", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
+    pk_chip="Ambassadeur", pk_eyebrow="Voor clubs en organisatoren", pk_h2="Ambassadeur", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail; je eerste geef je in de app in, daarna kan dat ook in het beheer.", pk_beheer='Al ambassadeur? Seats, pakketcodes en leden beheer je ook op je computer: <a href="{account}">Mijn account › Beheer voor ambassadeurs</a>.', pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeur", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
     less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
     facts=["Verzending in België inbegrepen, in de rest van de EU gratis vanaf €40", "Op bestelling geprint, in België in 2–4 dagen bij je", "Mix gerust: de korting geldt op je hele mandje"],
     # winkelmandje (lade)
     cart="Winkelmandje", close="Sluiten", empty="Je winkelmandje is leeg.", to_shop="Naar de shop", discount="Staffelkorting", ship="Verzending (België)", ship_eu="Buiten België: €10, gratis vanaf €40. Het juiste bedrag zie je bij het afrekenen.", free="Inbegrepen",
-    total="Totaal (incl. btw)", qty_total="{n} {unit}: {p} · {u} per stuk", qty_cart="Met de {c} in je mandje: {n} dopjes voor {p}.", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.", account="Mijn account", ac_title='Mijn account — OCG Shop', ac_desc='Je account in de OCG Shop: je bestellingen en je gegevens op één plek.', ac_h1='Mijn account', ac_lead='Je account in de OCG Shop: je bestellingen en je gegevens op één plek.', ac_items=[('Je bestellingen', 'Bekijk wat je besteld hebt en hoe ver je bestelling staat.'), ('Je adressen', 'Bewaar je adres, dan gaat afrekenen de volgende keer sneller.'), ('Geen wachtwoord', 'Je logt in met je e-mailadres en een code die je per mail krijgt.')], ac_btn='Inloggen of account aanmaken', ac_mail='Gebruik het e-mailadres van je bestelling.', ac_app='Je account in de OCG Shop staat los van je account in de OCG-app. Pakketcodes krijg je per mail; je geeft ze in de app in.', ac_shopify='Inloggen gebeurt op de beveiligde pagina van Shopify, het platform achter de OCG Shop.',
+    total="Totaal (incl. btw)", qty_total="{n} {unit}: {p} · {u} per stuk", qty_cart="Met de {c} in je mandje: {n} dopjes voor {p}.", biz_h="Bestellen als bedrijf of club", biz_p="Vul hieronder je btw- of ondernemingsnummer in. De naam van je bedrijf of club vul je in bij het afrekenen.", vat_lbl="Btw- of ondernemingsnummer", vat_err="Dit btw-nummer klopt niet. Gebruik de vorm BE0123456789.", account="Mijn account", ac_title='Mijn account — OCG', ac_desc='Je bestellingen in de OCG Shop, of het beheer van je ambassadeursclubs.', ac_h1='Mijn account', ac_lead='Je bestellingen in de shop, of het beheer van je ambassadeursclubs.', ac_shop_pill='OCG Shop', ac_shop_h='Mijn bestellingen', ac_shop_p='Je bestellingen en je adressen. Je logt in met je e-mailadres en een code die je per mail krijgt.', ac_btn='Naar mijn shopaccount', ac_mail='Gebruik het e-mailadres van je bestelling.', ac_beh_pill='Voor ambassadeurs', ac_beh_h='Beheer voor ambassadeurs', ac_beh_p='Voor eigenaars en beheerders van een ambassadeursclub: seats, pakketcodes, leden, uitnodigingscodes en teams, op je computer.', ac_beh_btn='Naar het beheer', ac_beh_login='Log in met je OCG-account, hetzelfde als in de app.', ac_app='Ambassadeur word je in de OCG-app: geef je eerste pakketcode in bij <strong>Clubs › Toetreden met code</strong>. Daarna kan je ook in het beheer verder. Pakketcodes krijg je per mail.', ac_shopify='Je shopaccount en je OCG-account staan los van elkaar. Inloggen in de shop gebeurt op de beveiligde pagina van Shopify, het platform achter de OCG Shop.',
     checkout="Afrekenen", pay="Veilig betalen met Bancontact of kaart", checkout_soon="Afrekenen kan binnenkort.", checkout_busy="Even geduld, je gaat naar de beveiligde betaalpagina…", checkout_err="Afrekenen lukte niet. Probeer het opnieuw, of mail naar info@opencyclinggroup.com.", remove="Verwijderen",
     hint="Nog {k} {unit} en je betaalt {p} per dopje", hint_ship="", hint_best="{p} per dopje, de laagste prijs.", big_order='Meer dan {n} dopjes nodig? Contacteer ons via info@opencyclinggroup.com voor een grote bestelling.',
     # support
@@ -433,12 +433,12 @@ T = {
     org_card_p_soon='Ambassador packages will soon be available in the OCG Shop. Want to start now? Get in touch.',
     org_btn_soon='Get in touch',
     org_link_soon='See the packages',
-    pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email and enter it in the app.", pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
+    pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email; you enter the first one in the app, after that also in the management.", pk_beheer='Already an ambassador? You can also manage seats, package codes and members on your computer: <a href="{account}">My account › Management for ambassadors</a>.', pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
     cart="Basket", close="Close", empty="Your basket is empty.", to_shop="Go to the shop", discount="Volume discount", ship="Shipping (Belgium)", ship_eu="Outside Belgium: €10, free from €40. You see the exact amount at checkout.", free="Included",
-    total="Total (incl. VAT)", qty_total="{n} {unit}: {p} · {u} per cap", qty_cart="With the {c} in your basket: {n} caps for {p}.", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.", account="My account", ac_title='My account — OCG Shop', ac_desc='Your OCG Shop account: your orders and details in one place.', ac_h1='My account', ac_lead='Your OCG Shop account: your orders and details in one place.', ac_items=[('Your orders', 'See what you ordered and where your order stands.'), ('Your addresses', 'Save your address so checkout is quicker next time.'), ('No password', 'You sign in with your email address and a code we send you by email.')], ac_btn='Sign in or create an account', ac_mail='Use the email address of your order.', ac_app='Your OCG Shop account is separate from your account in the OCG app. Package codes come by email; you enter them in the app.', ac_shopify='You sign in on the secure page of Shopify, the platform behind the OCG Shop.',
+    total="Total (incl. VAT)", qty_total="{n} {unit}: {p} · {u} per cap", qty_cart="With the {c} in your basket: {n} caps for {p}.", biz_h="Order as a business or club", biz_p="Enter your VAT or company number below. You add the name of your business or club at checkout.", vat_lbl="VAT or company number", vat_err="This VAT number does not look right. Use the format BE0123456789.", account="My account", ac_title='My account — OCG', ac_desc='Your orders in the OCG Shop, or the management of your ambassador clubs.', ac_h1='My account', ac_lead='Your orders in the shop, or the management of your ambassador clubs.', ac_shop_pill='OCG Shop', ac_shop_h='My orders', ac_shop_p='Your orders and your addresses. You sign in with your email address and a code we send you by email.', ac_btn='To my shop account', ac_mail='Use the email address of your order.', ac_beh_pill='For ambassadors', ac_beh_h='Management for ambassadors', ac_beh_p='For owners and admins of an ambassador club: seats, package codes, members, invite codes and teams, on your computer.', ac_beh_btn='To the management', ac_beh_login='Sign in with your OCG account, the same as in the app.', ac_app='You become an ambassador in the OCG app: enter your first package code under <strong>Clubs › Join with code</strong>. After that you can also continue in the management. Package codes come by email.', ac_shopify='Your shop account and your OCG account are separate. You sign in to the shop on the secure page of Shopify, the platform behind the OCG Shop.',
     checkout="Checkout", pay="Secure payment with Bancontact or card", checkout_soon="Checkout is coming soon.", checkout_busy="One moment, taking you to the secure payment page…", checkout_err="Checkout did not go through. Please try again, or email info@opencyclinggroup.com.", remove="Remove",
     hint="{k} more {unit} and you pay {p} per cap", hint_ship="", hint_best="{p} per cap, our lowest price.", big_order='Need more than {n} caps? Contact us at info@opencyclinggroup.com for a large order.',
     s_title="OCG — Support and guide", s_desc="Guide, subscriptions and contact for the OCG app.",
@@ -580,12 +580,12 @@ T = {
     org_card_p_soon='Les forfaits ambassadeur seront bientôt en vente dans la boutique OCG. Vous voulez commencer dès maintenant ? Contactez-nous.',
     org_btn_soon='Nous contacter',
     org_link_soon='Voir les forfaits',
-    pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail et le saisissez dans l'app.", pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
+    pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail ; le premier se saisit dans l'app, ensuite aussi dans la gestion.", pk_beheer='Déjà ambassadeur ? Gérez aussi vos places, codes de forfait et membres sur votre ordinateur : <a href="{account}">Mon compte › Gestion pour les ambassadeurs</a>.', pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
     cart="Panier", close="Fermer", empty="Votre panier est vide.", to_shop="Voir la boutique", discount="Remise sur quantité", ship="Livraison (Belgique)", ship_eu="Hors de Belgique : 10 €, gratuite dès 40 €. Le montant exact s'affiche au paiement.", free="Incluse",
-    total="Total (TVA comprise)", qty_total="{n} {unit} : {p} · {u} la pièce", qty_cart="Avec les {c} de votre panier : {n} bouchons pour {p}.", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.", account="Mon compte", ac_title='Mon compte — OCG Shop', ac_desc='Votre compte OCG Shop : vos commandes et vos données au même endroit.', ac_h1='Mon compte', ac_lead='Votre compte OCG Shop : vos commandes et vos données au même endroit.', ac_items=[('Vos commandes', 'Voyez ce que vous avez commandé et où en est votre commande.'), ('Vos adresses', 'Enregistrez votre adresse : le paiement sera plus rapide la prochaine fois.'), ('Pas de mot de passe', 'Vous vous connectez avec votre adresse e-mail et un code reçu par e-mail.')], ac_btn='Se connecter ou créer un compte', ac_mail="Utilisez l'adresse e-mail de votre commande.", ac_app="Votre compte OCG Shop est distinct de votre compte dans l'app OCG. Les codes de forfait arrivent par e-mail ; vous les saisissez dans l'app.", ac_shopify="La connexion se fait sur la page sécurisée de Shopify, la plateforme derrière l'OCG Shop.",
+    total="Total (TVA comprise)", qty_total="{n} {unit} : {p} · {u} la pièce", qty_cart="Avec les {c} de votre panier : {n} bouchons pour {p}.", biz_h="Commander en tant qu'entreprise ou club", biz_p="Indiquez ci-dessous votre numéro de TVA ou d'entreprise. Le nom de votre entreprise ou club se saisit au moment de payer.", vat_lbl="Numéro de TVA ou d'entreprise", vat_err="Ce numéro de TVA ne semble pas correct. Utilisez le format BE0123456789.", account="Mon compte", ac_title='Mon compte — OCG', ac_desc='Vos commandes dans l’OCG Shop, ou la gestion de vos clubs ambassadeur.', ac_h1='Mon compte', ac_lead='Vos commandes dans la boutique, ou la gestion de vos clubs ambassadeur.', ac_shop_pill='OCG Shop', ac_shop_h='Mes commandes', ac_shop_p='Vos commandes et vos adresses. Vous vous connectez avec votre adresse e-mail et un code reçu par e-mail.', ac_btn='Vers mon compte boutique', ac_mail="Utilisez l'adresse e-mail de votre commande.", ac_beh_pill='Pour les ambassadeurs', ac_beh_h='Gestion pour les ambassadeurs', ac_beh_p="Pour les propriétaires et administrateurs d'un club ambassadeur : places, codes de forfait, membres, codes d'invitation et équipes, sur votre ordinateur.", ac_beh_btn='Vers la gestion', ac_beh_login="Connectez-vous avec votre compte OCG, le même que dans l'app.", ac_app="On devient ambassadeur dans l'app OCG : saisissez votre premier code de forfait sous <strong>Clubs › « Toetreden met code »</strong> (« Join with code » en anglais). Ensuite, vous pouvez aussi continuer dans la gestion. Les codes de forfait arrivent par e-mail.", ac_shopify="Votre compte boutique et votre compte OCG sont distincts. La connexion à la boutique se fait sur la page sécurisée de Shopify, la plateforme derrière l'OCG Shop.",
     checkout="Passer commande", pay="Paiement sécurisé par Bancontact ou carte", checkout_soon="Le paiement en ligne arrive bientôt.", checkout_busy="Un instant, vous allez vers la page de paiement sécurisée…", checkout_err="Le paiement n'a pas abouti. Réessayez ou écrivez à info@opencyclinggroup.com.", remove="Supprimer",
     hint="Encore {k} {unit} et vous payez {p} par bouchon", hint_ship="", hint_best="{p} par bouchon, notre prix le plus bas.", big_order="Besoin de plus de {n} bouchons ? Contactez-nous à info@opencyclinggroup.com pour une grosse commande.",
     s_title="OCG — Support et guide", s_desc="Guide, abonnements et contact pour l'app OCG.",
@@ -1287,6 +1287,7 @@ def pakket_section(lang):
       </div>
       <div class="shop-grid">{cards}</div>
       <p class="pkt-mail"><span aria-hidden="true">✉</span><span>{t['pk_mail']}</span></p>
+      <p class="acct-note">{t['pk_beheer'].format(account=page_file('account', lang))}</p>
     </div>'''
 
 
@@ -1527,10 +1528,12 @@ def voorwaarden(lang):
 ''' + footer(t, lang)
 
 
+BEHEER_URL = "https://beheer.opencyclinggroup.com"
+
+
 def account(lang):
-    """Mijn account: uitleg over het shopaccount, daarna door naar de klantaccount van Shopify (24/12)."""
+    """Mijn account: keuze tussen het shopaccount (Shopify) en het Beheer voor ambassadeurs (OCG-login), render F1 (24/12)."""
     t = T[lang]
-    items = "".join(f'<li><b>{h}</b><span>{p}</span></li>' for h, p in t["ac_items"])
     return head(t, t["ac_title"], t["ac_desc"], "account", lang) + nav(t, "account", lang) + f'''
 <main>
 <section class="page-hero">
@@ -1541,11 +1544,22 @@ def account(lang):
 </section>
 
 <section class="alt">
-  <div class="wrap acct">
-    <ul class="acct-list">{items}</ul>
-    <div class="acct-go">
-      <a class="btn btn-primary" href="{account_url(lang)}">{ICON['user']}{t['ac_btn']}</a>
-      <p>{t['ac_mail']}</p>
+  <div class="wrap acct acct-wide">
+    <div class="acct-two">
+      <div class="acct-card">
+        <span class="pill soft">{t['ac_shop_pill']}</span>
+        <b>{t['ac_shop_h']}</b>
+        <span>{t['ac_shop_p']}</span>
+        <a class="btn btn-primary" href="{account_url(lang)}">{ICON['user']}{t['ac_btn']}</a>
+        <small>{t['ac_mail']}</small>
+      </div>
+      <div class="acct-card acct-card-beheer">
+        <span class="pill">{t['ac_beh_pill']}</span>
+        <b>{t['ac_beh_h']}</b>
+        <span>{t['ac_beh_p']}</span>
+        <a class="btn btn-yellow" href="{BEHEER_URL}">{t['ac_beh_btn']}</a>
+        <small>{t['ac_beh_login']}</small>
+      </div>
     </div>
     <p class="acct-note">{t['ac_app']}</p>
     <p class="acct-note small">{t['ac_shopify']}</p>
