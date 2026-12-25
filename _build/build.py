@@ -833,7 +833,7 @@ def cart_drawer(t, lang):
     <div class="sum total"><span>{t['total']}</span><span data-cart-total></span></div>
     <label class="biz"><input type="checkbox" data-cart-biz><span class="box" aria-hidden="true"></span><span><b>{t['biz_h']}</b><br>{t['biz_p']}</span></label>
     <div class="biz-vat" data-cart-vat-row hidden><label for="cart-vat-{lang}">{t['vat_lbl']}</label><input id="cart-vat-{lang}" data-cart-vat type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="BE0123456789"></div>
-    <label class="biz consent" data-cart-consent-row hidden><input type="checkbox" data-cart-consent><span class="box" aria-hidden="true"></span><span>{t['consent']}</span></label>
+    <label class="biz consent" data-cart-consent-row hidden><input type="checkbox" data-cart-consent autocomplete="off"><span class="box" aria-hidden="true"></span><span>{t['consent']}</span></label>
     <button type="button" class="btn btn-primary" data-cart-checkout>{t['checkout']}</button>
     <p class="checkout-msg" data-cart-msg role="status"></p>
     <p class="pay">{t['pay']}</p>

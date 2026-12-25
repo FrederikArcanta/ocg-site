@@ -423,6 +423,11 @@
     var ok = normVat(this.value);
     if (ok) this.value = ok;
   });
+  // Het akkoord voor pakketcodes is telkens een eigen handeling: nooit vooraf aangevinkt, ook niet als de browser het
+  // vakje terugzet (herladen, of terug uit de checkout via de bfcache).
+  function resetConsent() { var c = $('[data-cart-consent]'); if (c) c.checked = false; }
+  resetConsent();
+  window.addEventListener('pageshow', resetConsent);
   $('[data-cart-consent]').addEventListener('change', function () {
     if (this.checked && $('[data-cart-msg]').textContent === T.consent_err) $('[data-cart-msg]').textContent = '';
   });
