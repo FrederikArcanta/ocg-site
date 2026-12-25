@@ -34,11 +34,12 @@
       <h1>Club</h1>
       <p class="lead">Eén extra ambassadeursclub, zonder seats.</p>
       <p class="big">€60,50 <small>incl. btw</small></p>
-      <form class="buy-form" data-product="club" data-closed>
+      <form class="buy-form" data-product="club">
         
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Binnenkort te koop</button></div>
-        <p class="soon-note">Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Minder">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Aantal"><button type="button" data-step="1" aria-label="Meer">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>In winkelmandje</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Seats geef je uit Shared aan de club, of je wijst een Seats-pakket toe aan die club.</li><li><i aria-hidden="true">✓</i>Een jaar geldig vanaf het ingeven van de code.</li><li><i aria-hidden="true">✓</i>Altijd eerst gebruikt wat het eerst vervalt.</li><li><i aria-hidden="true">✓</i>Geef eerst je startpakket Ambassadeur in.</li><li><i aria-hidden="true">✓</i>Je krijgt een pakketcode per mail, binnen 14 dagen in te geven.</li></ul>
     </div>

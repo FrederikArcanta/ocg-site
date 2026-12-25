@@ -34,11 +34,12 @@
       <h1>Club</h1>
       <p class="lead">One extra ambassador club, without seats.</p>
       <p class="big">€60.50 <small>incl. VAT</small></p>
-      <form class="buy-form" data-product="club" data-closed>
+      <form class="buy-form" data-product="club">
         
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Coming soon</button></div>
-        <p class="soon-note">Ambassador packages go on sale once the new version of the OCG app is out.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="More">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to basket</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Give the club seats from Shared, or assign a Seats pack to that club.</li><li><i aria-hidden="true">✓</i>Valid for one year from the day you enter the code.</li><li><i aria-hidden="true">✓</i>Whatever expires first is always used first.</li><li><i aria-hidden="true">✓</i>Enter your Ambassador starter pack first.</li><li><i aria-hidden="true">✓</i>You receive a package code by email, to enter within 14 days.</li></ul>
     </div>

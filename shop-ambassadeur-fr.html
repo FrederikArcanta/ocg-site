@@ -34,11 +34,12 @@
       <h1>Forfait de démarrage Ambassadeur (club + 50 seats)</h1>
       <p class="lead">Lancez votre club ambassadeur : 1 club avec 50 seats qui appartiennent à ce club.</p>
       <p class="big">96,80 € <small>TVA incl.</small></p>
-      <form class="buy-form" data-product="ambassadeur" data-closed>
+      <form class="buy-form" data-product="ambassadeur">
         
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Bientôt en vente</button></div>
-        <p class="soon-note">Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantité"><button type="button" data-step="1" aria-label="Plus">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Ajouter au panier</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Vous pouvez acheter plusieurs forfaits de démarrage : chacun donne un club avec ses propres 50 seats.</li><li><i aria-hidden="true">✓</i>Les seats d'un forfait de démarrage appartiennent à ce club : ils expirent avec le club et ne sont pas reportés à l'année suivante. Vous ne pouvez pas les transférer vers Shared ni vers un autre club.</li><li><i aria-hidden="true">✓</i>Pour prolonger après un an : avec un nouveau forfait de démarrage, ou avec un club séparé et des seats de Shared.</li><li><i aria-hidden="true">✓</i>Si vous avez plusieurs forfaits, ce qui expire en premier est toujours utilisé en premier.</li><li><i aria-hidden="true">✓</i>Nécessite Rider+.</li><li><i aria-hidden="true">✓</i>Vous recevez un code de forfait par e-mail. Saisissez-le dans l'app OCG dans les 14 jours ; votre forfait court un an à partir de la saisie.</li></ul>
     </div>

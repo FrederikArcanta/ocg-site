@@ -34,11 +34,12 @@
       <h1>Ambassadeur startpakket (club + 50 seats)</h1>
       <p class="lead">Start je ambassadeursclub: 1 club met 50 seats die bij die club horen.</p>
       <p class="big">€96,80 <small>incl. btw</small></p>
-      <form class="buy-form" data-product="ambassadeur" data-closed>
+      <form class="buy-form" data-product="ambassadeur">
         
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Binnenkort te koop</button></div>
-        <p class="soon-note">Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Minder">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Aantal"><button type="button" data-step="1" aria-label="Meer">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>In winkelmandje</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Meerdere startpakketten kan: elk geeft een club met haar eigen 50 seats.</li><li><i aria-hidden="true">✓</i>De seats van een startpakket horen bij die club: ze vervallen samen met de club en gaan niet over naar een volgend jaar. Je kan ze niet naar Shared of naar een andere club overdragen.</li><li><i aria-hidden="true">✓</i>Verlengen na een jaar: met een nieuw startpakket, of met een losse club en seats uit Shared.</li><li><i aria-hidden="true">✓</i>Heb je meerdere pakketten, dan wordt altijd eerst gebruikt wat het eerst vervalt.</li><li><i aria-hidden="true">✓</i>Vraagt Rider+.</li><li><i aria-hidden="true">✓</i>Je krijgt een pakketcode per mail. Geef die binnen 14 dagen in de OCG-app in; je pakket loopt een jaar vanaf het ingeven.</li></ul>
     </div>

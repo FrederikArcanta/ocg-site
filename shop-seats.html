@@ -34,11 +34,12 @@
       <h1>Seats</h1>
       <p class="lead">Extra seats voor je ambassadeursclubs: 50, 100, 200, 500 of 1000.</p>
       <p class="big"><small>vanaf</small> €72,60</p>
-      <form class="buy-form" data-product="seats" data-closed>
+      <form class="buy-form" data-product="seats">
         <fieldset><legend class="lbl">Aantal seats</legend><div class="tiles"><label class="tile on"><input type="radio" name="model" value="50" data-name="50 seats" checked><b>50 seats</b><span>€72,60</span></label><label class="tile"><input type="radio" name="model" value="100" data-name="100 seats"><b>100 seats</b><span>€121,00</span></label><label class="tile"><input type="radio" name="model" value="200" data-name="200 seats"><b>200 seats</b><span>€217,80</span></label><label class="tile"><input type="radio" name="model" value="500" data-name="500 seats"><b>500 seats</b><span>€484,00</span></label><label class="tile"><input type="radio" name="model" value="1000" data-name="1000 seats"><b>1000 seats</b><span>€907,50</span></label></div></fieldset>
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Binnenkort te koop</button></div>
-        <p class="soon-note">Ambassadeurspakketten zijn te koop zodra de nieuwe versie van de OCG-app er is.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Minder">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Aantal"><button type="button" data-step="1" aria-label="Meer">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>In winkelmandje</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Bij het ingeven kies je: in Shared (voor al je clubs) of bij één club.</li><li><i aria-hidden="true">✓</i>Seats uit Shared kan je later nog aan een club geven. Seats van een club gaan niet terug naar Shared.</li><li><i aria-hidden="true">✓</i>Altijd eerst gebruikt wat het eerst vervalt.</li><li><i aria-hidden="true">✓</i>Geef eerst je startpakket Ambassadeur in.</li><li><i aria-hidden="true">✓</i>Je krijgt een pakketcode per mail, binnen 14 dagen in te geven.</li><li><i aria-hidden="true">✓</i>Seats zijn een jaar geldig vanaf het ingeven van de code.</li><li><i aria-hidden="true">✓</i>Wijs je ze toe aan een club, dan volgen ze de einddatum van die club.</li></ul>
     </div>

@@ -1,7 +1,7 @@
 {
   "_uitleg": "Productbestand van de site. Sjoepapkes komen uit Shopify (zie _producten); pakketten staan nog hier. Bedragen in eurocent, incl. btw. Teksten per taal (nl/en/fr). Na een wijziging: python3 _build/build.py.",
   "_verkoop": "Schakelaars per onderdeel. false = te zien, maar 'binnenkort': geen mandje, geen koopknop. Ambassadeur pas op true als app 1.5 uit is (beslist 22/12).",
-  "verkoop": {"sjoepapkes": true, "pakketten": false},
+  "verkoop": {"sjoepapkes": true, "pakketten": true},
   "_staffel": "Stukprijs in eurocent vanaf zoveel Sjoepapkes, gemengd over het hele mandje: [vanaf, prijs per stuk]. Meer kopen geeft nooit een hogere stukprijs en nooit een lager totaal. Zo staat het in Shopify: 5 automatische kortingen 'Sjoepapkes vanaf N: €X per stuk' (bedrag per stuk, de hoogste trap wint). Beslist 24/12, met verzending in België inbegrepen.",
   "staffel": [[1, 750], [2, 600], [3, 550], [4, 500], [6, 450], [8, 400]],
   "_tegels": "Aantallen als keuzetegel op de productpagina en in de prijsregel van de shop.",

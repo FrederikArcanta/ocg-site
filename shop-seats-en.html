@@ -34,11 +34,12 @@
       <h1>Seats</h1>
       <p class="lead">Extra seats for your ambassador clubs: 50, 100, 200, 500 or 1000.</p>
       <p class="big"><small>from</small> €72.60</p>
-      <form class="buy-form" data-product="seats" data-closed>
+      <form class="buy-form" data-product="seats">
         <fieldset><legend class="lbl">Number of seats</legend><div class="tiles"><label class="tile on"><input type="radio" name="model" value="50" data-name="50 seats" checked><b>50 seats</b><span>€72.60</span></label><label class="tile"><input type="radio" name="model" value="100" data-name="100 seats"><b>100 seats</b><span>€121.00</span></label><label class="tile"><input type="radio" name="model" value="200" data-name="200 seats"><b>200 seats</b><span>€217.80</span></label><label class="tile"><input type="radio" name="model" value="500" data-name="500 seats"><b>500 seats</b><span>€484.00</span></label><label class="tile"><input type="radio" name="model" value="1000" data-name="1000 seats"><b>1000 seats</b><span>€907.50</span></label></div></fieldset>
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Coming soon</button></div>
-        <p class="soon-note">Ambassador packages go on sale once the new version of the OCG app is out.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="More">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Add to basket</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>When you enter the code, you choose: in Shared (for all your clubs) or with one club.</li><li><i aria-hidden="true">✓</i>Seats in Shared can still go to a club later. Seats of a club do not go back to Shared.</li><li><i aria-hidden="true">✓</i>Whatever expires first is always used first.</li><li><i aria-hidden="true">✓</i>Enter your Ambassador starter pack first.</li><li><i aria-hidden="true">✓</i>You receive a package code by email, to enter within 14 days.</li><li><i aria-hidden="true">✓</i>Seats are valid for one year from the day you enter the code.</li><li><i aria-hidden="true">✓</i>Once you assign them to a club, they follow that club's end date.</li></ul>
     </div>

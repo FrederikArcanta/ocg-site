@@ -34,11 +34,12 @@
       <h1>Team</h1>
       <p class="lead">Une équipe en plus dans un club ambassadeur, au-delà des 5 standard.</p>
       <p class="big">12,10 € <small>TVA incl.</small></p>
-      <form class="buy-form" data-product="team" data-closed>
+      <form class="buy-form" data-product="team">
         
-        <input type="hidden" name="qty" value="1">
-        <div class="buy"><button type="button" class="btn btn-soon" disabled>Bientôt en vente</button></div>
-        <p class="soon-note">Les forfaits ambassadeur seront en vente dès la sortie de la nouvelle version de l'app OCG.</p>
+        <div class="buy">
+          <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" name="qty" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantité"><button type="button" data-step="1" aria-label="Plus">+</button></div>
+          <button type="submit" class="btn btn-yellow" data-add><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Ajouter au panier</button>
+        </div>
       </form>
       <ul class="facts"><li><i aria-hidden="true">✓</i>Vous saisissez le code dans l'écran ambassadeur, au niveau du club.</li><li><i aria-hidden="true">✓</i>Court jusqu'à la date de fin de ce club.</li><li><i aria-hidden="true">✓</i>Saisissez d'abord votre forfait de démarrage Ambassadeur.</li><li><i aria-hidden="true">✓</i>Vous recevez un code de forfait par e-mail, à saisir dans les 14 jours.</li></ul>
     </div>
