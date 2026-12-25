@@ -1634,14 +1634,14 @@ def account(lang):
         <span class="pill soft">{t['ac_shop_pill']}</span>
         <b>{t['ac_shop_h']}</b>
         <span>{t['ac_shop_p']}</span>
-        <a class="btn btn-primary" href="{account_url(lang)}">{ICON['user']}{t['ac_btn']}</a>
+        <a class="btn btn-primary" href="{account_url(lang)}" target="_blank" rel="noopener">{ICON['user']}{t['ac_btn']}</a>
         <small>{t['ac_mail']}</small>
       </div>
       <div class="acct-card acct-card-beheer">
         <span class="pill">{t['ac_beh_pill']}</span>
         <b>{t['ac_beh_h']}</b>
         <span>{t['ac_beh_p']}</span>
-        <a class="btn btn-yellow" href="{BEHEER_URL}">{t['ac_beh_btn']}</a>
+        <a class="btn btn-yellow" href="{BEHEER_URL}" target="_blank" rel="noopener">{t['ac_beh_btn']}</a>
         <small>{t['ac_beh_login']}</small>
       </div>
     </div>
