@@ -58,8 +58,21 @@
     return next ? { k: next[0] - count, n: next[0], unit: next[1] } : null;
   }
 
+  // Btw-nummer: Belgisch met controle (mod 97), anders een EU-vorm (landcode + 2 tot 12 tekens).
+  // Enkel cijfers (ondernemingsnummer, 9 of 10 cijfers) wordt BE0123456789. Geeft het genormaliseerde nummer of null.
+  function normVat(raw) {
+    var s = String(raw || '').toUpperCase().replace(/[\s.\-\/]/g, '');
+    if (/^\d{9,10}$/.test(s)) s = 'BE' + (s.length === 9 ? '0' + s : s);
+    if (/^BE/.test(s)) {
+      if (!/^BE[01]\d{9}$/.test(s)) return null;
+      var n = parseInt(s.slice(2, 10), 10), check = parseInt(s.slice(10), 10);
+      return 97 - (n % 97) === check ? s : null;
+    }
+    return /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(s) ? s : null;
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { priceFor: priceFor, unitFor: unitFor, totals: totals, nextStep: nextStep, linePrice: linePrice };
+    module.exports = { priceFor: priceFor, unitFor: unitFor, totals: totals, nextStep: nextStep, linePrice: linePrice, normVat: normVat };
     return;
   }
 
@@ -344,6 +357,17 @@
       out.push({ merchandiseId: 'gid://shopify/ProductVariant/' + id, quantity: l.q, attributes: attrs });
     });
     var attrs = [];
+    // Bedrijf of club: het btw-nummer gaat mee als eigenschap van de bestelling. Shopify toont zijn eigen veld enkel
+    // bij een leveradres, dus niet bij een bestelling met enkel pakketcodes; daarom staat het hier, voor elke bestelling.
+    var biz = $('[data-cart-biz]');
+    if (biz && biz.checked) {
+      var vat = $('[data-cart-vat]').value.trim();
+      if (vat) {
+        var ok = normVat(vat);
+        if (!ok) throw new Error('vat');
+        attrs.push({ key: 'Btw-nummer', value: ok });
+      }
+    }
     // Pakketcodes: geen herroeping na levering, dus eerst een uitdrukkelijk akkoord (zie voorwaarden, deel C).
     var hasPkt = lines.some(function (l) { return D.products[l.p].kind === 'pakket'; });
     if (hasPkt) {
@@ -360,7 +384,8 @@
     if (!D.sf || !lines.length) { msg.textContent = T.checkout_soon; return; }
     var input;
     try { input = cartInput(); } catch (e) {
-      msg.textContent = e.message === 'consent' ? T.consent_err : T.checkout_err;
+      msg.textContent = e.message === 'vat' ? T.vat_err : e.message === 'consent' ? T.consent_err : T.checkout_err;
+      if (e.message === 'vat') $('[data-cart-vat]').focus();
       if (e.message === 'consent') $('[data-cart-consent]').focus();
       return;
     }
@@ -388,6 +413,15 @@
       btn.disabled = false;
       msg.textContent = T.checkout_err;
     });
+  });
+  // Bedrijf of club: veld voor het btw-nummer tonen.
+  $('[data-cart-biz]').addEventListener('change', function () {
+    $('[data-cart-vat-row]').hidden = !this.checked;
+    if (this.checked) $('[data-cart-vat]').focus();
+  });
+  $('[data-cart-vat]').addEventListener('blur', function () {
+    var ok = normVat(this.value);
+    if (ok) this.value = ok;
   });
   $('[data-cart-consent]').addEventListener('change', function () {
     if (this.checked && $('[data-cart-msg]').textContent === T.consent_err) $('[data-cart-msg]').textContent = '';

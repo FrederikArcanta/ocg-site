@@ -481,7 +481,10 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12)
 .shop-card .add[hidden], .shop-card .soon-tag[hidden] { display: none; }
 
 /* Mandje: bedrijf of club → gegevens in de Shopify-checkout (24/12) */
-.biz-note { font-size: .84rem; color: var(--muted); margin: 4px 0 0; }
+.biz-vat { margin-top: 10px; display: grid; gap: 6px; font-size: .86rem; }
+.biz-vat label { font-weight: 700; color: var(--navy); }
+.biz-vat input { font: inherit; font-size: 1rem; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px; letter-spacing: .02em; }
+.biz-vat input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--navy); }
 .qty-total { margin: 10px 0 0; font-size: .92rem; font-weight: 700; color: var(--navy); }
 
 /* Mijn account (24/12): uitleg, daarna door naar de klantaccount van Shopify */
