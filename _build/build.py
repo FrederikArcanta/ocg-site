@@ -368,6 +368,14 @@ T = {
                                            "De eigenaar duidt per team één of meer teamleads aan; iemand leidt hoogstens één team.",
                                            "Een teamlead plant de ritten van zijn eigen team. Enkel teamleden kunnen zich ervoor inschrijven.",
                                            "Elk team heeft een eigen teamchat, naast de groepschat van de club."]),
+        ("Seats in een ambassadeursclub", ["<strong>Een seat</strong> is het recht van één lid om één clubjaar in één ambassadeursclub te zitten. Een startpakket geeft 1 club met 50 seats; extra seats koop je in de shop.",
+                                           "<strong>Een seat telt pas als iemand echt lid wordt:</strong> met een code, via een open club of een aanvaarde aanvraag. Een code maken of delen kost niets. De eigenaar neemt geen seat; beheerders en teamleads wel.",
+                                           "Een gebruikte seat komt niet terug als het lid vertrekt. Wie in hetzelfde clubjaar opnieuw toetreedt, houdt zijn seat. Lid van twee clubs is twee seats.",
+                                           "<strong>Seats van de club</strong> hangen vast aan één club. Ze vervallen samen met de club op de clubdatum, gaan niet mee naar het volgende clubjaar en kunnen niet terug naar Shared.",
+                                           "<strong>Shared</strong> zijn je seats die nog aan geen club hangen. Ze blijven een jaar geldig vanaf het ingeven van de pakketcode, zolang ze niet gebruikt zijn. Uit Shared gaat altijd eerst wat het eerst vervalt.",
+                                           "<strong>Als de seats van de club op zijn,</strong> kies je wat er gebeurt: <em>automatisch uit Shared</em>, <em>manueel</em> (een beheerder bevestigt elke aanmelding) of <em>niet</em> (de club is vol).",
+                                           "<strong>Verlengen</strong> kan vanaf 30 dagen vóór de clubdatum, in de app via <em>Club instellingen › Verlengen</em>. Je kiest wie mee verlengt; elk verlengd lid neemt een seat voor het nieuwe clubjaar. Je hebt een club in je voorraad nodig en genoeg seats: een club tot 50 leden verlengt zo telkens met één startpakket.",
+                                           "<strong>Ons advies:</strong> laat bijgekochte seats in Shared en zet de club op <em>automatisch uit Shared</em>. Zo neemt elke club wat ze nodig heeft, en verlies je geen seats op een clubdatum."], "seats"),
         ("Eigenaar en rustmodus", ["De eigenaar kan de club overdragen aan een lid met Rider+ dat nog geen personal club heeft. Pas daarna kan de eigenaar de club verlaten.",
                                    "Enkel de eigenaar kan de club verwijderen. De ritten en de chat verdwijnen dan voor alle leden. Dat kan niet ongedaan gemaakt worden.",
                                    "Een personal club blijft actief zolang de eigenaar Rider+ heeft, en nog 14 dagen daarna. Daarna gaat ze in rustmodus: de club blijft werken, maar niemand nieuw komt erbij. Een lid met Rider+ kan ze dan overnemen en weer actief maken."])],
@@ -382,6 +390,9 @@ T = {
     faq=[("Waarom kan ik als Free Rider geen rit plannen?", "Met Free Rider rijd je mee in alle ritten. Zelf ritten plannen en routes downloaden kan vanaf Rider. In een ambassadeursclub plannen de beheerders en teamleads ook zonder eigen abonnement."),
          ("Wie plant de ritten in mijn club?", "De eigenaar en de beheerders, voor de hele club. In een ambassadeursclub plant een teamlead ook de ritten van zijn eigen team. Bij elke clubrit kies je een begeleider. Een gewoon lid plant geen clubrit."),
          ("Waar zijn de teams van mijn club?", "Teams bestaan alleen in een ambassadeursclub. In een personal club zijn de teams verdwenen; hun ritten werden ritten voor de hele club."),
+         ("Wanneer gebruik ik een seat?", "Pas als iemand echt lid wordt van je ambassadeursclub. Een code maken of delen kost niets, en de eigenaar neemt geen seat. Een gebruikte seat komt niet terug als het lid vertrekt. Meer in <a href=\"{clubs}\">Seats in een ambassadeursclub</a>."),
+         ("Wat is het verschil tussen Shared en de seats van de club?", "Seats van de club hangen vast aan één club en vervallen op de clubdatum. Seats in Shared hangen nog aan geen club en blijven een jaar geldig vanaf het ingeven. Laat bijgekochte seats in Shared en zet de club op <em>automatisch uit Shared</em>: dan neemt ze er zelf uit wanneer ze een seat nodig heeft."),
+         ("Hoe verleng ik mijn ambassadeursclub?", "Vanaf 30 dagen vóór de clubdatum, in de app via <em>Club instellingen › Verlengen</em>. Je kiest wie mee verlengt. Een club tot 50 leden verleng je met één nieuw startpakket. Seats van het vorige clubjaar gaan niet mee."),
          ("Volgt OCG mijn locatie?", "Nee. Je locatie wordt enkel gevraagd als je op <em>Gebruik mijn locatie</em> tikt, één keer, om een vertrekpunt, je adres of de vertrekplaats van je club in te vullen. Ritten in de buurt en je startlocatie op de kaart komen uit het adres in je profiel."),
          ("Hoe zet ik een route uit RouteYou of Strava in een rit?", "Deel de route vanuit de RouteYou- of Strava-app naar OCG. Bij RouteYou tik je op <em>Downloaden › GPX</em>; bij Strava meld je je één keer aan en tik je op <em>GPX exporteren</em>. De rit wordt voor je ingevuld. RouteYou geeft geen snelheid mee: die vul je zelf in. Een route toevoegen kan met Rider+, of als beheerder van een ambassadeursclub voor een rit in die club."),
          ("Werkt OCG op de iPad?", "Ja, sinds versie 1.5, met dezelfde account als op je iPhone."),
@@ -542,6 +553,14 @@ T = {
                                          "The owner appoints one or more team leads per team; someone leads at most one team.",
                                          "A team lead plans the rides of their own team. Only team members can sign up for them.",
                                          "Every team has its own team chat, next to the club's group chat."]),
+        ("Seats in an ambassador club", ["<strong>A seat</strong> is the right of one member to be in one ambassador club for one club year. A starter package gives 1 club with 50 seats; you buy extra seats in the shop.",
+                                           "<strong>A seat only counts when someone really becomes a member:</strong> with a code, through an open club or an accepted request. Making or sharing a code costs nothing. The owner takes no seat; admins and team leads do.",
+                                           "A used seat does not come back when the member leaves. Whoever rejoins in the same club year keeps their seat. A member of two clubs is two seats.",
+                                           "<strong>Seats of the club</strong> are tied to one club. They expire together with the club on its club date, do not carry over to the next club year and cannot go back to Shared.",
+                                           "<strong>Shared</strong> are your seats that are not yet tied to a club. They stay valid for one year from the day you enter the package code, as long as they are not used. Shared always gives first what expires first.",
+                                           "<strong>When the club's seats run out,</strong> you choose what happens: <em>automatically from Shared</em>, <em>manual</em> (an admin confirms each request) or <em>not</em> (the club is full).",
+                                           "<strong>Renewing</strong> is possible from 30 days before the club date, in the app via <em>Club settings › Renew</em>. You choose who renews; each renewed member takes a seat for the new club year. You need a club in your stock and enough seats: a club of up to 50 members renews with one starter package each time.",
+                                           "<strong>Our advice:</strong> keep extra seats in Shared and set the club to <em>automatically from Shared</em>. That way each club takes what it needs, and you lose no seats on a club date."], "seats"),
         ("Owner and resting clubs", ["The owner can hand the club over to a member with Rider+ who doesn't have a personal club yet. Only then can the owner leave the club.",
                                  "Only the owner can delete the club. Its rides and chat then disappear for all members. This cannot be undone.",
                                  "A personal club stays active as long as its owner has Rider+, and for 14 days after that. Then the club is resting: it keeps working, but nobody new can join. A member with Rider+ can then take the club over and make it active again."])],
@@ -556,6 +575,9 @@ T = {
     faq=[("Why can't I plan a ride as a Free Rider?", "With Free Rider you join every ride. Planning your own rides and downloading routes starts at Rider. In an ambassador club, admins and team leads also plan rides without a subscription of their own."),
          ("Who plans the rides in my club?", "The owner and the admins, for the whole club. In an ambassador club a team lead also plans the rides of their own team. For each club ride you choose a guide. A regular member does not plan club rides."),
          ("Where are my club's teams?", "Teams only exist in an ambassador club. In a personal club the teams have gone; their rides became rides for the whole club."),
+         ("When do I use a seat?", "Only when someone really becomes a member of your ambassador club. Making or sharing a code costs nothing, and the owner takes no seat. A used seat does not come back when the member leaves. More in <a href=\"{clubs}\">Seats in an ambassador club</a>."),
+         ("What is the difference between Shared and the seats of the club?", "Seats of the club are tied to one club and expire on the club date. Seats in Shared are not yet tied to a club and stay valid for one year from the day you enter them. Keep extra seats in Shared and set the club to <em>automatically from Shared</em>: it then takes a seat itself when it needs one."),
+         ("How do I renew my ambassador club?", "From 30 days before the club date, in the app via <em>Club settings › Renew</em>. You choose who renews. A club of up to 50 members renews with one new starter package. Seats from the previous club year do not carry over."),
          ("Does OCG track my location?", "No. Your location is only requested when you tap <em>Use my location</em>, once, to fill in a start, your address or your club's meeting point. Rides nearby and your start location on the map come from the address in your profile."),
          ("How do I put a route from RouteYou or Strava in a ride?", "Share the route from the RouteYou or Strava app to OCG. In RouteYou tap <em>Download › GPX</em>; in Strava sign in once and tap <em>Export GPX</em>. The ride is filled in for you. RouteYou does not pass on a speed: you enter it yourself. Adding a route needs Rider+, or being an admin of an ambassador club for a ride in that club."),
          ("Does OCG work on iPad?", "Yes, since version 1.5, with the same account as on your iPhone."),
@@ -716,6 +738,14 @@ T = {
                                                "Le propriétaire désigne un ou plusieurs chefs d'équipe par équipe ; une personne dirige au plus une équipe.",
                                                "Un chef d'équipe planifie les sorties de son équipe. Seuls les membres de l'équipe peuvent s'y inscrire.",
                                                "Chaque équipe a son propre chat, en plus du chat de groupe du club."]),
+        ("Les seats d'un club ambassadeur", ["<strong>Un seat</strong> est le droit d'un membre de faire partie d'un club ambassadeur pendant une année de club. Un forfait de démarrage donne 1 club avec 50 seats ; les seats en plus s'achètent dans la boutique.",
+                                           "<strong>Un seat ne compte que quand quelqu'un devient vraiment membre :</strong> avec un code, via un club ouvert ou une demande acceptée. Créer ou partager un code ne coûte rien. Le propriétaire ne prend pas de seat ; les administrateurs et les chefs d'équipe, oui.",
+                                           "Un seat utilisé ne revient pas quand le membre part. Qui revient dans la même année de club garde son seat. Membre de deux clubs, c'est deux seats.",
+                                           "<strong>Les seats du club</strong> sont liés à un seul club. Ils expirent avec le club à la date du club, ne passent pas à l'année de club suivante et ne peuvent pas revenir dans Shared.",
+                                           "<strong>Shared</strong>, ce sont vos seats qui ne sont encore liés à aucun club. Ils restent valables un an à partir de la saisie du code de forfait, tant qu'ils ne sont pas utilisés. Shared donne toujours d'abord ce qui expire en premier.",
+                                           "<strong>Quand les seats du club sont épuisés,</strong> vous choisissez ce qui se passe : <em>automatiquement depuis Shared</em>, <em>manuel</em> (un administrateur confirme chaque demande) ou <em>non</em> (le club est complet).",
+                                           "<strong>Renouveler</strong> est possible à partir de 30 jours avant la date du club, dans l'app via <em>Club settings › Renew</em>. Vous choisissez qui renouvelle ; chaque membre renouvelé prend un seat pour la nouvelle année de club. Il vous faut un club dans votre stock et assez de seats : un club jusqu'à 50 membres se renouvelle ainsi à chaque fois avec un forfait de démarrage.",
+                                           "<strong>Notre conseil :</strong> gardez les seats en plus dans Shared et réglez le club sur <em>automatiquement depuis Shared</em>. Ainsi chaque club prend ce dont il a besoin, et vous ne perdez pas de seats à une date de club."], "seats"),
         ("Propriétaire et mode repos", ["Le propriétaire peut céder le club à un membre Rider+ qui n'a pas encore de personal club. Ce n'est qu'ensuite qu'il peut quitter le club.",
                                         "Seul le propriétaire peut supprimer le club. Les sorties et le chat disparaissent alors pour tous les membres. C'est définitif.",
                                         "Un personal club reste actif tant que son propriétaire a Rider+, et encore 14 jours après. Il passe ensuite en mode repos : le club continue de fonctionner, mais personne de nouveau ne peut le rejoindre. Un membre Rider+ peut alors reprendre le club et le réactiver."])],
@@ -730,6 +760,9 @@ T = {
     faq=[("Pourquoi ne puis-je pas planifier de sortie en Free Rider ?", "Avec Free Rider, vous participez à toutes les sorties. Planifier vos propres sorties et télécharger des parcours se fait à partir de Rider. Dans un club ambassadeur, les administrateurs et les chefs d'équipe planifient aussi des sorties sans abonnement propre."),
          ("Qui planifie les sorties de mon club ?", "Le propriétaire et les administrateurs, pour tout le club. Dans un club ambassadeur, un chef d'équipe planifie aussi les sorties de son équipe. Pour chaque sortie de club, vous choisissez un accompagnateur. Un simple membre ne planifie pas de sortie de club."),
          ("Où sont les équipes de mon club ?", "Les équipes n'existent que dans un club ambassadeur. Dans un personal club, les équipes ont disparu ; leurs sorties sont devenues des sorties pour tout le club."),
+         ("Quand est-ce que j'utilise un seat ?", "Seulement quand quelqu'un devient vraiment membre de votre club ambassadeur. Créer ou partager un code ne coûte rien, et le propriétaire ne prend pas de seat. Un seat utilisé ne revient pas quand le membre part. Plus d'infos dans <a href=\"{clubs}\">Les seats d'un club ambassadeur</a>."),
+         ("Quelle est la différence entre Shared et les seats du club ?", "Les seats du club sont liés à un seul club et expirent à la date du club. Les seats dans Shared ne sont encore liés à aucun club et restent valables un an à partir de la saisie. Gardez les seats en plus dans Shared et réglez le club sur <em>automatiquement depuis Shared</em> : il en prend alors lui-même quand il a besoin d'un seat."),
+         ("Comment renouveler mon club ambassadeur ?", "À partir de 30 jours avant la date du club, dans l'app via <em>Club settings › Renew</em>. Vous choisissez qui renouvelle. Un club jusqu'à 50 membres se renouvelle avec un nouveau forfait de démarrage. Les seats de l'année de club précédente ne sont pas repris."),
          ("OCG suit-il ma position ?", "Non. Votre position n'est demandée que lorsque vous touchez <em>Use my location</em>, une seule fois, pour remplir un départ, votre adresse ou le lieu de départ de votre club. Les sorties proches et votre point de départ sur la carte viennent de l'adresse de votre profil."),
          ("Comment mettre un parcours de RouteYou ou Strava dans une sortie ?", "Partagez le parcours depuis l'app RouteYou ou Strava vers OCG. Dans RouteYou, téléchargez le parcours en GPX ; dans Strava, connectez-vous une fois et touchez « Exporter GPX ». La sortie est remplie pour vous. RouteYou ne transmet pas de vitesse : indiquez-la vous-même. Ajouter un parcours demande Rider+, ou d'être administrateur d'un club ambassadeur pour une sortie de ce club."),
          ("OCG fonctionne-t-il sur iPad ?", "Oui, depuis la version 1.5, avec le même compte que sur votre iPhone."),
@@ -1517,7 +1550,8 @@ def support(lang):
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in t["cmp"])
     fr_note = f'<p style="color:var(--muted);font-size:.9rem">{t["fr_note"]}</p>' if "fr_note" in t else ""
     # FAQ (1.5): de app opent support.html zonder anker ("Bekijk de FAQ"), dus het blok staat bovenaan.
-    faq = "".join(f'<h3 style="font-size:1.05rem;margin:22px 0 6px">{q}</h3><p>{a}</p>' for q, a in t["faq"])
+    seats = page_file('clubs', lang) + '#seats'
+    faq = "".join(f'<h3 style="font-size:1.05rem;margin:22px 0 6px">{q}</h3><p>{a.replace("{clubs}", seats)}</p>' for q, a in t["faq"])
     guide_id = 'handleiding' if lang == 'nl' else 'guide'
     jump = " · ".join(f'<a href="#{a}">{l}</a>' for a, l in (("faq", t["s_faq"]), (guide_id, t["s_guide"]),
                                                              (ANCHOR_PLANS[lang], t["s_plans"]), ("contact", t["s_contact"]),
@@ -1563,7 +1597,9 @@ def support(lang):
 
 def clubs(lang):
     t = T[lang]
-    blocks = "".join(f"<h2>{h}</h2><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>" for h, items in t["cl"])
+    # Een derde element in een sectie is het anker (bv. "seats", waar de FAQ naar linkt).
+    blocks = "".join((f'<h2 id="{sec[2]}">' if len(sec) > 2 else "<h2>") + f"{sec[0]}</h2><ul>"
+                     + "".join(f"<li>{x}</li>" for x in sec[1]) + "</ul>" for sec in t["cl"])
     fr_note = f'<p style="color:var(--muted);font-size:.9rem">{t["fr_note"]}</p>' if "fr_note" in t else ""
     return head(t, t["cl_title"], t["cl_desc"], "clubs", lang) + nav(t, "clubs", lang) + f'''
 <main>
