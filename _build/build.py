@@ -6,8 +6,9 @@ Gebruik:  python3 _build/build.py   (vanuit de map ocg-site)
 - Output: gewone statische HTML in de root van ocg-site. Geen afhankelijkheden, relatieve links:
   de site werkt op GitHub Pages, op elke andere host, of als bestanden die je ergens oplaadt.
 - De map _build wordt door GitHub Pages (Jekyll) niet gepubliceerd.
-- privacy.html en privacy-en.html worden NIET door dit script beheerd: hun URL's staan in de
-  App Store-listing en blijven ongewijzigd.
+- privacy.html en privacy-en.html: hun URL's staan in de App Store-listing en blijven ongewijzigd. De tekst staat in
+  _build/legal/privacy.<nl|en>.html (de goedgekeurde versie, enkel de inhoud); dit script zet ze sinds 26/12 in het
+  sitesjabloon (menu, footer). Geen FR-versie: de taalkeuze op die pagina toont enkel NL en EN.
 - Teksten pas je hieronder aan in T (per taal), daarna opnieuw draaien.
 - Shop: producten, prijzen en staffel staan in _build/products.json; het winkelmandje is shop.js (extern script).
 """
@@ -195,6 +196,15 @@ def page_file(page, lang):
     return f"{page}{SUFFIX[lang]}.html"
 
 
+def page_langs(page):
+    """Talen waarin een pagina bestaat: de privacyverklaring enkel in NL en EN."""
+    return ["nl", "en"] if page == "privacy" else LANGS
+
+
+def lang_href(page, lang):
+    return PRIVACY[lang] if page == "privacy" else page_file(page, lang)
+
+
 ICON = {
     "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
     "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
@@ -283,6 +293,8 @@ T = {
     org_btn_soon='Neem contact op',
     org_link_soon='Bekijk de pakketten',
     pk_chip="Ambassadeur", pk_eyebrow="Voor clubs en organisatoren", pk_h2="Ambassadeur", pk_lead="Start of verleng je ambassadeursclub in OCG. Je krijgt een pakketcode per mail; je eerste geef je in de app in, daarna kan dat ook in het beheer.", pk_beheer='Al ambassadeur? Seats, pakketcodes en leden beheer je ook op je computer: <a href="{account}">Mijn account › Beheer voor ambassadeurs</a>.', pk_mail="Je pakketcode komt binnen enkele minuten in een aparte mail van OCG. Geef ze in binnen 14 dagen; vanaf het ingeven loopt je pakket een jaar.", pk_incl="incl. btw", pk_from="vanaf", pk_crumb="Ambassadeur", pk_cart="Pakketcodes komen per mail, binnen enkele minuten na de betaling.",
+    pk_req_amb="Je hebt Rider+ nodig om je startpakket in te geven.", pk_req_other="Werkt pas na je startpakket Ambassadeur, en daarvoor heb je Rider+ nodig.",
+    pk_terms_h="Zo werken pakketten", pk_terms=[("Startpakket", "je eerste stap: 1 club met 50 seats. Daarna koop je clubs, teams en seats bij."), ("Seat", "één lid in één ambassadeursclub, voor één clubjaar. Wie toetreedt, gebruikt een seat; die komt niet terug als het lid vertrekt."), ("Shared", "je seats die nog aan geen club hangen. Die geef je later aan de club die ze nodig heeft.")],
     # productpagina
     crumbs="Kruimelpad", qty_lbl="Aantal", valve_lbl="Ventiel", add_btn="In winkelmandje", unit1="dopje", unitN="dopjes", per_piece="per stuk",
     less="Minder", more="Meer", photos="Foto's", photo_n="Foto {}",
@@ -459,6 +471,8 @@ T = {
     org_btn_soon='Get in touch',
     org_link_soon='See the packages',
     pk_chip="Ambassador", pk_eyebrow="For clubs and organisers", pk_h2="Ambassador", pk_lead="Start or renew your ambassador club in OCG. You receive a package code by email; you enter the first one in the app, after that also in the management.", pk_beheer='Already an ambassador? You can also manage seats, package codes and members on your computer: <a href="{account}">My account › Management for ambassadors</a>.', pk_mail="Your package code arrives within a few minutes in a separate email from OCG. Enter it within 14 days; your package runs for one year from the day you enter it.", pk_incl="incl. VAT", pk_from="from", pk_crumb="Ambassador", pk_cart="Package codes arrive by email, within a few minutes of payment.",
+    pk_req_amb="You need Rider+ to enter your starter package.", pk_req_other="Works only after your Ambassador starter package, and for that you need Rider+.",
+    pk_terms_h="How packages work", pk_terms=[("Starter package", "your first step: 1 club with 50 seats. After that you add clubs, teams and seats."), ("Seat", "one member in one ambassador club, for one club year. Whoever joins uses a seat; it does not come back when the member leaves."), ("Shared", "your seats that are not yet tied to a club. You give them later to the club that needs them.")],
     crumbs="Breadcrumb", qty_lbl="Quantity", valve_lbl="Valve", add_btn="Add to basket", unit1="cap", unitN="caps", per_piece="each",
     less="Fewer", more="More", photos="Photos", photo_n="Photo {}",
     facts=["Shipping in Belgium included, free elsewhere in the EU from €40", "Printed to order, in Belgium with you in 2–4 days", "Mix as you like: the discount applies to your whole basket"],
@@ -568,7 +582,7 @@ T = {
     html_lang="fr", title="OCG — Open Cycling Group · rouler ensemble, sans prise de tête",
     desc="OCG est une app pour rouler ensemble : trouver et planifier des sorties, clubs et équipes, un calendrier des randonnées et la météo le long de votre parcours.",
     nav_how="Comment ça marche", nav_together="Ensemble", nav_org="Organisateurs", nav_plans="Niveaux", nav_goodies="Shop", nav_support="Support",
-    soon="Disponible sur l'App Store et Google Play", store_pre="Bientôt sur l'", store_live="Télécharger dans l'", store_live_android="Disponible sur", store_pre_android="Bientôt sur",
+    soon="Sur l'App Store et Google Play", store_pre="Bientôt sur l'", store_live="Télécharger dans l'", store_live_android="Disponible sur", store_pre_android="Bientôt sur",
     hero_h1='Rouler ensemble, <span>sans prise de tête</span>',
     hero_lead="Trouvez une sortie près de chez vous, planifiez la vôtre et mettez-vous d'accord avec ceux qui roulent avec vous. OCG rassemble cyclistes, clubs et groupes, sur iPhone, iPad et Android.",
     hero_cta1="Comment ça marche", hero_cta2="Pour les organisateurs", follow_us="Suivez-nous",
@@ -630,7 +644,9 @@ T = {
     org_card_p_soon='Les forfaits ambassadeur seront bientôt en vente dans la boutique OCG. Vous voulez commencer dès maintenant ? Contactez-nous.',
     org_btn_soon='Nous contacter',
     org_link_soon='Voir les forfaits',
-    pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail ; le premier se saisit dans l'app, ensuite aussi dans la gestion.", pk_beheer='Déjà ambassadeur ? Gérez aussi vos places, codes de forfait et membres sur votre ordinateur : <a href="{account}">Mon compte › Gestion pour les ambassadeurs</a>.', pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
+    pk_chip="Ambassadeur", pk_eyebrow="Pour les clubs et organisateurs", pk_h2="Ambassadeur", pk_lead="Lancez ou prolongez votre club ambassadeur dans OCG. Vous recevez un code de forfait par e-mail ; le premier se saisit dans l'app, ensuite aussi dans la gestion.", pk_beheer='Déjà ambassadeur ? Gérez aussi vos seats, codes de forfait et membres sur votre ordinateur : <a href="{account}">Mon compte › Gestion pour les ambassadeurs</a>.', pk_mail="Votre code de forfait arrive en quelques minutes dans un e-mail séparé d'OCG. Saisissez-le dans les 14 jours ; votre forfait court un an à partir de la saisie.", pk_incl="TVA incl.", pk_from="à partir de", pk_crumb="Ambassadeur", pk_cart="Les codes de forfait arrivent par e-mail, quelques minutes après le paiement.",
+    pk_req_amb="Il vous faut Rider+ pour saisir votre forfait de démarrage.", pk_req_other="Ne fonctionne qu'après votre forfait de démarrage Ambassadeur, et pour celui-ci il vous faut Rider+.",
+    pk_terms_h="Comment fonctionnent les forfaits", pk_terms=[("Forfait de démarrage", "votre première étape : 1 club avec 50 seats. Ensuite, vous ajoutez des clubs, des équipes et des seats."), ("Seat", "un membre dans un club ambassadeur, pour une année de club. Qui rejoint le club utilise un seat ; il ne revient pas quand le membre part."), ("Shared", "vos seats qui ne sont encore liés à aucun club. Vous les donnez plus tard au club qui en a besoin.")],
     crumbs="Fil d'Ariane", qty_lbl="Quantité", valve_lbl="Valve", add_btn="Ajouter au panier", unit1="bouchon", unitN="bouchons", per_piece="pièce",
     less="Moins", more="Plus", photos="Photos", photo_n="Photo {}",
     facts=["Livraison incluse en Belgique, gratuite dès 40 € ailleurs dans l'UE", "Imprimé à la commande, en Belgique chez vous en 2 à 4 jours", "Mélangez à votre guise : la remise s'applique à tout votre panier"],
@@ -809,7 +825,7 @@ def md_html(src, lang):
 
 
 def head(t, title, desc, page, lang):
-    alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{page_file(page, l)}">' for l in LANGS)
+    alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{lang_href(page, l)}">' for l in page_langs(page))
     return f'''<!DOCTYPE html>
 <html lang="{t['html_lang']}">
 <head>
@@ -837,7 +853,7 @@ def nav(t, page, lang):
         a(f"{home}#{ANCHOR_PLANS[lang]}", t["nav_plans"], "hide-sm"),
         a(page_file("support", lang), t["nav_support"], "active" if page == "support" else ""),
     ]
-    langs = "".join(f'<a href="{page_file(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in LANGS)
+    langs = "".join(f'<a href="{lang_href(page, l)}" class="{"active" if l == lang else ""}" hreflang="{l}">{l.upper()}</a>' for l in page_langs(page))
     # Klantaccount van Shopify (bestellingen, adressen; inloggen met een code per mail). Enkel als de shop open is.
     acct = "" if not OPEN_ANY else f'<a class="acct-btn{" active" if page == "account" else ""}" href="{page_file("account", lang)}" aria-label="{t["account"]}" title="{t["account"]}">{ICON["user"]}</a>'
     # Winkelmandje-knop op elke pagina; shop.js vult de teller en opent de lade.
@@ -1343,6 +1359,12 @@ def pkt_price(pk, lang):
     return f'{money(pk["prijs"], lang)} <small>{t["pk_incl"]}</small>'
 
 
+def pkt_terms(t):
+    """Zo werken pakketten: startpakket, seat en Shared in één zin elk (UI-audit 26/12, F12; docs/begrippen.md)."""
+    rows = "".join(f'<p><b>{k}</b>: {v}</p>' for k, v in t["pk_terms"])
+    return f'<div class="pkt-terms"><h3>{t["pk_terms_h"]}</h3>{rows}</div>'
+
+
 def pakket_section(lang):
     """Ambassadeurspakketten op de shoppagina (render 22/12, goedgekeurd)."""
     if not PAKKETTEN:
@@ -1361,6 +1383,7 @@ def pakket_section(lang):
         <p class="lead">{t['pk_lead']}</p>
       </div>
       <div class="shop-grid">{cards}</div>
+      {pkt_terms(t)}
       <p class="pkt-mail"><span aria-hidden="true">✉</span><span>{t['pk_mail']}</span></p>
       <p class="acct-note">{t['pk_beheer'].format(account=page_file('account', lang))}</p>
     </div>'''
@@ -1393,11 +1416,13 @@ def pakket(pk):
       <h1>{name}</h1>
       <p class="lead">{pk['lead'][lang]}</p>
       <p class="big">{pkt_price(pk, lang)}</p>
+      <p class="pkt-req">{t['pk_req_amb'] if pk['id'] == 'ambassadeur' else t['pk_req_other']}</p>
       <form class="buy-form" data-product="{pk['id']}"{"" if OPEN_PK else " data-closed"}>
         {models}
         {buy_block(OPEN_PK, t, t['soon_pk'])}
       </form>
       <ul class="facts">{facts}</ul>
+      {pkt_terms(t)}
     </div>
   </div>
 </div>
@@ -1612,6 +1637,32 @@ def voorwaarden(lang):
 ''' + footer(t, lang)
 
 
+def privacy(lang):
+    """Privacyverklaring (nl, en) in het sitesjabloon. Tekst: _build/legal/privacy.<lang>.html, ongewijzigd."""
+    t = T[lang]
+    with open(os.path.join(ROOT, "_build", "legal", f"privacy.{lang}.html"), encoding="utf-8") as fh:
+        src = fh.read()
+    h1 = re.search(r"<!-- titel: (.*?) -->", src).group(1)
+    date = re.search(r"<!-- datum: (.*?) -->", src).group(1)
+    body = re.sub(r"<!-- (titel|datum): .*? -->\n", "", src)
+    return head(t, f"{h1}", h1, "privacy", lang) + nav(t, "privacy", lang) + f'''
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <h1>{h1}</h1>
+    <p class="lead">{date}</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap doc terms">
+    {body}
+  </div>
+</section>
+</main>
+''' + footer(t, lang)
+
+
 BEHEER_URL = "https://beheer.opencyclinggroup.com"
 
 
@@ -1665,3 +1716,8 @@ if __name__ == "__main__":
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(lang))
             print("geschreven:", os.path.relpath(path, ROOT))
+    for lang in ("nl", "en"):
+        path = os.path.join(ROOT, PRIVACY[lang])
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(privacy(lang))
+        print("geschreven:", os.path.relpath(path, ROOT))
