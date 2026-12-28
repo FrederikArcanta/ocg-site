@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8484TS7Q3Q.OCG.Open-Cycling-Group", "8484TS7Q3Q.OCG.Open-Cycling-Group.dev"],
+        "components": [
+          { "/": "/j/*", "comment": "Toetreden met code (NV-50)" },
+          { "/": "/r/*", "comment": "Een rit (NV-50)" }
+        ]
+      }
+    ]
+  }
+}

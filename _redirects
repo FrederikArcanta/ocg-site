@@ -1,0 +1,4 @@
+# Universele links en app links (NV-50, NV-51): zonder app de pagina met de code en de storeknoppen. 200 = de pagina
+# tonen op hetzelfde adres, zodat het script de code of de rit uit het pad leest.
+/j/*  /link  200
+/r/*  /link  200

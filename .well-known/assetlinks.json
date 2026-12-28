@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.opencyclinggroup.ocg",
+      "sha256_cert_fingerprints": ["VUL-IN: SHA-256 van de app-ondertekeningssleutel (Play Console › App-integriteit)"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.opencyclinggroup.ocg.dev",
+      "sha256_cert_fingerprints": ["VUL-IN: SHA-256 van het debug- of uploadcertificaat van OCG Dev"]
+    }
+  }
+]

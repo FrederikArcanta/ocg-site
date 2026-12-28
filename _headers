@@ -12,3 +12,14 @@
 
 /m/*
   Cache-Control: public, max-age=86400
+
+# Universele links (iOS) en app links (Android): JSON, niet doorverwijzen, kort in de cache (NV-51).
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+/apple-app-site-association
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600

@@ -1743,6 +1743,68 @@ def account(lang):
 ''' + footer(t, lang)
 
 
+# Universele links en app links (pakket 6 · A8, NV-50/NV-51 in de app-repo, 28/12): /j/{code} en /r/{rit} openen de
+# OCG-app; zonder app toont _redirects (200) deze pagina. Eén pagina met drie talen: het script kiest de taal van de
+# browser (Nederlands, Frans, anders Engels) en leest de code uit het pad. <base href="/">: de pagina staat op /j/… .
+LINK_T = {
+    "nl": dict(j_h="Je bent uitgenodigd voor een club in OCG",
+               j_1="Installeer OCG:", j_2="Open OCG, ga naar <strong>Clubs › Toetreden met code</strong> en vul deze code in.",
+               j_has="Heb je OCG al? Open deze link op je gsm: de app opent met de code ingevuld.",
+               r_h="Deze rit staat in OCG",
+               r_p="Installeer OCG om de rit te bekijken en mee te rijden. Heb je de app al? Open deze link op je gsm: de rit opent in de app.",
+               home="Naar opencyclinggroup.com"),
+    "en": dict(j_h="You are invited to a club in OCG",
+               j_1="Install OCG:", j_2="Open OCG, go to <strong>Clubs › Join with code</strong> and enter this code.",
+               j_has="Already have OCG? Open this link on your phone: the app opens with the code filled in.",
+               r_h="This ride is in OCG",
+               r_p="Install OCG to see the ride and ride along. Already have the app? Open this link on your phone: the ride opens in the app.",
+               home="To opencyclinggroup.com"),
+    "fr": dict(j_h="Vous êtes invité dans un club sur OCG",
+               j_1="Installez OCG :", j_2="Ouvrez OCG, allez dans <strong>Clubs › « Toetreden met code »</strong> (« Join with code » en anglais) et saisissez ce code.",
+               j_has="Vous avez déjà OCG ? Ouvrez ce lien sur votre téléphone : l'app s'ouvre avec le code rempli.",
+               r_h="Cette sortie est sur OCG",
+               r_p="Installez OCG pour voir la sortie et y participer. Vous avez déjà l'app ? Ouvrez ce lien sur votre téléphone : la sortie s'ouvre dans l'app.",
+               home="Vers opencyclinggroup.com"),
+}
+
+LINK_SCRIPT = """(function () {
+  var nav = (navigator.language || "").toLowerCase();
+  var lang = nav.indexOf("nl") === 0 ? "nl" : nav.indexOf("fr") === 0 ? "fr" : "en";
+  var parts = location.pathname.split("/").filter(Boolean);
+  var kind = parts[0] === "j" ? "j" : "r";
+  var code = kind === "j" ? decodeURIComponent(parts[1] || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 15) : "";
+  var block = document.querySelector('.link-lang[data-lang="' + lang + '"]');
+  document.documentElement.lang = lang;
+  block.hidden = false;
+  block.querySelector(".link-" + kind).hidden = false;
+  var shown = block.querySelector("[data-code]");
+  if (shown) shown.textContent = code;
+})();"""
+
+LINK_CSS = """.link-page { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+.link-code { font: 700 1.6rem/1.3 ui-monospace, Menlo, monospace; letter-spacing: .04em; background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 14px 18px; display: inline-block; }
+.link-steps li { margin: 0 0 18px; }"""
+
+
+def link_page():
+    blocks = []
+    for lang in LANGS:
+        t, l = T[lang], LINK_T[lang]
+        blocks.append(
+            f'<div class="link-lang" data-lang="{lang}" lang="{t["html_lang"]}" hidden>\n'
+            f'  <div class="link-j" hidden>\n    <h1>{l["j_h"]}</h1>\n    <p class="link-code" data-code></p>\n'
+            f'    <ol class="link-steps"><li>{l["j_1"]}{stores(t)}</li><li>{l["j_2"]}</li></ol>\n'
+            f'    <p class="lead">{l["j_has"]}</p>\n  </div>\n'
+            f'  <div class="link-r" hidden>\n    <h1>{l["r_h"]}</h1>\n    <p class="lead">{l["r_p"]}</p>\n    {stores(t)}\n  </div>\n'
+            f'  <p><a href="{page_file("index", lang)}">{l["home"]}</a></p>\n</div>')
+    return ("<!DOCTYPE html>\n<html lang=\"nl\">\n<head>\n<meta charset=\"UTF-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<base href=\"/\">\n"
+            "<title>OCG — Open Cycling Group</title>\n<meta name=\"robots\" content=\"noindex\">\n"
+            "<link rel=\"icon\" type=\"image/png\" href=\"favicon.png\">\n<link rel=\"apple-touch-icon\" href=\"ocg-icon.png\">\n"
+            f"<link rel=\"stylesheet\" href=\"site.css?v={asset_version('site.css')}\">\n<style>\n{LINK_CSS}\n</style>\n</head>\n<body>\n"
+            "<main class=\"link-page\">\n  <p><img src=\"brand/ocg-logo-horizontal.svg\" alt=\"OCG\" width=\"140\" height=\"42\"></p>\n"
+            + "\n".join(blocks) + f"\n</main>\n<script>\n{LINK_SCRIPT}\n</script>\n</body>\n</html>\n")
+
 if __name__ == "__main__":
     for lang in LANGS:
         pages = [("index", home), ("goodies", goodies), ("support", support), ("clubs", clubs), ("nieuw", nieuw), ("voorwaarden", voorwaarden)]
@@ -1755,6 +1817,10 @@ if __name__ == "__main__":
             with open(path, "w", encoding="utf-8") as f:
                 f.write(fn(lang))
             print("geschreven:", os.path.relpath(path, ROOT))
+    path = os.path.join(ROOT, "link.html")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(link_page())
+    print("geschreven:", os.path.relpath(path, ROOT))
     for lang in ("nl", "en"):
         path = os.path.join(ROOT, PRIVACY[lang])
         with open(path, "w", encoding="utf-8") as f:
