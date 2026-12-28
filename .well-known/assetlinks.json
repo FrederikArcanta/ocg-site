@@ -12,7 +12,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.opencyclinggroup.ocg.dev",
-      "sha256_cert_fingerprints": ["VUL-IN: SHA-256 van het debug- of uploadcertificaat van OCG Dev"]
+      "sha256_cert_fingerprints": ["8B:6C:F0:FE:12:60:46:83:60:02:21:99:7A:A6:82:D4:79:8B:7E:A4:B0:98:6D:D2:F5:91:93:41:FB:B4:11:7C"]
     }
   }
 ]
