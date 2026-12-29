@@ -314,7 +314,18 @@ T = {
     rel_nav="Wat is er nieuw", rel_title="OCG — Wat is er nieuw", rel_desc="Wat er nieuw is in elke versie van de OCG-app.",
     rel_h1="Wat is er nieuw", rel_lead="Per versie wat er voor jou veranderd is in de app.",
     # Nieuwste versie bovenaan. Na elke vrijgave aanvullen in NL, EN en FR (zie release-checklist).
-    rel=[("1.5.0", "december 2026", "iOS en Android", [
+    rel=[("1.5.1", "december 2026", "iOS en Android", [
+            "<strong>iPad:</strong> een brede indeling met zijbalk. Kalender, Rit aanmaken en de club staan naast elkaar in twee kolommen.",
+            "<strong>iPad:</strong> Routes en Planning voor de eigenaar en de beheerders van een ambassadeursclub. Laad een route op, sleep ze naar een dag en bevestig het uur; de snelheid komt van het team.",
+            "<strong>Clubritten:</strong> beheerders passen een geplande clubrit aan en duiden een teamlead aan, rechtstreeks in de app.",
+            "<strong>Afgelaste ritten verdwijnen niet stil:</strong> tot het vertrek zie je ze met de rode badge Afgelast, ook in de Kalender. Afgelasten vraagt één bevestiging en wie ingeschreven is, krijgt een melding.",
+            "<strong>Kaarten:</strong> de rijrichting staat op elke routekaart, met één kaartstijl overal en de wind in één oogopslag.",
+            "<strong>Toetreden tot een club:</strong> je ziet meteen of je aanvraag nog wacht, en na het toetreden open je de club met één tik.",
+            "<strong>Je personal club</strong> kan een extra beheerder met Rider+ hebben.",
+            "<strong>In je profiel</strong> wijzig je zelf je e-mailadres en je wachtwoord.",
+            "<strong>Kalender:</strong> de + neemt de gekozen dag mee, en de filter Organisatie werkt zoals Type.",
+            "Kleine verbeteringen en foutjes opgelost."]),
+         ("1.5.0", "december 2026", "iOS en Android", [
             "<strong>Soort rit:</strong> kies Wieler, Gravel, MTB of Andere. Filter de Kalender op soort, afstand en organisatie, en kies hoe ver rond je adres je zoekt.",
             "<strong>Een rit aanmaken gaat sneller:</strong> afstand, snelheid en deelnemers staan als kaarten naast elkaar, bijstellen doe je met de pijltjes.",
             "<strong>Gebruik mijn locatie:</strong> vul het vertrekpunt, je adres of de vertrekplaats van je club in met je huidige plek en verschuif de pin waar nodig. OCG volgt je locatie niet.",
@@ -500,7 +511,18 @@ T = {
     cl_more='Creating or managing a club? Read <a href="{clubs}">the guide to clubs</a>.',
     rel_nav="What's new", rel_title="OCG — What's new", rel_desc="What's new in each version of the OCG app.",
     rel_h1="What's new", rel_lead="What changed for you in each version of the app.",
-    rel=[("1.5.0", "December 2026", "iOS and Android", [
+    rel=[("1.5.1", "December 2026", "iOS and Android", [
+            "<strong>iPad:</strong> a wide layout with a sidebar. Calendar, Create ride and your club sit side by side in two columns.",
+            "<strong>iPad:</strong> Routes and Planning for the owner and admins of an ambassador club. Upload a route, drag it onto a day and confirm the time; the speed comes from the team.",
+            "<strong>Club rides:</strong> admins edit a planned club ride and appoint a team lead, right in the app.",
+            "<strong>Cancelled rides no longer disappear silently:</strong> until the start you see them with the red Cancelled badge, also in the calendar. Cancelling asks for one confirmation and everyone who signed up gets a notification.",
+            "<strong>Maps:</strong> every route map shows the direction of travel, with one map style everywhere and the wind at a glance.",
+            "<strong>Joining a club:</strong> you see right away whether your request is still waiting, and after joining you open the club in one tap.",
+            "<strong>Your personal club</strong> can have an extra admin with Rider+.",
+            "<strong>In your profile</strong> you change your email address and password yourself.",
+            "<strong>Calendar:</strong> the + takes the chosen day along, and the Organisation filter works like Type.",
+            "Small improvements and bug fixes."]),
+         ("1.5.0", "December 2026", "iOS and Android", [
             "<strong>Ride type:</strong> choose Road, Gravel, MTB or Other. Filter the calendar by type, distance and organisation, and choose how far around your address to look.",
             "<strong>Creating a ride is quicker:</strong> distance, speed and participants sit side by side as cards, adjust them with the arrows.",
             "<strong>Use my location:</strong> fill in the start, your address or your club's meeting point with your current position and move the pin where needed. OCG does not track your location.",
@@ -686,7 +708,18 @@ T = {
     cl_more='Vous créez ou gérez un club ? Lisez <a href="{clubs}">le guide des clubs</a>.',
     rel_nav="Nouveautés", rel_title="OCG — Nouveautés", rel_desc="Les nouveautés de chaque version de l'app OCG.",
     rel_h1="Nouveautés", rel_lead="Ce qui a changé pour vous dans chaque version de l'app.",
-    rel=[("1.5.0", "décembre 2026", "iOS et Android", [
+    rel=[("1.5.1", "décembre 2026", "iOS et Android", [
+            "<strong>iPad :</strong> une mise en page large avec barre latérale. <em>Calendar</em>, <em>Create ride</em> et votre club s'affichent côte à côte, en deux colonnes.",
+            "<strong>iPad :</strong> <em>Routes</em> et <em>Planning</em> pour le propriétaire et les administrateurs d'un club ambassadeur. Chargez un parcours, faites-le glisser sur un jour et confirmez l'heure ; la vitesse vient de l'équipe.",
+            "<strong>Sorties de club :</strong> les administrateurs modifient une sortie de club planifiée et désignent un chef d'équipe, directement dans l'app.",
+            "<strong>Les sorties annulées ne disparaissent plus sans prévenir :</strong> jusqu'au départ, elles restent visibles avec le badge rouge <em>Cancelled</em>, aussi dans le calendrier. Annuler demande une seule confirmation et chaque inscrit reçoit une notification.",
+            "<strong>Cartes :</strong> le sens du parcours figure sur chaque carte, avec un seul style de carte partout et le vent en un coup d'œil.",
+            "<strong>Rejoindre un club :</strong> vous voyez tout de suite si votre demande est encore en attente, et une fois membre, vous ouvrez le club d'un seul geste.",
+            "<strong>Votre personal club</strong> peut avoir un administrateur supplémentaire avec Rider+.",
+            "<strong>Dans votre profil,</strong> vous modifiez vous-même votre adresse e-mail et votre mot de passe.",
+            "<strong>Calendrier :</strong> le + reprend le jour choisi, et le filtre <em>Organisation</em> fonctionne comme <em>Type</em>.",
+            "Petites améliorations et corrections."]),
+         ("1.5.0", "décembre 2026", "iOS et Android", [
             "<strong>Type de sortie :</strong> choisissez route, gravel, VTT ou autre. Filtrez le calendrier par type, distance et organisation, et choisissez jusqu'où chercher autour de votre adresse.",
             "<strong>Créer une sortie va plus vite :</strong> la distance, la vitesse et les participants sont des cartes côte à côte, réglables avec les flèches.",
             "<strong>Utiliser ma position :</strong> remplissez le départ, votre adresse ou le lieu de départ de votre club avec votre position actuelle et déplacez l'épingle si nécessaire. OCG ne suit pas votre position.",
